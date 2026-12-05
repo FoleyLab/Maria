@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Psi4 / test run artifacts
+*.out
+psi.*.clean
+timer.dat
+*.xyz.tmp
+docs/_build/
+docs/generated/

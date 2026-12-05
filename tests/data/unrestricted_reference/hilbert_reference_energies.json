@@ -1,0 +1,453 @@
+{
+  "oracle": "hilbert (polaritonic_scf)",
+  "psi4_version": "1.10.1",
+  "basis": "6-311++G**",
+  "functional": "PBE0",
+  "omega": 0.1,
+  "n_photon_states": 1,
+  "coupling_convention": "lambda = g * sqrt(2 * omega); we pass g = lambda / sqrt(2 * omega)",
+  "lambda_vectors": {
+    "zero": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_only": [
+      0.0,
+      0.0,
+      0.05
+    ],
+    "x_only": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "general": [
+      0.02,
+      0.03,
+      0.05
+    ]
+  },
+  "systems": {
+    "oh_radical": {
+      "description": "Hydroxide radical (OH), doublet, polar",
+      "charge": 0,
+      "multiplicity": 2,
+      "geometry": "\n0 2\nO     0.000000     0.000000     0.000000\nH     0.000000     0.000000     0.969300\nno_reorient\nno_com\nunits angstrom\nsymmetry c1\n",
+      "methods": {
+        "qed_uhf": {
+          "zero": {
+            "energy": -75.41452695282415,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.755763694434878
+          },
+          "z_only": {
+            "energy": -75.40979916080103,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.7557537257641269
+          },
+          "x_only": {
+            "energy": -75.41065217637497,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.755744027469063
+          },
+          "general": {
+            "energy": -75.4077439888612,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.7557272741757686
+          }
+        },
+        "qed_uks": {
+          "zero": {
+            "energy": -75.67914644118392,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.7523114963813491
+          },
+          "z_only": {
+            "energy": -75.67423606091856,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.7523063440344568
+          },
+          "x_only": {
+            "energy": -75.67516852960331,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.752304161530998
+          },
+          "general": {
+            "energy": -75.67210833711025,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 4.3674999333127,
+            "s_squared": 0.7522957078328378
+          }
+        }
+      }
+    },
+    "o2_triplet": {
+      "description": "Molecular oxygen (O2), triplet ground state, non-polar",
+      "charge": 0,
+      "multiplicity": 3,
+      "geometry": "\n0 3\nO     0.000000     0.000000     0.000000\nO     0.000000     0.000000     1.207520\nno_reorient\nno_com\nunits angstrom\nsymmetry c1\n",
+      "methods": {
+        "qed_uhf": {
+          "zero": {
+            "energy": -149.65955107394458,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.0447944224590886
+          },
+          "z_only": {
+            "energy": -149.65019587615996,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.0445895241718253
+          },
+          "x_only": {
+            "energy": -149.65344710766098,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.044400728657581
+          },
+          "general": {
+            "energy": -149.64703490140505,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.0443988157554083
+          }
+        },
+        "qed_uks": {
+          "zero": {
+            "energy": -150.21439404429574,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.009370865688176
+          },
+          "z_only": {
+            "energy": -150.20480583119215,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.0092959243552224
+          },
+          "x_only": {
+            "energy": -150.20831304898732,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.009294506636122
+          },
+          "general": {
+            "energy": -150.2016574114157,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 28.047023223532534,
+            "s_squared": 2.0092636608874352
+          }
+        }
+      }
+    },
+    "nh_triplet": {
+      "description": "Imidogen (NH), triplet ground state, polar",
+      "charge": 0,
+      "multiplicity": 3,
+      "geometry": "\n0 3\nN     0.000000     0.000000     0.000000\nH     0.000000     0.000000     1.036200\nno_reorient\nno_com\nunits angstrom\nsymmetry c1\n",
+      "methods": {
+        "qed_uhf": {
+          "zero": {
+            "energy": -54.978041641530666,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0157957238544983
+          },
+          "z_only": {
+            "energy": -54.97286842613662,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.01585309935148
+          },
+          "x_only": {
+            "energy": -54.97371937598108,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0157448084209144
+          },
+          "general": {
+            "energy": -54.9706311822692,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0158284898028724
+          }
+        },
+        "qed_uks": {
+          "zero": {
+            "energy": -55.17507622947907,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0059487461401786
+          },
+          "z_only": {
+            "energy": -55.169693150468845,
+            "lambda_vector": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.0,
+              0.0,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0059707415188943
+          },
+          "x_only": {
+            "energy": -55.170646909629184,
+            "lambda_vector": [
+              0.05,
+              0.0,
+              0.0
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.1118033988749895,
+              0.0,
+              0.0
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.0059169602155826
+          },
+          "general": {
+            "energy": -55.16740251033978,
+            "lambda_vector": [
+              0.02,
+              0.03,
+              0.05
+            ],
+            "omega": 0.1,
+            "hilbert_coupling_strength": [
+              0.044721359549995794,
+              0.0670820393249937,
+              0.1118033988749895
+            ],
+            "nuclear_repulsion": 3.57483157179116,
+            "s_squared": 2.00595432207247
+          }
+        }
+      }
+    }
+  }
+}
