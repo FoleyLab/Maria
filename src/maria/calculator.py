@@ -199,6 +199,8 @@ class CQEDCalculator:
         # Single funnel for energy(), energy_and_gradient(), cis(), and
         # response(), so one call here covers every path that runs an SCF.
         validate_geometry_against_config(geometry, self.config)
+        if not self.config.quiet:
+            output.startup_banner()
 
         if self.config.is_unrestricted:
             scf = self._make_unrestricted_scf(geometry)
