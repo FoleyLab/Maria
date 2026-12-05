@@ -8,6 +8,28 @@
 # maria
 A package for ab initio cavity quantum electrodynamics methods
 
+## Roadmap
+
+Maria is in early development. Planned work, roughly in order:
+
+1. **Mean-field and response methods (in progress).** Port the capabilities of
+   [cqed-scf](https://github.com/FoleyLab/cqed-scf) into Maria modules:
+   CQED-RHF/UHF and CQED-RKS/UKS energies and analytic gradients, geometry
+   optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
+   providing integrals and SCF guesses.
+2. **Documentation, testing, and a first stable release.** Port the cqed-scf
+   test suite and documentation, then tag a stable version archived on Zenodo
+   with a DOI.
+3. **Correlated ab initio QED methods (near-term goal).** Integrate the
+   correlated methods from [qed-ci](https://github.com/FoleyLab/qed-ci):
+   QED-FCI, QED-CASCI, and ground-state and state-averaged QED-CASSCF
+   (including SA-QED-CASSCF analytic gradients), in the `maria.correlated`
+   subpackage. These rely on a compiled
+   C/C++ CI/CASSCF kernel, so this step also adds a compiled-extension build
+   to Maria.
+4. **New developments.** Further correlated and polaritonic methods built on
+   this foundation.
+
 ## Namesake
 
 <p align="center">
