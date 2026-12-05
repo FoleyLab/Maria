@@ -1,2 +1,43 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/maria_cavity_dark.svg">
+    <img alt="Maria: two cavity mirrors holding a standing wave with a molecule at its centre" src="docs/logo/maria_cavity_light.svg" width="640">
+  </picture>
+</p>
+
 # maria
 A package for ab initio cavity quantum electrodynamics methods
+
+## Roadmap
+
+Maria is in early development. Planned work, roughly in order:
+
+1. **Mean-field and response methods (in progress).** Port the capabilities of
+   [cqed-scf](https://github.com/FoleyLab/cqed-scf) into Maria modules:
+   CQED-RHF/UHF and CQED-RKS/UKS energies and analytic gradients, geometry
+   optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
+   providing integrals and SCF guesses.
+2. **Documentation, testing, and a first stable release.** Port the cqed-scf
+   test suite and documentation, then tag a stable version archived on Zenodo
+   with a DOI.
+3. **Correlated ab initio QED methods (near-term goal).** Integrate the
+   correlated methods from [qed-ci](https://github.com/FoleyLab/qed-ci):
+   QED-FCI, QED-CASCI, and ground-state and state-averaged QED-CASSCF
+   (including SA-QED-CASSCF analytic gradients), in the `maria.correlated`
+   subpackage. These rely on a compiled
+   C/C++ CI/CASSCF kernel, so this step also adds a compiled-extension build
+   to Maria.
+4. **New developments.** Further correlated and polaritonic methods built on
+   this foundation.
+
+## Namesake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/maria_logo_dark.png">
+    <img alt="ASCII-art portrait of Maria Goeppert Mayer" src="docs/logo/maria_logo_light.png" width="480">
+  </picture>
+</p>
+
+Maria is named for Maria Goeppert Mayer (1906–1972), who shared the 1963 Nobel Prize in Physics for the nuclear shell model.
+The portrait above is an ASCII-art rendering of a photograph of her. The logo files, a startup banner, and the script that makes the ASCII versions are in [`docs/logo`](docs/logo).

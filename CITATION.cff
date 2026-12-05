@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Maria in your research, please cite it as below."
+title: "Maria: ab initio cavity quantum electrodynamics"
+type: software
+authors:
+  - family-names: "Foley"
+    given-names: "Jonathan J."
+    name-suffix: "IV"
+    orcid: "https://orcid.org/0000-0001-8814-4444"
+  - family-names: "Vu"
+    given-names: "Nam"
+    orcid: "https://orcid.org/0000-0002-3250-6941"
+  - family-names: "Ampoh"
+    given-names: "Kenny"
+  - family-names: "Manderna"
+    given-names: "Ruby"
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/FoleyLab/Maria"
+keywords:
+  - quantum chemistry
+  - cavity quantum electrodynamics
+  - polaritonic chemistry
+  - Pauli-Fierz Hamiltonian
+  - Psi4

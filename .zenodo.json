@@ -1,0 +1,22 @@
+{
+  "title": "Maria: ab initio cavity quantum electrodynamics",
+  "upload_type": "software",
+  "description": "Maria is a Python package for ab initio cavity quantum electrodynamics built on Psi4. It provides QED-HF and QED-KS (restricted and unrestricted) energies, analytic gradients, geometry optimization and molecular dynamics, QED-SAPT0 interaction energies, and QED-CIS polaritonic excited states.",
+  "creators": [
+  {"name": "Foley, Jonathan J., IV", "orcid": "0000-0001-8814-4444"},
+  {"name": "Vu, Nam", "orcid": "0000-0002-3250-6941"},
+  {"name": "Ampoh, Kenny"},
+  {"name": "Manderna, Ruby"}
+  ],
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "quantum chemistry",
+    "cavity quantum electrodynamics",
+    "polaritonic chemistry",
+    "Pauli-Fierz Hamiltonian",
+    "Psi4"
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/FoleyLab/cqed-scf", "relation": "isDerivedFrom", "scheme": "url"}
+  ]
+}
