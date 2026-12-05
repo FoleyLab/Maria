@@ -169,3 +169,47 @@ def test_sapt_component_suppressed_when_quiet(capsys):
     output.set_quiet(True)
     output.sapt_component("Elst10, r", -0.5)
     assert capsys.readouterr().out == ""
+
+def test_startup_banner_prints_once_per_session(capsys, monkeypatch):
+    _reset_verbosity()
+    monkeypatch.setattr(output, "_startup_banner_shown", False)
+    output.startup_banner()
+    first = capsys.readouterr().out
+    assert "named for Maria Goeppert Mayer" in first
+    assert "Maria v" in first
+    output.startup_banner()
+    assert capsys.readouterr().out == ""
+    output.startup_banner(force=True)
+    assert "Maria v" in capsys.readouterr().out
+
+
+def test_startup_banner_suppressed_when_quiet(capsys, monkeypatch):
+    _reset_verbosity()
+    monkeypatch.setattr(output, "_startup_banner_shown", False)
+    output.set_quiet(True)
+    output.startup_banner()
+    _reset_verbosity()
+    assert capsys.readouterr().out == ""
+    assert output._startup_banner_shown is False
+
+
+def test_calculator_prints_banner_only_when_not_quiet(capsys, monkeypatch):
+    import numpy as np
+
+    _reset_verbosity()
+    mol = """
+    0 1
+    H 0 0 0
+    H 0 0 0.74
+    symmetry c1
+    """
+    opts = {"basis": "sto-3g", "scf_type": "pk"}
+
+    monkeypatch.setattr(output, "_startup_banner_shown", False)
+    CQEDCalculator(config=CQEDConfig(lambda_vector=np.array([0.0, 0.0, 0.05]),
+                                     psi4_options=opts, quiet=True)).energy(mol)
+    assert "named for Maria Goeppert Mayer" not in capsys.readouterr().out
+
+    CQEDCalculator(config=CQEDConfig(lambda_vector=np.array([0.0, 0.0, 0.05]),
+                                     psi4_options=opts, quiet=False)).energy(mol)
+    assert "named for Maria Goeppert Mayer" in capsys.readouterr().out

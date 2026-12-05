@@ -46,7 +46,7 @@ config = CQEDConfig(
     multiplicity=2,
     dispersion_policy="none",
     debug=False,
-    quiet=True,  # SILENT: suppress all stdout (CQED-SCF + Psi4 engine output)
+    quiet=False,  # SILENT: suppress all stdout (CQED-SCF + Psi4 engine output)
 )
 
 print(config)

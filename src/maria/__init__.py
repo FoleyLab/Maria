@@ -16,6 +16,7 @@ from .version import __version__
 from .config import CQEDConfig
 from .calculator import CQEDCalculator, CQEDRHFCalculator
 from .sapt import QEDSAPT0Driver, QEDSAPT0Results
+from .utils.output import startup_banner as print_banner
 
 _LAZY = {
     "CQEDSCF": ("maria.scf.restricted", "CQEDSCF"),
@@ -45,4 +46,4 @@ def __getattr__(name):
 
 
 __all__ = ["__version__", "CQEDConfig", "CQEDCalculator", "CQEDRHFCalculator",
-           "QEDSAPT0Driver", "QEDSAPT0Results", *_LAZY]
+           "QEDSAPT0Driver", "QEDSAPT0Results", "print_banner", *_LAZY]

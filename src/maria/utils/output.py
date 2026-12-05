@@ -83,6 +83,31 @@ def echo(message: str = "") -> None:
     return None
 
 
+_startup_banner_shown: bool = False
+
+
+def startup_banner(force: bool = False) -> None:
+    """Print the ASCII Maria portrait and wordmark with the package version.
+
+    Shown once per Python session (the first non-quiet calculation), so scans
+    and loops don't repeat it.  ``force=True`` prints it again regardless.
+    Nothing is printed while output is quiet.
+    """
+
+    global _startup_banner_shown
+    if is_quiet() or (_startup_banner_shown and not force):
+        return None
+    from importlib.resources import files
+
+    from maria.version import __version__
+
+    art = files("maria").joinpath("data/maria_banner.txt").read_text(encoding="utf-8")
+    echo(art.rstrip("\n"))
+    echo(f"\n  Maria v{__version__}  |  https://github.com/FoleyLab/Maria\n")
+    _startup_banner_shown = True
+    return None
+
+
 def banner(title: str) -> None:
     """Print a Psi4-style emphasized header."""
 
