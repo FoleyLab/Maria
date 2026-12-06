@@ -6,6 +6,8 @@
 </p>
 
 # maria
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889541.svg)](https://doi.org/10.5281/zenodo.24889541)
+
 A package for ab initio cavity quantum electrodynamics methods
 
 ## Roadmap
@@ -29,6 +31,31 @@ Maria is in early development. Planned work, roughly in order:
    to Maria.
 4. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
+
+## How to cite
+
+If you use Maria in your research, please cite it:
+
+> Foley, J. J., IV; Vu, N.; Ampoh, K.; Manderna, R. *Maria: ab initio cavity
+> quantum electrodynamics*. Zenodo, 2026.
+> [doi:10.5281/zenodo.24889541](https://doi.org/10.5281/zenodo.24889541)
+
+```bibtex
+@software{maria,
+  author    = {Foley, IV, Jonathan J. and Vu, Nam and Ampoh, Kenny and Manderna, Ruby},
+  title     = {Maria: ab initio cavity quantum electrodynamics},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24889541},
+  url       = {https://doi.org/10.5281/zenodo.24889541}
+}
+```
+
+This DOI always resolves to the latest release. To cite a specific version,
+use that version's DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.24889541)
+(v0.1.0 is [10.5281/zenodo.24889542](https://doi.org/10.5281/zenodo.24889542)).
+GitHub's "Cite this repository" button reads the same information from
+[`CITATION.cff`](CITATION.cff).
 
 ## Namesake
 
