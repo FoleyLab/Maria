@@ -15,6 +15,15 @@ authors:
   - family-names: "Manderna"
     given-names: "Ruby"
 version: 0.1.0
+doi: "10.5281/zenodo.24889541"
+date-released: "2026-12-06"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24889541"
+    description: "Concept DOI for all versions of Maria"
+  - type: doi
+    value: "10.5281/zenodo.24889542"
+    description: "DOI for Maria v0.1.0"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/FoleyLab/Maria"
 keywords:
