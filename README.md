@@ -8,7 +8,7 @@
 # maria
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889541.svg)](https://doi.org/10.5281/zenodo.24889541)
 
-A package for ab initio cavity quantum electrodynamics methods
+An open-source package for ab initio cavity quantum electrodynamics methods
 
 ## Roadmap
 
@@ -36,14 +36,14 @@ Maria is in early development. Planned work, roughly in order:
 
 If you use Maria in your research, please cite it:
 
-> Foley, J. J., IV; Vu, N.; Ampoh, K.; Manderna, R. *Maria: ab initio cavity
+> Foley, J. J., IV; Vu, N.; Ampoh, K.; Manderna, R. *Maria: open-source ab initio cavity
 > quantum electrodynamics*. Zenodo, 2026.
 > [doi:10.5281/zenodo.24889541](https://doi.org/10.5281/zenodo.24889541)
 
 ```bibtex
 @software{maria,
   author    = {Foley, IV, Jonathan J. and Vu, Nam and Ampoh, Kenny and Manderna, Ruby},
-  title     = {Maria: ab initio cavity quantum electrodynamics},
+  title     = {Maria: open-source ab initio cavity quantum electrodynamics},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.24889541},
