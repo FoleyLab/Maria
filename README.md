@@ -14,12 +14,12 @@ An open-source package for ab initio cavity quantum electrodynamics methods
 
 Maria is in early development. Planned work, roughly in order:
 
-1. **Mean-field and response methods (in progress).** Port the capabilities of
+1. **Mean-field and response methods (completed).** Port the capabilities of
    [cqed-scf](https://github.com/FoleyLab/cqed-scf) into Maria modules:
    CQED-RHF/UHF and CQED-RKS/UKS energies and analytic gradients, geometry
    optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
    providing integrals and SCF guesses.
-2. **Documentation, testing, and a first stable release.** Port the cqed-scf
+2. **Documentation, testing, and a first stable release (completed).** Port the cqed-scf
    test suite and documentation, then tag a stable version archived on Zenodo
    with a DOI.
 3. **Correlated ab initio QED methods (near-term goal).** Integrate the
