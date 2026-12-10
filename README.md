@@ -66,5 +66,22 @@ GitHub's "Cite this repository" button reads the same information from
   </picture>
 </p>
 
-Maria is named for Maria Goeppert Mayer (1906–1972), who predicted the phenomenon of two-photon absorption, and who shared the 1963 Nobel Prize in Physics for the nuclear shell model.  To learn more about Maria Goeppert Mayer, listen to [this interview with Prof. Katja Lindenberg](https://www.buzzsprout.com/1442191/episodes/8494742-episode-11-statistical-mechanics-with-prof-katja-lindenberg) who was colleagues with Maria at UC San Diego, and [this interview with Jeamme Chia](https://www.buzzsprout.com/1442191/episodes/7573144-episode-8-interview-with-jeamme-chia-on-maria-goeppert-mayer) who wrote about Maria's time at Sarah Lawrence College and her involvement with the Manhattan Project.
-The portrait above is an ASCII-art rendering of a photograph of her. The logo files, a startup banner, and the script that makes the ASCII versions are in [`docs/logo`](docs/logo).
+Maria is named for Maria Goeppert Mayer (1906–1972), who predicted the
+phenomenon of two-photon absorption in her 1931 doctoral dissertation and
+shared the 1963 Nobel Prize in Physics for the nuclear shell model. To
+formulate two-photon absorption, she introduced a canonical gauge
+transformation that shifts light–matter coupling from the minimal-coupling
+($\mathbf{p} \cdot \mathbf{A}$) form into the electric dipole, or **length
+gauge** ($-\boldsymbol{\mu} \cdot \mathbf{E}$). Decades later, Power, Zienau,
+and Woolley generalized her semi-classical transformation to quantized
+electromagnetic fields—yielding the **Power–Zienau–Woolley (PZW)
+transformation** that maps the Coulomb-gauge Pauli–Fierz Hamiltonian into the
+length-gauge Hamiltonian (complete with dipole self-energy) used throughout
+this package.
+
+To learn more about Maria Goeppert Mayer, listen to [this interview with Prof. Katja Lindenberg](https://www.buzzsprout.com/1442191/episodes/8494742-episode-11-statistical-mechanics-with-prof-katja-lindenberg),
+who was colleagues with Maria at UC San Diego, and [this interview with Jeamme Chia](https://www.buzzsprout.com/1442191/episodes/7573144-episode-8-interview-with-jeamme-chia-on-maria-goeppert-mayer),
+who wrote about Maria's time at Sarah Lawrence College and her involvement with
+the Manhattan Project. The portrait above is an ASCII-art rendering of a
+photograph of her. The logo files, a startup banner, and the script that makes
+the ASCII versions are in [`docs/logo`](docs/logo).
