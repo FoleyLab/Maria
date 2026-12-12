@@ -32,6 +32,11 @@ Maria is in early development. Planned work, roughly in order:
 4. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 
+The [wavefunction analysis proposal](docs/theory/wavefunction_analysis.md)
+describes how to extract atomic charges, bond orders, localized orbitals, and
+visualizations from a converged CQED-SCF calculation. It includes the working
+equations and a staged implementation plan.
+
 ## How to cite
 
 If you use Maria in your research, please cite it:
