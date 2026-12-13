@@ -11,25 +11,6 @@
 
 An open-source package for ab initio cavity quantum electrodynamics methods
 
-## Two-photon absorption
-
-Maria Goeppert Mayer predicted two-photon absorption (TPA) in 1931.
-These examples explore it in *para*-nitroaniline, a model donor–acceptor
-molecule.
-
-- The [sum-over-states example](examples/qed-cis/pna_tpa.py) shows how
-  intermediate states interfere in molecular TPA.
-  Run `python examples/qed-cis/pna_tpa.py --cavity` to follow the molecular
-  line into lower and upper polaritons and check photon cutoff convergence.
-- The [self-contained pQED notebook](examples/pqed/pna_pqed_tpa.ipynb)
-  compares a model built from cavity-free CIS states with direct QED-CIS.
-  The spectra show how similar polariton splittings can accompany different
-  distributions of absorption intensity.
-
-The [TPA theory note](docs/theory/tpa_sos.md) explains polarization, linewidths
-and cross sections in Göppert-Mayer units. See [all examples](examples/README.md)
-for other methods and the [example style guide](examples/README.md#writing-examples).
-
 ## Roadmap
 
 Maria is in early development. Planned work, roughly in order:
@@ -110,3 +91,23 @@ who wrote about Maria's time at Sarah Lawrence College and her involvement with
 the Manhattan Project. The portrait above is an ASCII-art rendering of a
 photograph of her. The logo files, a startup banner, and the script that makes
 the ASCII versions are in [`docs/logo`](docs/logo).
+
+## Two-photon absorption
+
+Maria Goeppert Mayer predicted two-photon absorption (TPA) in 1931.
+These examples explore it in *para*-nitroaniline, a model donor–acceptor
+molecule.
+
+- The [sum-over-states example](examples/qed-cis/pna_tpa.py) shows how
+  intermediate states interfere in molecular TPA.
+  Run `python examples/qed-cis/pna_tpa.py --cavity` to follow the molecular
+  line into lower and upper polaritons and check photon cutoff convergence.
+- The [self-contained pQED notebook](examples/pqed/pna_pqed_tpa.ipynb)
+  compares a model built from cavity-free CIS states with direct QED-CIS.
+  The spectra show how similar polariton splittings can accompany different
+  distributions of absorption intensity.
+
+The [TPA theory note](docs/theory/tpa_sos.md) explains polarization, linewidths
+and cross sections in Göppert-Mayer units. See [all examples](examples/README.md)
+for other methods and the [example style guide](examples/README.md#writing-examples).
+
