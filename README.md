@@ -19,7 +19,8 @@ Maria is in early development. Planned work, roughly in order:
    [cqed-scf](https://github.com/FoleyLab/cqed-scf) into Maria modules:
    CQED-RHF/UHF and CQED-RKS/UKS energies and analytic gradients, geometry
    optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
-   providing integrals and SCF guesses.
+   providing integrals and SCF guesses.  Basic wavefunction analysis capabilities are also available.
+   [Illustrative examples of each method ship with this package](examples/)
 2. **Documentation, testing, and a first stable release (completed).** Port the cqed-scf
    test suite and documentation, then tag a stable version archived on Zenodo
    with a DOI.
