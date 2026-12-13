@@ -73,7 +73,7 @@ GitHub's "Cite this repository" button reads the same information from
 </p>
 
 Maria is named for Maria Goeppert Mayer (1906–1972), who predicted the
-phenomenon of [two-photon absorption](## Two-photon absorption) in her 1931 doctoral dissertation and
+phenomenon of [two-photon absorption](#two-photon-absorption) in her 1931 doctoral dissertation and
 shared the 1963 Nobel Prize in Physics for the nuclear shell model. To
 formulate two-photon absorption, she introduced a canonical gauge
 transformation that shifts light–matter coupling from the minimal-coupling
