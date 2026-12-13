@@ -3,6 +3,7 @@
 import numpy as np
 import opt_einsum as oe
 import psi4
+from maria.scf import ao_density
 import time 
 
 
@@ -31,22 +32,24 @@ class CQEDGradient:
     # =========================
 
     def compute(self, scf):
+        density = ao_density(scf)
+        total_density = density.total
         if self.canonical == "psi4":
             t0 = time.time()
-            canonical_grad = self._canonical_gradient_psi4(scf)
+            canonical_grad = self._canonical_gradient_psi4(scf, density.alpha)
             print("Psi4 canonical gradient time: {:.4f} s".format(time.time() - t0))
         elif self.canonical == "exact":
             t0 = time.time()
-            canonical_grad = self._canonical_gradient_exact(scf)
+            canonical_grad = self._canonical_gradient_exact(scf, total_density)
             print("Exact canonical gradient time: {:.4f} s".format(time.time() - t0))
         else:
             raise ValueError("canonical must be 'psi4' or 'exact'")
         
         t0 = time.time()
-        quad_grad = self._quadrupole_gradient(scf)
+        quad_grad = self._quadrupole_gradient(scf, total_density)
         print("Quadrupole gradient time: {:.4f} s".format(time.time() - t0))
         t0 = time.time()
-        dipole_grad = self._dipole_dipole_gradient(scf)
+        dipole_grad = self._dipole_dipole_gradient(scf, density.alpha)
         print("Dipole–dipole gradient time: {:.4f} s".format(time.time() - t0))
 
         grad = canonical_grad + quad_grad + dipole_grad
@@ -63,12 +66,11 @@ class CQEDGradient:
     # Canonical RHF gradients
     # =========================
 
-    def _canonical_gradient_psi4(self, scf):
-        # wfn = self._update_wfn_with_cqed(scf) #<-- update wfn to reflect CQED-RHF density
+    def _canonical_gradient_psi4(self, scf, alpha_density):
         wfn = scf["wfn"]
         if self.debug:
             D_wfn = np.asarray(wfn.Da())
-            assert np.allclose(D_wfn, scf["density"], atol=1e-10)
+            assert np.allclose(D_wfn, alpha_density, atol=1e-10)
 
         # Copy, not a view: np.asarray on a Psi4 matrix aliases its buffer
         # (see docs/notes/psi4_array_aliasing.md).  np.array rather than
@@ -77,8 +79,8 @@ class CQEDGradient:
         # form costs nothing and survives the pin being relaxed.
         return np.array(psi4.core.scfgrad(wfn), copy=True)
 
-    def _canonical_gradient_exact(self, scf):
-        D = 2.0 * scf["density"]
+    def _canonical_gradient_exact(self, scf, total_density):
+        D = total_density
         C = scf["coefficients"]
         C_p4 = psi4.core.Matrix.from_array(C)
 
@@ -162,15 +164,14 @@ class CQEDGradient:
     # CQED-specific gradients
     # =========================
 
-    def _quadrupole_gradient(self, scf):
-        D = scf["density"]
+    def _quadrupole_gradient(self, scf, total_density):
         mints = scf["mints"]
         natom = scf["natom"]
         lam = self.lambda_vector
 
         multipole = np.asarray(
             mints.multipole_grad(
-                psi4.core.Matrix.from_array(2.0 * D),
+                psi4.core.Matrix.from_array(total_density),
                 2,
                 [0.0, 0.0, 0.0],
             )
@@ -216,8 +217,9 @@ class CQEDGradient:
 
         return dse_grad
 
-    def _dipole_dipole_gradient(self, scf):
-        D = scf["density"]
+    def _dipole_dipole_gradient(self, scf, alpha_density):
+        # The two identical closed-shell spin channels each contribute exchange.
+        D = alpha_density
         d_ao = scf["d_ao"]
         mints = scf["mints"]
         natom = scf["natom"]

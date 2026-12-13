@@ -7,13 +7,52 @@ scripts from Maria were not ported; they remain available in
 
 | Subfolder | Content | Key files |
 |---|---|---|
-| `qed-rhf/` | CQED-RHF energy and gradient | examples/qed-rhf/cqed_rhf_energy.py; examples/qed-rhf/cqed_rhf_energy_gradient.py |
+| `qed-rhf/` | CQED-RHF energy, gradient and atomic charges | [Energy](./qed-rhf/cqed_rhf_energy.py), [gradient](./qed-rhf/cqed_rhf_energy_gradient.py), [Mulliken charges](./qed-rhf/mulliken_charges.py) |
 | `qed-rks/` | QED-DFT (RKS/PBE0/wB97X-D), projected gradients, H2 dimer example | examples/qed-rks/cqed_dft_energy_gradient.py; examples/qed-rks/h2_dimer_example.py; examples/qed-rks/h2_dimer_qed_dft_wb97x.ipynb |
 | `qed-sapt0/` | QED-SAPT0 components: cavity-free comparison with native Psi4 SAPT0, He dimer (dense), benzene dimer (density-fitted); scans/ subfolder | examples/qed-sapt0/sapt0_water_methylamine_density_fitting_vs_native_psi4.py; examples/qed-sapt0/cqed_sapt0_he_dimer_full_eri.py; examples/qed-sapt0/cqed_sapt0_benzene_dimer_density_fitting.py |
 | `qed-uhf/` | CQED-UHF open-shell energies with psi4 reference baselines | examples/qed-uhf/cqed_uhf_h2o_singlet.py; examples/qed-uhf/cqed_uhf_oh_doublet.py |
-| `qed-cis/` | Polaritonic excited states on CQED-HF/KS references | (see folder) |
+| `qed-cis/` | Polaritonic excited states and molecular and cavity-dressed two-photon absorption | [pNA sum over states](./qed-cis/pna_tpa.py), [all QED-CIS examples](https://github.com/FoleyLab/Maria/tree/main/examples/qed-cis) |
+| `pqed/` | Parametrized Pauli–Fierz models in an electronic eigenbasis | [pNA TPA with pQED and direct QED-CIS](./pqed/pna_pqed_tpa.ipynb) |
 | `optimization/` | BFGS, projected gradients, frequency analysis, nitrobenzene isomers | examples/optimization/cqed_dft_projected_gradient.py; examples/optimization/example_ZPE_meta.py; examples/optimization/example_ZPE_ortho.py |
 | `molecular-dynamics/` | Velocity-Verlet MD with frozen atoms (water + nitrobenzene) | examples/molecular-dynamics/h2o_md_basic.py; examples/molecular-dynamics/md_water_freeze_oxygen.ipynb; examples/molecular-dynamics/nitrobenzene_frozen_br.py |
+
+## Writing examples
+
+Write for a student who knows the scientific question and is opening Maria
+for the first time. Make the calculation easy to follow from top to bottom.
+The [Mulliken example](./qed-rhf/mulliken_charges.py) is a short template.
+
+1. **Ask one question.** State it in the opening docstring or notebook cell.
+   Include the run command, any optional dependencies and expected output files.
+   Choose a small system that illustrates the effect.
+2. **Make it stand alone.** Include the geometry, imports and settings.
+   Avoid local paths, running other examples for their definitions, and
+   notebook cells that depend on hidden state. Put reusable scientific
+   calculations in Maria so examples can call them directly.
+3. **Show the public interface.** Lay out the geometry, Psi4 options,
+   `CQEDConfig`, `CQEDCalculator(config=config)`, calculation and results in
+   that order. Use `config.copy_with(...)` to highlight a single change in a
+   comparison. Explain why a lower-level interface is needed if you use one.
+4. **Comment the science.** Use short comments to explain the role of a
+   module, a choice of polarization or the meaning of a result. Keep names
+   descriptive. Label units, axes and table columns. Explain how to interpret
+   the sign or scale of the effect.
+5. **Give the reader a check.** When appropriate, compare with Psi4 at zero
+   coupling, a known limit or a converged reference. Keep the geometry,
+   basis and orientation fixed when comparing cavity effects. Identify
+   approximations that limit what the example can demonstrate.
+6. **Run it fresh.** Run the script from the repository root or restart the
+   notebook kernel and run all cells in order. Check the output, add the
+   example to the table above and put numerical regression tests in `tests/`.
+
+### Parameter ownership
+
+- Put basis, SCF type, convergence thresholds and DFT grid settings in
+  `psi4_options`.
+- Put coupling, frequency, reference, functional, density fitting, charge,
+  multiplicity and dispersion policy in `CQEDConfig`.
+- Start every geometry string with charge and multiplicity matching the
+  configuration. Set units and coordinate frame explicitly where relevant.
 
 ## QED-SAPT0 examples (`qed-sapt0/`)
 
@@ -106,13 +145,3 @@ origin keeps the cavity-mediated dispersion independent of where the dimer sits
 in space. This matters most for distance scans (see
 [`qed-sapt0/scans/scan_readme.md`](https://github.com/FoleyLab/Maria/blob/main/examples/qed-sapt0/scans/scan_readme.md)). It has no
 effect in the λ = 0 comparison above.
-
-## Parameter Ownership
-
-- Put standard Psi4 electronic-structure settings in `psi4_options`: basis set, SCF type,
-  convergence thresholds, and DFT grid settings.
-- Put package-level calculation settings in `CQEDConfig`: cavity coupling vector, photon
-  frequency, reference, functional, density-fitting flag, charge, multiplicity, dispersion
-  policy, and debug flag.
-- Include charge and multiplicity in geometry strings too. This keeps examples unambiguous when
-  they are run directly with Psi4.

@@ -7,6 +7,7 @@ Both modules import Psi4; they are loaded on first attribute access.
 """
 
 _LAZY = {
+    "ao_density": "density",
     "CQEDSCF": "restricted",
     "CQEDRHFSCF": "restricted",
     "CQEDUSCF": "unrestricted",

@@ -13,5 +13,7 @@ Derivations behind the implemented methods are kept as LaTeX sources in
 :maxdepth: 1
 
 theory/SAPT_NOTE
+theory/tpa_sos
+theory/wavefunction_analysis
 notes/psi4_array_aliasing
 ```

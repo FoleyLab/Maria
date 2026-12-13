@@ -6,6 +6,7 @@
 src/maria/
   config.py         CQEDConfig: cavity and electronic-structure settings
   calculator.py     CQEDCalculator: the user-facing facade
+  analysis.py       Mulliken populations from converged AO densities
   scf/              restricted (QED-RHF/RKS) and unrestricted (QED-UHF/UKS) SCF
   gradients/        analytic nuclear gradients
   sapt/             QED-SAPT0 driver, DSE integral contexts, results
@@ -20,6 +21,12 @@ docs/               this documentation (Sphinx + MyST)
 
 Every module ported from cqed-scf starts with a comment naming its original
 path.
+
+## Writing examples
+
+Follow the [example style guide](examples.md#writing-examples) for scripts
+and notebooks. It covers the public API, standalone execution, comments
+and scientific checks.
 
 ## Running the tests
 

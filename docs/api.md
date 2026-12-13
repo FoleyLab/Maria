@@ -10,6 +10,7 @@ The recommended interface is {class}`maria.CQEDConfig` together with
 
    maria.config
    maria.calculator
+   maria.analysis
    maria.scf
    maria.gradients
    maria.sapt
