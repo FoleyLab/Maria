@@ -14,6 +14,7 @@ import numpy as np
 import psi4
 import pytest
 
+from maria.scf import ao_density
 from maria.scf.restricted import CQEDSCF
 
 
@@ -106,6 +107,17 @@ def test_coefficients_are_orthonormal_and_consistent_with_the_density(scf_result
     Cocc = C[:, :ndocc]
     np.testing.assert_allclose(D, Cocc @ Cocc.T, atol=1e-12)
     np.testing.assert_allclose(scf_results["Co"], Cocc, atol=1e-12)
+    density = ao_density(scf_results)
+    assert density.alpha is density.beta
+    assert not np.shares_memory(density.alpha, D)
+    np.testing.assert_allclose(density.alpha, Cocc @ Cocc.T, atol=1e-12)
+    np.testing.assert_array_equal(density.spin, 0.0)
+    assert density.expectation(S) == pytest.approx(2 * ndocc)
+    with pytest.raises(ValueError, match="AO dimensions"):
+        density.expectation(np.ones((1, 1)))
+    mu = np.asarray(scf_results["mints"].ao_dipole())
+    dipole_from_orbitals = [2 * np.trace(Cocc.T @ op @ Cocc) for op in mu]
+    np.testing.assert_allclose(scf_results["dipole_el"], dipole_from_orbitals, atol=1e-12)
     np.testing.assert_allclose(scf_results["Cv"], C[:, ndocc:], atol=1e-12)
 
 

@@ -182,6 +182,7 @@ class QEDCISResults:
     transition_dipoles: Optional[np.ndarray] = None   # (nroot, 3), from the ground polariton
     oscillator_strengths: Optional[np.ndarray] = None  # (nroot,)
     davidson: Any = None                               # DavidsonResult, when used
+    state_dipoles: Optional[np.ndarray] = None  # (3, nroot, nroot), total molecular dipoles in a.u.
 
     @property
     def total_energies(self) -> np.ndarray:
@@ -471,7 +472,7 @@ class QEDCIS(CQEDResponse):
     # solve
     # -------------------------
 
-    def _make_results(self, eigenvalues, eigenvectors, davidson=None) -> QEDCISResults:
+    def _make_results(self, eigenvalues, eigenvectors, davidson=None, compute_state_dipoles=False) -> QEDCISResults:
         """Package eigenpairs with their polaritonic character."""
 
         nph, block = self.n_photon, self.block_size
@@ -482,7 +483,19 @@ class QEDCIS(CQEDResponse):
         block_weights = reference_weights + singles_weights
         photon_numbers = block_weights @ np.arange(nph + 1, dtype=float)
 
-        dipoles, strengths = self._transition_properties(packed, eigenvalues)
+        dipoles = strengths = state_dipoles = None
+        if getattr(self, "mu_mo", None) is not None:
+            moments = self._dipole_blocks(packed, compute_state_dipoles)
+            dipoles = moments[:, 0, :].T.copy()
+            strengths = (2.0 / 3.0) * (eigenvalues - eigenvalues[0]) * np.sum(dipoles**2, axis=1)
+            if compute_state_dipoles:
+                # Restore the constant omitted from the transition contractions.
+                ref = self.scf_results["dipole_el"] + self.scf_results["dipole_nuc"]
+                idx = np.arange(len(eigenvalues))
+                moments[:, idx, idx] += ref[:, None]
+                state_dipoles = moments
+        elif compute_state_dipoles:
+            raise ValueError("state dipoles require Cartesian dipole integrals")
 
         return QEDCISResults(
             eigenvalues=eigenvalues,
@@ -497,49 +510,29 @@ class QEDCIS(CQEDResponse):
             transition_dipoles=dipoles,
             oscillator_strengths=strengths,
             davidson=davidson,
+            state_dipoles=state_dipoles,
         )
 
-    def _transition_properties(self, packed, eigenvalues):
-        """Transition dipoles from the ground polariton, and oscillator strengths.
+    def _dipole_blocks(self, packed, all_pairs):
+        """Molecular dipoles relative to the SCF reference, for real singlet CIS.
 
-        The electronic dipole is diagonal in photon number, so
-
-            <Psi_0| mu |Psi_k> = sum_n [ sqrt(2) ( c_n^0 <mu_ov, t_n^k>
-                                                 + c_n^k <mu_ov, t_n^0> )
-                                       + <t_n^0, t_n^k mu_vv - mu_oo t_n^k> ]
-
-        The singles-singles term matters here in a way it does not for ordinary
-        CIS: the polaritonic ground state carries genuine singles amplitudes
-        because the bilinear coupling mixes |Phi_0,0> with |Phi_i^a,1>.  Any
-        constant (reference-expectation) part of the dipole drops out for k != 0
-        by orthogonality of the eigenvectors.
+        Apply the one-body operator to each requested bra, then overlap with
+        every ket. Photon number n is conserved. Default to just the ground
+        bra so ordinary oscillator strengths retain linear storage in roots.
         """
-
-        mu_mo = getattr(self, "mu_mo", None)
-        if mu_mo is None:
-            return None, None
-
         no, nv = self.ndocc, self.nvirt
-        mu_ov = mu_mo[:, :no, no:]
-        mu_oo = mu_mo[:, :no, :no]
-        mu_vv = mu_mo[:, no:, no:]
-
-        c = packed[:, :, 0]                                        # (nroot, nph+1)
+        c = packed[:, :, 0]
         t = packed[:, :, 1:].reshape(-1, self.n_photon + 1, no, nv)
-        c0, t0 = c[0], t[0]
-
-        ref_term = np.sqrt(2.0) * (
-            oe.contract("n,xia,knia->kx", c0, mu_ov, t, optimize="optimal")
-            + oe.contract("kn,xia,nia->kx", c, mu_ov, t0, optimize="optimal")
-        )
-        singles_term = oe.contract(
-            "nia,knib,xab->kx", t0, t, mu_vv, optimize="optimal"
-        ) - oe.contract("nia,knja,xij->kx", t0, t, mu_oo, optimize="optimal")
-
-        dipoles = ref_term + singles_term
-        omegas = eigenvalues - eigenvalues[0]
-        strengths = (2.0 / 3.0) * omegas * np.sum(dipoles**2, axis=1)
-        return dipoles, strengths
+        count = len(c) if all_pairs else 1
+        moments = np.empty((3, count, len(c)))
+        for axis, mu in enumerate(self.mu_mo):
+            ov = np.sqrt(2.0) * mu[:no, no:]
+            ref = oe.contract("pnia,ia->pn", t[:count], ov)
+            singles = (c[:count, :, None, None] * ov
+                       + t[:count] @ mu[no:, no:]
+                       - mu[:no, :no] @ t[:count])
+            moments[axis] = ref @ c.T + oe.contract("pnia,qnia->pq", singles, t)
+        return moments
 
     def kernel(
         self,
@@ -547,6 +540,7 @@ class QEDCIS(CQEDResponse):
         solver: str = "dense",
         tol: float = 1e-8,
         strict: bool = True,
+        compute_state_dipoles: bool = False,
         **davidson_kwargs,
     ) -> QEDCISResults:
         """Solve for the lowest roots.  Hermitian only, by design.
@@ -554,6 +548,8 @@ class QEDCIS(CQEDResponse):
         ``solver="dense"`` builds the full Hamiltonian and calls ``eigh`` -- the
         correctness anchor, O(N^4) in memory.  ``solver="davidson"`` never forms
         the Hamiltonian and costs ``(N_ph + 1)`` JK builds per iteration.
+        Set ``compute_state_dipoles=True`` to retain the entire molecular
+        dipole matrix for each Cartesian axis in the returned eigenbasis.
         """
 
         solver = solver.lower()
@@ -568,7 +564,7 @@ class QEDCIS(CQEDResponse):
             if nroots is not None:
                 nroots = min(int(nroots), eigenvalues.size)
                 eigenvalues, eigenvectors = eigenvalues[:nroots], eigenvectors[:, :nroots]
-            return self._make_results(eigenvalues, eigenvectors)
+            return self._make_results(eigenvalues, eigenvectors, compute_state_dipoles=compute_state_dipoles)
 
         if solver != "davidson":
             raise ValueError(f"solver must be 'dense' or 'davidson'; got {solver!r}")
@@ -594,7 +590,10 @@ class QEDCIS(CQEDResponse):
                 "QED-CIS Davidson did not converge; max residual "
                 f"{np.max(result.residual_norms):.3e} after {result.n_iterations} iterations"
             )
-        return self._make_results(result.eigenvalues, result.eigenvectors, davidson=result)
+        return self._make_results(
+            result.eigenvalues, result.eigenvectors, davidson=result,
+            compute_state_dipoles=compute_state_dipoles,
+        )
 
     def excitation_energies(self, nroots: Optional[int] = None, **kwargs) -> np.ndarray:
         return self.kernel(nroots=nroots, **kwargs).excitation_energies

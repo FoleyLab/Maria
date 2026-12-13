@@ -359,12 +359,13 @@ class CQEDCalculator:
         geometry=None,
         *,
         scf_results=None,
-        nroots: int = 5,
+        nroots: Optional[int] = 5,
         n_photon: int = 1,
         solver: str = "davidson",
         tol: float = 1e-8,
         print_results: bool = True,
         n_print=None,
+        compute_state_dipoles: bool = False,
         **driver_kwargs,
     ):
         """Compute QED-CIS polaritonic excited states.
@@ -388,8 +389,11 @@ class CQEDCalculator:
             A previously computed CQED-SCF result dictionary, to avoid repeating
             the reference calculation.
         nroots
-            Number of roots for the iterative solver.  Ignored (all roots are
-            returned) when ``solver="dense"``.
+            Number of roots including the ground state. Use None with the
+            dense solver for the full spectrum.
+        compute_state_dipoles
+            Populate state_dipoles (3, nroot, nroot) in atomic units, including
+            permanent molecular dipoles. Requires quadratic storage in roots.
         n_photon
             Highest photon-number state retained; ``1`` gives QED-CIS-1.
         solver
@@ -424,7 +428,10 @@ class CQEDCalculator:
                 n_photon=n_photon,
                 **driver_kwargs,
             )
-            results = driver.kernel(nroots=nroots, solver=solver, tol=tol)
+            results = driver.kernel(
+                nroots=nroots, solver=solver, tol=tol,
+                compute_state_dipoles=compute_state_dipoles,
+            )
 
             if print_results:
                 # Name the reference, not a TDDFT approximation.  With a

@@ -1,0 +1,9 @@
+{
+  "pyscf": "2.14.0",
+  "excitation_hartree": 0.2620159832089315,
+  "abs_mu_x": 1.6699430175405718,
+  "delta_linear": 806.2945928846533,
+  "delta_circular": 814.1987578902791,
+  "sigma_linear_gm": 30.031706828552558,
+  "sigma_circular_gm": 30.326109852296288
+}

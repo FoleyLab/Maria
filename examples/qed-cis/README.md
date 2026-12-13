@@ -7,6 +7,20 @@ Polaritonic excited states from the `maria` response module.
 | `mghp_polaritons.py` | LP/UP splitting of MgH+ in a resonant cavity, checked against the independent `qed-ci` determinant-basis reference |
 | `mghp_rabi_scan.py` | Rabi splitting versus coupling strength; the `split/lambda` column should be roughly constant in the linear regime |
 | `water_qed_cis_ks.py` | the Kohn-Sham path: QED-CIS on a QED-Kohn-Sham (B3LYP) reference |
+| [pna_tpa.py](pna_tpa.py) | para-nitroaniline two-photon absorption, molecular SOS convergence and resonant QED-CIS final states |
+
+Run `python examples/qed-cis/pna_tpa.py` from the repository root.
+Add `--cavity` for the zero-coupling control and LP/UP convergence through
+three photons. Add `--csv pna.csv` to write the molecular and dressed
+selected-line spectra for an x-polarized probe. The cavity scan uses dense
+diagonalization of up to 2,884 states and retains every intermediate.
+The example requests `compute_state_dipoles=True` to obtain the full
+molecular dipole matrices and calls `maria.spectroscopy.compute_tpa_sos`.
+See the [TPA theory note](../../docs/theory/tpa_sos.md) for the single-beam
+GM convention and the role of intermediate-state interference.
+The [pQED notebook](../pqed/pna_pqed_tpa.ipynb) uses the same geometry
+and compares direct QED-CIS with a product basis of cavity-free CIS
+eigenstates and photon Fock states.
 
 ## API
 

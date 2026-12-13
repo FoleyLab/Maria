@@ -125,8 +125,47 @@ validating them. [Orbital localization criteria](https://manual.q-chem.com/6.4/s
 
 ## Priorities and implementation plan
 
-1. **Atomic charge and spin tables.** Add an adapter in a proposed
-   `maria.analysis` module. Expose it through a proposed
+### Prerequisite: a common AO density accessor
+
+Given a converged SCF result dictionary, obtain a read-only snapshot with
+
+```python
+from maria.scf import ao_density
+
+density = ao_density(scf_results)
+electron_count = density.expectation(scf_results["mints"].ao_overlap().np)
+```
+
+For RHF/RKS, `density.alpha` and `density.beta` share a single copy of
+the one-spin matrix. For UHF/UKS, they are separate copies of the converged
+spin blocks. The accessor computes `density.total` and `density.spin` on
+demand. Editing a source array after construction leaves the snapshot intact.
+The original SCF dictionary retains the conventions in the table above.
+
+For a spin-independent one-electron operator $O$, `density.expectation(O)`
+computes $\mathrm{Tr}(PO)$. A stack of three electronic dipole AO matrices
+gives the Cartesian electronic dipole. The restricted SCF driver takes this
+expectation after final canonicalization. SAPT uses the same contraction when
+rebasing a monomer dipole into the dimer frame.
+
+The explicit restricted canonical and quadrupole gradient contractions take
+the total density. Dipole self-energy exchange uses a single spin block twice
+in the bilinear contraction and sums the two equal spin contributions. The
+Psi4 canonical gradient consumes the updated restricted wavefunction.
+
+**ROHF sequencing.** Start wavefunction analysis with the existing reference
+families. A future high-spin ROHF determinant has common spatial orbitals
+with different spin occupations. For example, the alpha projector contains
+the doubly and singly occupied columns, and the beta projector contains the
+doubly occupied columns for a highest-weight state. That solver could supply
+the same two spin densities. Keep the equal-spin shortcut specific to RHF/RKS.
+Treat ROHF orbital optimization, convergence, and validation as a separate
+method milestone.
+
+### User-facing milestones
+
+1. **Atomic charge and spin tables.** Use the common SCF density accessor in
+   a proposed `maria.analysis` module. Expose the analysis through a proposed
    `analysis = calc.analyze(geometry)` that uses the existing
    `CQEDCalculator._run_scf` dispatch once. A result can then serve
    `analysis.charges("mulliken")` and `analysis.charges("lowdin")` from the

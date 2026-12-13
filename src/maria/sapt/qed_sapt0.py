@@ -15,6 +15,7 @@ import numpy as np
 import psi4
 
 from maria.config import CQEDConfig
+from maria.scf import ao_density
 from maria.utils import output
 
 from maria.sapt.monomer import SAPTMonomer
@@ -462,12 +463,7 @@ class QEDSAPT0Driver:
             d_ao = sum(lambda_vector[i] * mu_ao[i] for i in range(3))
 
             # Densities are frame independent given the coefficients.
-            Co = monomer.Co
-            D = oe.contract("pi,qi->pq", Co, Co, optimize="optimal")
-
-            mu_el = np.array(
-                [2.0 * oe.contract("pq,pq->", mu_ao[i], D, optimize="optimal") for i in range(3)]
-            )
+            mu_el = ao_density(monomer.scf_results).expectation(mu_ao)
             nuclear_dipole = molecule.nuclear_dipole()
             mu_nuc = np.array([nuclear_dipole[0], nuclear_dipole[1], nuclear_dipole[2]])
 

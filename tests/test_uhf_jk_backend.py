@@ -5,6 +5,7 @@ import psi4
 import pytest
 
 from maria import CQEDConfig
+from maria.scf import ao_density
 from maria.scf.unrestricted import CQEDUSCF
 
 OH_STO3G = """
@@ -136,6 +137,19 @@ def test_unrestricted_results_are_explicitly_spin_resolved():
     }
     assert required <= results.keys()
     assert {"density", "coefficients", "orbital_energies", "ndocc"}.isdisjoint(results)
+    density = ao_density(results)
+    overlap = np.asarray(results["mints"].ao_overlap())
+    for block, key in ((density.alpha, "Coa"), (density.beta, "Cob")):
+        occupied = results[key]
+        np.testing.assert_allclose(block, occupied @ occupied.T, atol=1e-12)
+        assert np.trace(block @ overlap) == pytest.approx(occupied.shape[1])
+    np.testing.assert_allclose(density.spin, results["Da"] - results["Db"])
+    assert density.expectation(overlap) == pytest.approx(results["nalpha"] + results["nbeta"])
+    results["Da"].fill(0)
+    results["Db"].fill(0)
+    for block in (density.alpha, density.beta, density.total, density.spin):
+        assert not block.flags.writeable
+    assert density.expectation(overlap) == pytest.approx(9)
     np.testing.assert_allclose(results["Coa"], results["Ca"][:, : results["nalpha"]])
     np.testing.assert_allclose(results["Cob"], results["Cb"][:, : results["nbeta"]])
     assert results["method"] == results["reference"] == "uhf"
@@ -164,7 +178,10 @@ def test_uks_finalizes_jk_and_vbase():
         quiet=True,
     )
     engine = CQEDUSCF(OH_STO3G, config)
-    engine.run()
+    _, results = engine.run()
+    density = ao_density(results)
+    np.testing.assert_allclose(density.alpha, results["wfn"].Da().np, atol=1e-7)
+    np.testing.assert_allclose(density.beta, results["wfn"].Db().np, atol=1e-7)
 
     assert engine.jk_finalized
     assert engine.vpot_finalized

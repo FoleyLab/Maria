@@ -11,7 +11,8 @@ scripts from Maria were not ported; they remain available in
 | `qed-rks/` | QED-DFT (RKS/PBE0/wB97X-D), projected gradients, H2 dimer example | examples/qed-rks/cqed_dft_energy_gradient.py; examples/qed-rks/h2_dimer_example.py; examples/qed-rks/h2_dimer_qed_dft_wb97x.ipynb |
 | `qed-sapt0/` | QED-SAPT0 components: cavity-free comparison with native Psi4 SAPT0, He dimer (dense), benzene dimer (density-fitted); scans/ subfolder | examples/qed-sapt0/sapt0_water_methylamine_density_fitting_vs_native_psi4.py; examples/qed-sapt0/cqed_sapt0_he_dimer_full_eri.py; examples/qed-sapt0/cqed_sapt0_benzene_dimer_density_fitting.py |
 | `qed-uhf/` | CQED-UHF open-shell energies with psi4 reference baselines | examples/qed-uhf/cqed_uhf_h2o_singlet.py; examples/qed-uhf/cqed_uhf_oh_doublet.py |
-| `qed-cis/` | Polaritonic excited states on CQED-HF/KS references | (see folder) |
+| `qed-cis/` | Polaritonic excited states and molecular and cavity-dressed two-photon absorption | [pNA sum over states](qed-cis/pna_tpa.py), [all QED-CIS examples](qed-cis/README.md) |
+| `pqed/` | Parametrized Pauli–Fierz models in an electronic eigenbasis | [pNA TPA with pQED and direct QED-CIS](pqed/pna_pqed_tpa.ipynb) |
 | `optimization/` | BFGS, projected gradients, frequency analysis, nitrobenzene isomers | examples/optimization/cqed_dft_projected_gradient.py; examples/optimization/example_ZPE_meta.py; examples/optimization/example_ZPE_ortho.py |
 | `molecular-dynamics/` | Velocity-Verlet MD with frozen atoms (water + nitrobenzene) | examples/molecular-dynamics/h2o_md_basic.py; examples/molecular-dynamics/md_water_freeze_oxygen.ipynb; examples/molecular-dynamics/nitrobenzene_frozen_br.py |
 

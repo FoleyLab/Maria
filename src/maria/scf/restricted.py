@@ -5,6 +5,7 @@ import time
 import psi4
 import numpy as np
 import opt_einsum as oe
+from maria.scf.density import ao_density
 from maria.utils import output
 #from pkg_resources import parse_version
 
@@ -202,6 +203,7 @@ class CQEDSCF:
         # initial guess from Psi4 reference
         C = np.array(self.wfn.Ca(), copy=True)  # copy: _update_wfn_with_cqed writes to Ca()
         Cocc = C[:, :self.ndocc]
+        # Working one-spin density throughout the restricted SCF iterations.
         D = oe.contract("pi,qi->pq", Cocc, Cocc, optimize="optimal")
 
         # reuse previous density for MD if available
@@ -363,9 +365,8 @@ class CQEDSCF:
 
         self.D_prev = D.copy()
 
-        mu_el = np.array(
-            [2.0 * oe.contract("pq,pq->", mu_ao[i], D, optimize="optimal") for i in range(3)]
-        )
+        results = dict(reference=self.method, density=D)
+        mu_el = ao_density(results).expectation(mu_ao)
         mu_nuc = np.array(
             [self.mol.nuclear_dipole()[0], self.mol.nuclear_dipole()[1], self.mol.nuclear_dipole()[2]]
         )
@@ -379,10 +380,9 @@ class CQEDSCF:
 
         self._print_final_energy(E, len(iterations))
 
-        results = dict(
+        results.update(
             energy_scf=E,
             energy_psi4=E_psi4,
-            density=D,
             coefficients=C,
             Co=Cocc,
             Cv=C[:, self.ndocc :],
@@ -408,7 +408,6 @@ class CQEDSCF:
             nmo=self.nbf,
             natom=self.mol.natom(),
             method=self.method,
-            reference=self.method,
             functional=self.functional,
             density_fitting=self.density_fitting,
             x_alpha=self.x_alpha,
