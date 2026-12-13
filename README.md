@@ -21,9 +21,6 @@ Maria is in early development. Planned work, roughly in order:
    optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
    providing integrals and SCF guesses.  Basic wavefunction analysis capabilities are also available.
    [Illustrative examples of each method ship with this package](examples/)
-2. **Documentation, testing, and a first stable release (completed).** Port the cqed-scf
-   test suite and documentation, then tag a stable version archived on Zenodo
-   with a DOI.
 3. **Correlated ab initio QED methods (near-term goal).** Integrate the
    correlated methods from [qed-ci](https://github.com/FoleyLab/qed-ci):
    QED-FCI, QED-CASCI, and ground-state and state-averaged QED-CASSCF
@@ -33,11 +30,6 @@ Maria is in early development. Planned work, roughly in order:
    to Maria.
 4. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
-
-The [Mulliken example](examples/qed-rhf/mulliken_charges.py) compares atomic
-charges in water with and without a cavity. The
-[wavefunction analysis guide](docs/theory/wavefunction_analysis.md) covers
-the density accessor, working equations and planned extensions.
 
 ## How to cite
 
