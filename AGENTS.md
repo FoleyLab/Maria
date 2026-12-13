@@ -54,8 +54,8 @@ pytest tests/test_qed_cis_dense.py
 
 Canonical examples are organized by method into dedicated subfolders of
 `examples/`: `qed-rhf/`, `qed-rks/`, `qed-uhf/`, `qed-sapt0/`
-(with a `scans/` subfolder), `qed-cis/`, `optimization/`, and
-`molecular-dynamics/`. Lower-level diagnostic and development scripts
+(with a `scans/` subfolder), `qed-cis/`, `optimization/`,
+`molecular-dynamics/`, and `pqed/`. Lower-level diagnostic and development scripts
 remain in the original cqed-scf repository and were not ported. New examples should use `CQEDConfig` and `CQEDCalculator`
 unless they intentionally demonstrate a lower-level diagnostic interface.
 
@@ -116,6 +116,22 @@ energy = CQEDCalculator(config=config).energy(geometry)
 ```
 
 Reference example: `examples/qed-rhf/cqed_rhf_energy.py`.
+
+### Mulliken populations
+
+Run one SCF calculation and reuse its converged density for several quantities.
+This works for RHF, RKS, UHF and UKS with all-electron, non-ghost centers.
+
+```python
+analysis = CQEDCalculator(config=config).analyze(geometry)
+charges = analysis.charges("mulliken")
+electrons = analysis.populations("mulliken")
+spins = analysis.spin_populations("mulliken")
+```
+
+Arrays follow `analysis.symbols` in molecular order. See
+`examples/qed-rhf/mulliken_charges.py` for the Psi4 comparison. Löwdin
+populations and Mayer bond orders are reserved for human learning exercises.
 
 ### QED-UHF
 
@@ -462,8 +478,9 @@ of production-level numerical stability.
 - Prefer `apply_patch` for source and documentation edits.
 - Preserve unrelated user changes and inspect `git status` before editing.
 - Add or update a focused regression test for numerical or API changes.
-- Keep public examples aligned with the current `CQEDConfig` /
-  `CQEDCalculator` interface.
+- Before creating or editing examples, follow the
+  [example style guide](examples/README.md#writing-examples). Keep examples
+  self-contained and show the `CQEDConfig` and `CQEDCalculator` calls.
 - Run formatting/linting tools only when configured by the repository; do not
   introduce a new formatter as part of an unrelated change.
 - For physics changes, document the operator convention and the relevant

@@ -1,11 +1,32 @@
-# Proposed wavefunction analysis for CQED-SCF
+# Wavefunction analysis for CQED-SCF
 
-A first user example should answer “Which atoms gain electron density when I
-turn on the cavity?” with two calculations at the same geometry, basis, and
-orientation. A table of atomic charges and their changes is enough to answer
-that question. Bond orders and spatial plots can then show where the bonding
-changes. The methods and interface below are proposals for ground-state
-CQED-HF and CQED-KS determinants.
+Which atoms gain electron density when you turn on a cavity? The
+[Mulliken example](../../examples/qed-rhf/mulliken_charges.py) compares
+water at fixed geometry, basis and orientation with and without coupling.
+It checks the cavity-free charges against Psi4.
+
+## Mulliken analysis from one SCF calculation
+
+Given a configured calculator and a geometry, use
+
+```python
+analysis = calc.analyze(geometry)
+charges = analysis.charges("mulliken")
+electrons = analysis.populations("mulliken")
+spins = analysis.spin_populations("mulliken")
+
+for i, symbol in enumerate(analysis.symbols):
+    print(f"{symbol:<3} {charges[i]: .6f} {electrons[i]: .6f} {spins[i]: .6f}")
+```
+
+The three arrays share the molecule's atom order. The analysis stores the
+basis name, reference, coupling vector, AO overlap and basis-function
+centers. It uses `ao_density(scf_results)` once, then partitions
+`density.total` for electron counts and `density.spin` for spin populations.
+If you already have a converged SCF result dictionary, use
+`WavefunctionAnalysis(scf_results)` from `maria.analysis` directly.
+The current implementation supports all-electron RHF, RKS, UHF and UKS
+calculations without ghost centers.
 
 ## Quantities Maria already computes
 
@@ -37,7 +58,7 @@ $\Delta q_A=q_A(\lambda)-q_A(0)$ means electron loss on that atom. The cavity
 enters through the converged orbitals. The population operators below act on
 electrons.
 
-## Atomic populations and bond orders
+## Mulliken populations and proposed extensions
 
 **Mulliken.** Assign half of each shared AO overlap population to each
 partner. For real symmetric $P$ and $S$ this gives
@@ -46,7 +67,7 @@ $$
 N_A^{\rm M}=\sum_{\mu\in A}(PS)_{\mu\mu}.
 $$
 
-**Löwdin.** Symmetrically orthogonalize the basis. If
+**Löwdin (student exercise).** Symmetrically orthogonalize the basis. If
 $S=V\,\mathrm{diag}(s)\,V^T$, use its positive square root
 $S^{1/2}=V\,\mathrm{diag}(\sqrt{s})\,V^T$. The density matrix in the
 orthogonalized basis gives
@@ -60,7 +81,7 @@ recover $\mathrm{Tr}(PS)$. Applying either expression to $R$ gives atomic
 spin populations summing to $N_\alpha-N_\beta$. Report the basis alongside
 the method because both partitions depend on it. [Population analysis conventions](https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/population.html)
 
-**Mayer.** For distinct atoms, set $K=PS$ and $L=RS$. Adopt the spin-resolved
+**Mayer (student exercise).** For distinct atoms, set $K=PS$ and $L=RS$. Adopt the spin-resolved
 Mayer index
 
 $$
@@ -164,23 +185,15 @@ method milestone.
 
 ### User-facing milestones
 
-1. **Atomic charge and spin tables.** Use the common SCF density accessor in
-   a proposed `maria.analysis` module. Expose the analysis through a proposed
-   `analysis = calc.analyze(geometry)` that uses the existing
-   `CQEDCalculator._run_scf` dispatch once. A result can then serve
-   `analysis.charges("mulliken")` and `analysis.charges("lowdin")` from the
-   same state. Preserve the scalar contract of `energy()`. Return numeric
-   arrays with atom index, element, basis, reference and coupling metadata.
-   Begin with all-electron real atoms and diagnose ghost centers and ECPs
-   explicitly until their charge conventions are specified. Check the
-   overlap spectrum against a documented roundoff tolerance before taking
-   its square root. Verify charge and spin sums for closed-shell water and
-   doublet OH, including RHF/RKS and UHF/UKS. At zero coupling compare with
-   Psi4 populations using the same partition. At finite coupling reconstruct
-   the density from the CQED occupied columns and verify that the reported
-   populations follow that density. Include a charged molecule to check the
-   charge sign and a call-count test for repeated analyses.
-2. **Mayer bond orders and first visualizations.** Reuse the AO map and
+1. **Löwdin populations.** Implement the `_lowdin` placeholder in
+   `src/maria/analysis.py`. The existing charge and spin methods pass it
+   the appropriate density matrix. Check the overlap spectrum against a
+   documented roundoff tolerance before taking its square root. Verify
+   electron and spin sums for water and doublet OH, then compare against
+   Psi4 at zero coupling. Replace the corresponding placeholder check in
+   `tests/test_mulliken.py` with numerical tests.
+2. **Mayer bond orders and first visualizations.** Implement the
+   `bond_orders("mayer")` placeholder as a second student exercise. Reuse the AO map and
    density-overlap products. A minimal-basis, symmetry-equivalent two-center
    H$_2$ determinant should give $B_{12}=1$; an analogous one-electron
    H$_2^+$ determinant gives $1/2$ with the spin convention above. Verify
@@ -210,7 +223,3 @@ method milestone.
    refinement. Validate a neutral free atom, equivalent atoms in a symmetric
    molecule, and an independent molecular reference with matching proatoms.
    Check both individual charges and their sum.
-
-The first milestone can ship independently. It gives users two ways to
-interpret charge transfer from one SCF calculation and establishes the spin
-and atom conventions that every subsequent feature consumes.

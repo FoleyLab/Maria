@@ -1,0 +1,69 @@
+"""Atomic populations from a converged CQED-SCF determinant."""
+
+import numpy as np
+
+from .scf import ao_density
+
+
+class WavefunctionAnalysis:
+    """Snapshot the density and AO metadata needed for atom-resolved analysis.
+
+    Use calc.analyze(geometry) or supply an existing Maria SCF result dictionary.
+    Atoms follow the Psi4 molecule order. Only all-electron molecules without
+    ghost centers are supported.
+    """
+
+    def __init__(self, scf_results):
+        wfn = scf_results["wfn"]
+        mol = wfn.molecule()
+        basis = wfn.basisset()
+        if basis.n_ecp_core():
+            raise NotImplementedError("Population analysis with ECPs is not implemented")
+        atoms = range(mol.natom())
+        self.nuclear_charges = np.array([mol.Z(i) for i in atoms])
+        if np.any(self.nuclear_charges == 0):
+            raise NotImplementedError("Population analysis with ghost centers is not implemented")
+
+        self.symbols = tuple(mol.symbol(i) for i in atoms)
+        self.basis = basis.name()
+        self.reference = scf_results["reference"]
+        self.lambda_vector = tuple(scf_results["lambda_vector"])
+        self.density = ao_density(scf_results)
+        self.overlap = np.array(scf_results["mints"].ao_overlap(), copy=True)
+        self.ao_to_atom = np.array([basis.function_to_center(i) for i in range(basis.nbf())])
+
+    def _mulliken(self, matrix):
+        """Sum the diagonal of P S by atom without forming the full product."""
+        # Keep AO index i and sum over its overlap with every AO j.
+        gross_ao = np.einsum("ij,ji->i", matrix, self.overlap)
+        # Each AO contributes to the atom that carries its basis function.
+        return np.bincount(self.ao_to_atom, weights=gross_ao, minlength=len(self.symbols))
+
+    def _lowdin(self, matrix):
+        """Student exercise: use the symmetric overlap square root and the AO map."""
+        raise NotImplementedError("Löwdin populations are a student exercise")
+
+    def _partition(self, matrix, method):
+        if method.lower() == "mulliken":
+            return self._mulliken(matrix)
+        if method.lower() == "lowdin":
+            return self._lowdin(matrix)
+        raise ValueError(f"Unknown population method {method!r}")
+
+    def populations(self, method="mulliken"):
+        """Electron counts per atom, summed over alpha and beta spins."""
+        return self._partition(self.density.total, method)
+
+    def charges(self, method="mulliken"):
+        """Atomic charges in elementary charge units, positive for electron loss."""
+        return self.nuclear_charges - self.populations(method)
+
+    def spin_populations(self, method="mulliken"):
+        """Alpha minus beta electron counts per atom."""
+        return self._partition(self.density.spin, method)
+
+    def bond_orders(self, method="mayer"):
+        """Student exercise: implement spin-resolved Mayer indices for atom pairs."""
+        if method.lower() != "mayer":
+            raise ValueError(f"Unknown bond order method {method!r}")
+        raise NotImplementedError("Mayer bond orders are a student exercise")

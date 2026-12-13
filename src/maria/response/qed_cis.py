@@ -34,6 +34,7 @@ class CQEDResponse:
     """Base class for future CQED CPHF/CPKS/TDDFT response solvers.
 
     Intended workflow:
+
     1. Read occupied and virtual orbital blocks from SCF coefficients and
        orbital energies.
     2. Build property-specific right-hand-side vectors.
@@ -191,15 +192,15 @@ class QEDCISResults:
         return self.scf_energy + self.eigenvalues
 
     def polariton_indices(self, count: int = 2, photon_state: int = 1):
-        """Roots carrying |Phi_0, n> character, ordered by energy.
+        """Roots carrying ``|Phi_0, n>`` character, ordered by energy.
 
-        A polariton is the mixture of the *bare photon* |Phi_0, n> with an
-        electronic excitation |Phi_i^a, 0>, so the quantity that identifies one
+        A polariton is the mixture of the *bare photon* ``|Phi_0, n>`` with an
+        electronic excitation ``|Phi_i^a, 0>``, so the quantity that identifies one
         is the weight on the photonic reference state.
 
         Do NOT select on ``photon_numbers`` instead.  That is
         ``sum_n n w_n``, which counts every amplitude in the n-photon block --
-        including |Phi_i^a, n>, an electronic excitation *carrying* a photon.
+        including ``|Phi_i^a, n>``, an electronic excitation *carrying* a photon.
         Such a photon-dressed state has photon number near 1 while mixing with
         nothing, and will outrank a genuine polariton.  On MgH+ at resonance it
         does exactly that: the dressed state at (bare transition + omega) has
@@ -423,8 +424,8 @@ class QEDCIS(CQEDResponse):
         """Assemble the full block-tridiagonal Hamiltonian.
 
         Energies are relative to E_CQED-SCF.  Note that the lowest eigenvalue is
-        NOT zero once lambda != 0: the bilinear term couples |Phi_0,0> to
-        |Phi_i^a,1> and relaxes the ground state below the reference.  Physical
+        NOT zero once lambda != 0: the bilinear term couples ``|Phi_0,0>`` to
+        ``|Phi_i^a,1>`` and relaxes the ground state below the reference.  Physical
         excitation energies are E_k - E_0, not the eigenvalues themselves.
         """
 
@@ -757,7 +758,7 @@ class QEDCIS(CQEDResponse):
         photonic sector is represented from the first iteration.  This matters
         most on the production path, where the JK engine cannot supply a cheap
         two-electron diagonal and the preconditioner is orbital-energy-only, so
-        |Phi_0, n> can rank far down the diagonal ordering while its root sits
+        ``|Phi_0, n>`` can rank far down the diagonal ordering while its root sits
         among the lowest few.
 
         Measured honestly: in synthetic tests -- including a constructed case

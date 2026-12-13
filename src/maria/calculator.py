@@ -281,6 +281,19 @@ class CQEDCalculator:
 
         return energy_total
 
+    def analyze(self, geometry):
+        """Run SCF once and return a WavefunctionAnalysis for this determinant.
+
+        Charges and spin populations reuse the same converged AO densities.
+        Post-SCF dispersion corrections do not change the determinant.
+        """
+        from maria.analysis import WavefunctionAnalysis
+
+        self.geometry = geometry
+        with output.quiet_context(self.config.quiet):
+            _, results = self._run_scf(geometry)
+            return WavefunctionAnalysis(results)
+
     def energy_and_gradient(self, geometry, canonical="psi4"):
         import numpy as np
         import psi4
@@ -460,7 +473,7 @@ class CQEDCalculator:
 
         It is NOT what :meth:`cis` computes with a Kohn-Sham reference.  That is
         a configuration interaction in a composite electron-photon Fock basis:
-        it contains |Phi_i^a, n>=1> configurations that the product ansatz cannot
+        it contains ``|Phi_i^a, n>=1>`` configurations that the product ansatz cannot
         represent, treats the dipole self-energy as a genuine two-electron
         operator rather than at mean-field level, and produces a correlated
         ground state rather than excitations from an unrelaxed reference.
