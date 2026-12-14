@@ -45,7 +45,7 @@ config = CQEDConfig(
     charge=0,
     multiplicity=1,
     dispersion_policy="none",
-    quiet=True,
+    quiet=False,
 )
 calc = CQEDCalculator(config=config)
 free = calc.analyze(geometry)

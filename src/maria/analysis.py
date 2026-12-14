@@ -40,7 +40,29 @@ class WavefunctionAnalysis:
         return np.bincount(self.ao_to_atom, weights=gross_ao, minlength=len(self.symbols))
 
     def _lowdin(self, matrix):
-        """Student exercise: use the symmetric overlap square root and the AO map."""
+        """A method to perform Löwdin population analysis. 
+        
+        Arguments:
+            matrix: The density matrix to analyze.
+
+        Returns:
+            A numpy array containing the Löwdin populations for each atom.
+
+        Key equations:
+            1. Compute the symmetric orthogonalization matrix S^(1/2):
+                S^(1/2) = U * D^(1/2) * U^T
+                where S = U * D * U^T is the eigenvalue decomposition of the overlap matrix S.
+            2. Transform the density matrix to the orthogonalized basis:
+                P' = S^(1/2) * P * S^(1/2)
+            3. Compute the Löwdin populations by summing the diagonal elements of P' for each atom:
+                P_Lowdin(atom) = sum_{i in atom} P'_{ii}
+        """
+        D, U = np.linalg.eigh(self.overlap)
+        S_half = U @ np.diag(np.sqrt(D)) @ U.T
+        P_prime = S_half @ matrix @ S_half
+        gross_ao = np.diagonal(P_prime)
+        return np.bincount(self.ao_to_atom, weights=gross_ao, minlength=len(self.symbols))
+
         raise NotImplementedError("Löwdin populations are a student exercise")
 
     def _partition(self, matrix, method):
