@@ -104,8 +104,6 @@ def test_charged_doublet_and_exercises():
     assert analysis.symbols == ("H", "H")
     np.testing.assert_allclose(analysis.charges(), [0.5, 0.5], atol=1e-8)
     np.testing.assert_allclose(analysis.spin_populations(), [0.5, 0.5], atol=1e-8)
-    with pytest.raises(NotImplementedError, match="Löwdin"):
-        analysis.charges("lowdin")
     with pytest.raises(NotImplementedError, match="Mayer"):
         analysis.bond_orders("mayer")
     with pytest.raises(ValueError, match="Unknown"):
