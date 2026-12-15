@@ -21,14 +21,14 @@ Maria is in early development. Planned work, roughly in order:
    optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
    providing integrals and SCF guesses.  Basic wavefunction analysis capabilities are also available.
    [Illustrative examples of each method ship with this package](examples/)
-3. **Correlated ab initio QED methods (near-term goal).** Integrate the
+2. **Correlated ab initio QED methods (near-term goal).** Integrate the
    correlated methods from [qed-ci](https://github.com/FoleyLab/qed-ci):
    QED-FCI, QED-CASCI, and ground-state and state-averaged QED-CASSCF
    (including SA-QED-CASSCF analytic gradients), in the `maria.correlated`
    subpackage. These rely on a compiled
    C/C++ CI/CASSCF kernel, so this step also adds a compiled-extension build
    to Maria.
-4. **New developments.** Further correlated and polaritonic methods built on
+3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 
 ## How to cite
@@ -66,8 +66,10 @@ GitHub's "Cite this repository" button reads the same information from
 </p>
 
 Maria is named for Maria Goeppert Mayer (1906–1972), who predicted the
-phenomenon of [two-photon absorption](#two-photon-absorption) in her 1931 doctoral dissertation and
-shared the 1963 Nobel Prize in Physics for the nuclear shell model. To
+phenomenon of [two-photon absorption](#two-photon-absorption) in her 1931 doctoral dissertation
+under Max Born in Göttingen[^tpa] and shared the 1963 Nobel Prize in Physics with
+J. Hans D. Jensen, who developed the nuclear shell model independently, and
+Eugene Wigner. To
 formulate two-photon absorption, she introduced a canonical gauge
 transformation that shifts light–matter coupling from the minimal-coupling
 ($\mathbf{p} \cdot \mathbf{A}$) form into the electric dipole, or **length
@@ -78,6 +80,11 @@ transformation** that maps the Coulomb-gauge Pauli–Fierz Hamiltonian into the
 length-gauge Hamiltonian (complete with dipole self-energy) used throughout
 this package.
 
+She published her thesis as Maria Göppert, and later as Maria Goeppert Mayer.
+We use "Goeppert Mayer" for her name, following her usage in the United
+States, and "Göppert-Mayer" (GM) for the unit of two-photon absorption cross
+section, following convention.
+
 To learn more about Maria Goeppert Mayer, listen to [this interview with Prof. Katja Lindenberg](https://www.buzzsprout.com/1442191/episodes/8494742-episode-11-statistical-mechanics-with-prof-katja-lindenberg),
 who was colleagues with Maria at UC San Diego, and [this interview with Jeamme Chia](https://www.buzzsprout.com/1442191/episodes/7573144-episode-8-interview-with-jeamme-chia-on-maria-goeppert-mayer),
 who wrote about Maria's time at Sarah Lawrence College and her involvement with
@@ -85,7 +92,7 @@ the Manhattan Project. The portrait above is an ASCII-art rendering of a
 photograph of her. The logo files, a startup banner, and the script that makes
 the ASCII versions are in [`docs/logo`](docs/logo).
 
-## Two-photon absorption
+## Two-photon absorption by a sum over states
 
 Maria Goeppert Mayer predicted two-photon absorption (TPA) in 1931.
 These examples explore it in *para*-nitroaniline, a model donor–acceptor
@@ -100,7 +107,20 @@ molecule.
   The spectra show how similar polariton splittings can accompany different
   distributions of absorption intensity.
 
+Maria's two-photon absorption (TPA) example honors Maria Goeppert Mayer, who
+predicted the effect in her doctoral dissertation (M. Göppert-Mayer, "Über
+Elementarakte mit zwei Quantensprüngen," *Ann. Phys.* **401**, 273–294 (1931),
+[doi:10.1002/andp.19314010303](https://doi.org/10.1002/andp.19314010303)).
+It computes degenerate, single-beam electric-dipole absorption from electronic
+or polaritonic eigenstates. The solver supplies energies and dipole matrices.
+The spectroscopy module uses NumPy and SciPy and has no solver-specific inputs.
+
 The [TPA theory note](docs/theory/tpa_sos.md) explains polarization, linewidths
 and cross sections in Göppert-Mayer units. See [all examples](examples/README.md)
 for other methods and the [example style guide](examples/README.md#writing-examples).
+
+
+[^tpa]: M. Göppert-Mayer, "Über Elementarakte mit zwei Quantensprüngen,"
+    *Annalen der Physik* **401**, 273–294 (1931).
+    [doi:10.1002/andp.19314010303](https://doi.org/10.1002/andp.19314010303)
 
