@@ -229,3 +229,4 @@ timer.dat
 *.xyz.tmp
 docs/_build/
 docs/generated/
+.DS_Store

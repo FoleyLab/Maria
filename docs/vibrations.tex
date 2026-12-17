@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\LARGE\bfseries Harmonic vibrations in Maria\par}
+{\large From restricted analytic gradients to a normal coordinate for sinc DVR\par}
+
+\section{Calculation and units}
+For RHF or RKS, use zero coupling for the ordinary molecular calculation
+and a nonzero Cartesian coupling vector for QED-RHF or QED-RKS.
+Use a geometry optimized on the same surface for an equilibrium frequency.
+At other geometries the result describes local curvature. The calculation
+does not optimize the geometry or include anharmonic corrections.
+\begin{verbatim}
+calc = CQEDCalculator(config=config)
+energy, result = calc.frequency(geometry, return_wfn=True)
+H = result.hessian()
+M = result.mass_matrix()
+A = result.mass_weighted_hessian()
+B = result.mass_weighted_hessian(projected=True)
+a = result.frequency_analysis
+omega = a["omega"].data
+nu_bar = a["nu_bar"].data
+\end{verbatim}
+The first return value is the total electronic calculation energy in
+Hartree at the input geometry, including nuclear repulsion and the selected
+dispersion correction. It excludes vibrational zero-point energy.
+Without \verb|return_wfn=True| only that energy is returned.
+The second value is a Maria \verb|FrequencyResults| object.
+Its \verb|energy()| and \verb|gradient()| refer to the same geometry.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Quantity & Meaning & Unit\\
+\hline
+$H$ & Symmetric Cartesian Hessian & $E_h/a_0^2$\\
+$M$ & Diagonal Cartesian mass matrix & $m_e$\\
+$A,B$ & Mass-weighted Hessians & $E_h/(m_e a_0^2)$\\
+\texttt{omega} & Angular frequency $\omega$ & $E_h/\hbar$\\
+\texttt{nu\_bar} & Spectroscopic wavenumber $\bar\nu$ & $\mathrm{cm}^{-1}$\\
+\texttt{q}, \texttt{x} & Unit directions & dimensionless\\
+\texttt{w} & Cartesian displacement per unit $Q$ & $m_e^{-1/2}$\\
+\texttt{mu} & Reduced mass & $m_e$\\
+\hline
+\end{tabular}
+\end{center}
+In atomic units $\hbar=1$. Multiply the numerical value of $\omega$
+by Psi4's Hartree-to-wavenumber factor (about $219474.63$) to obtain
+$\bar\nu$. No additional factor of $2\pi$ is required.
+The methods \verb|frequencies()| and \verb|frequencies_cm1()| return
+the same arrays as the two frequency entries above.
+Psi4 itself reports its \texttt{omega} entry in $\mathrm{cm}^{-1}$.
+
+\newpage
+\section{Finite differences in a fixed frame}
+Write $\mathbf R=(X_1,Y_1,Z_1,\ldots,X_N,Y_N,Z_N)^T$ in Bohr.
+The order is the molecular atom order. Give strings an explicit charge
+and multiplicity, units, \verb|no_com| and \verb|no_reorient| to preserve
+the intended laboratory frame during initial parsing. A Psi4 molecule
+can also supply the reference coordinates and isotope masses.
+Maria fixes the parsed frame, uses $C_1$ symmetry for the gradient evaluations
+and holds the cavity polarization fixed for all displacements.
+Ghost centers are unsupported.
+
+The standalone call \verb|calc.hessian(geometry, step=0.005, stencil=3)|
+returns $H$. Both drivers accept the same step $h$ in Bohr and pass
+\verb|canonical="psi4"| (or \verb|"exact"| where supported) through to
+the restricted gradient implementation. With $\mathbf g=\nabla E$ define
+\[
+ \Delta_j(t)=\mathbf g(\mathbf R+t\mathbf e_j)
+              -\mathbf g(\mathbf R-t\mathbf e_j).
+\]
+The numerical column $j$ before symmetrization is
+\[
+ D_{:j}=
+ \begin{cases}
+ \Delta_j(h)/(2h), & \text{three points, error }O(h^2),\\
+ [8\Delta_j(h)-\Delta_j(2h)]/(12h), & \text{five points, error }O(h^4).
+ \end{cases}
+\]
+The two stencils require $6N$ and $12N$ displaced gradients respectively.
+The frequency driver also evaluates the energy and gradient at the center.
+Maria differentiates the full gradient before projecting any directions.
+It returns $H=(D+D^T)/2$ and stores $\max_{ij}|D_{ij}-D_{ji}|$
+as \verb|result.reference.asymmetry| in $E_h/a_0^2$.
+
+For precision work compare two step sizes, tighten SCF convergence and
+check the integration grid for DFT. Decreasing $h$ can amplify gradient
+noise. A small antisymmetric residual alone cannot establish convergence.
+
+\section{Mass weighting}
+Maria converts Psi4 masses from unified atomic mass units to electron
+masses with \verb|AMU_TO_AU| $=1822.888486209$. Set
+\[
+ M=\operatorname{diag}(m_1,m_1,m_1,\ldots,m_N,m_N,m_N),
+ \qquad A=M^{-1/2} H M^{-1/2}.
+\]
+The Cartesian Hessian and $A$ remain available regardless of the projection
+options. The matrix used for mode analysis is $B=PAP$.
+
+\newpage
+\section{Projection choices}
+Let $\mathbf r_i$ be the position of atom $i$ relative to the mass center.
+For each Cartesian unit axis $\mathbf e_\alpha$, the blocks of the candidate
+translation and rotation columns are
+\[
+ T_{i\alpha}=\sqrt{m_i}\,\mathbf e_\alpha,\qquad
+ L_{i\alpha}=\sqrt{m_i}\,(\mathbf e_\alpha\times\mathbf r_i).
+\]
+Choose the translation and rotation sets independently. The left singular
+vectors of the selected columns with singular values above $10^{-10}$
+form an orthonormal basis $U$. Then $P=I-UU^T$. With neither set selected,
+$P=I$. With both selected, a nonlinear molecule loses six directions,
+a linear molecule five and a single atom three.
+
+\begin{itemize}
+\item \verb|project_trans=True| removes translations by default.
+Set it to \verb|False| to retain them.
+\item \verb|project_rot=None| selects automatic behavior. Maria removes
+rotations only when the coupling vector vanishes and the reference
+gradient RMS, $\|\mathbf g\|/\sqrt{3N}$, is below
+$10^{-2}\,E_h/a_0$. This follows the stationarity heuristic in Psi4
+1.10's \verb|driver._energy_is_invariant|. Use tighter criteria for an
+actual geometry optimization.
+\item \verb|project_rot=True| removes all independent rotations.
+This gives internal curvatures at fixed orientation. With a fixed
+polarization the energy can change under rotation, so this constraint
+can remove real curvature and rotation--vibration mixing.
+\item \verb|project_rot=False| retains rotations. This is the automatic
+choice at nonzero coupling. Any residual rotational symmetries can leave
+zero modes. No individual symmetry axis is projected automatically.
+\end{itemize}
+
+Maria diagonalizes $A$ in the orthogonal complement of $U$, appends the
+projected columns with zero eigenvalues and sorts all $3N$ columns by
+increasing eigenvalue. This separates projected and retained directions
+even when both have zero curvature. The \verb|TRV| labels are \verb|TR|
+for projected directions and \verb|V| for retained ones.
+\verb|result.vibrational_indices| selects the latter, which can include
+rigid motion when projection is incomplete.
+Negative eigenvalues give positive imaginary frequencies. Indexing starts
+at zero. Inspect mode character before selecting a column.
+
+\newpage
+\section{Psi4 modes and the one-dimensional coordinate}
+Psi4 1.10's \verb|psi4/driver/qcdb/vib.py|, function
+\verb|harmonic_analysis|, first diagonalizes the projected mass-weighted
+Hessian. Its Cartesian \texttt{x} columns come from unweighting and
+normalizing these eigenvectors. There is no separate diagonalization of $H$.
+Maria uses the same construction with electron masses
+(Psi4 uses unified atomic mass units for its unweighting).
+For mode $k$ the columns satisfy
+\begin{align*}
+ B\mathbf q_k &= \omega_k^2\mathbf q_k,
+ &\mathbf q_k^T\mathbf q_k &=1,\\
+ \mathbf w_k &= M^{-1/2}\mathbf q_k,
+ &\mathbf w_k^T M\mathbf w_k &=1,\\
+ \mu_k &= (\mathbf w_k^T\mathbf w_k)^{-1},
+ &\mathbf x_k &=\sqrt{\mu_k}\,\mathbf w_k .
+\end{align*}
+Thus $\|\mathbf x_k\|=1$. Changing the mass unit rescales $\mathbf w_k$
+and $\mu_k$ but leaves both unit directions unchanged. As in Psi4's
+\verb|_phase_cols_to_max_element|, the first component within $0.01$
+of the largest absolute component of $\mathbf q_k$ is chosen positive.
+Signs remain arbitrary physically. Compare degenerate modes by subspace.
+
+For a retained mode, $\mathbf q_k^TA\mathbf q_k=
+\mathbf w_k^TH\mathbf w_k=\omega_k^2$.
+Replacing $\mathbf q_k$ by $\mathbf x_k$ in the first expression generally
+gives a different curvature. This is the distinction tested by the LiH
+example in \verb|Test_x_vs_q.ipynb|.
+
+Use the scalar $Q$ in $m_e^{1/2}a_0$ to trace the straight path
+\[
+ \boxed{\mathbf R(Q)=\mathbf R_0+Q\mathbf w_k
+       =\mathbf R_0+(Q/\sqrt{\mu_k})\mathbf x_k.}
+\]
+The kinetic energy is $\dot Q^2/2$ because $\mathbf w_k^TM\mathbf w_k=1$.
+This is the unit-mass convention for the subsequent sinc DVR calculation.
+\begin{verbatim}
+direction = result.mode_displacement(k)    # (N, 3)
+coords = result.displaced_geometry(k, Q=5.0)  # Bohr
+\end{verbatim}
+To make positive $Q$ lengthen bond $ij$, evaluate
+$(\mathbf R_j-\mathbf R_i)\cdot(\mathbf w_{k,j}-\mathbf w_{k,i})$.
+If negative, reverse the sign of every supplied $Q$. A zero derivative
+means this mode does not stretch that bond to first order.
+\end{document}

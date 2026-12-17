@@ -7,6 +7,7 @@ scripts from Maria were not ported; they remain available in
 
 | Subfolder | Content | Key files |
 |---|---|---|
+| `qed-rhf/`, `qed-rks/` | Harmonic frequencies and normal coordinates | [LiH stretch and Psi4 comparison](./qed-rhf/cqed_rhf_frequency.py), [H2 cavity shift at fixed geometry](./qed-rks/cqed_rks_frequency.py), [conventions](../docs/vibrations.tex) |
 | `qed-rhf/` | CQED-RHF energy, gradient and atomic charges | [Energy](./qed-rhf/cqed_rhf_energy.py), [gradient](./qed-rhf/cqed_rhf_energy_gradient.py), [Mulliken charges](./qed-rhf/mulliken_charges.py) |
 | `qed-rks/` | QED-DFT (RKS/PBE0/wB97X-D), projected gradients, H2 dimer example | examples/qed-rks/cqed_dft_energy_gradient.py; examples/qed-rks/h2_dimer_example.py; examples/qed-rks/h2_dimer_qed_dft_wb97x.ipynb |
 | `qed-sapt0/` | QED-SAPT0 components: cavity-free comparison with native Psi4 SAPT0, He dimer (dense), benzene dimer (density-fitted); scans/ subfolder | examples/qed-sapt0/sapt0_water_methylamine_density_fitting_vs_native_psi4.py; examples/qed-sapt0/cqed_sapt0_he_dimer_full_eri.py; examples/qed-sapt0/cqed_sapt0_benzene_dimer_density_fitting.py |

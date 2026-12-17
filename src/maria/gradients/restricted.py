@@ -4,6 +4,7 @@ import numpy as np
 import opt_einsum as oe
 import psi4
 from maria.scf import ao_density
+from maria.utils import output
 import time 
 
 
@@ -37,20 +38,20 @@ class CQEDGradient:
         if self.canonical == "psi4":
             t0 = time.time()
             canonical_grad = self._canonical_gradient_psi4(scf, density.alpha)
-            print("Psi4 canonical gradient time: {:.4f} s".format(time.time() - t0))
+            output.echo("Psi4 canonical gradient time: {:.4f} s".format(time.time() - t0))
         elif self.canonical == "exact":
             t0 = time.time()
             canonical_grad = self._canonical_gradient_exact(scf, total_density)
-            print("Exact canonical gradient time: {:.4f} s".format(time.time() - t0))
+            output.echo("Exact canonical gradient time: {:.4f} s".format(time.time() - t0))
         else:
             raise ValueError("canonical must be 'psi4' or 'exact'")
         
         t0 = time.time()
         quad_grad = self._quadrupole_gradient(scf, total_density)
-        print("Quadrupole gradient time: {:.4f} s".format(time.time() - t0))
+        output.echo("Quadrupole gradient time: {:.4f} s".format(time.time() - t0))
         t0 = time.time()
         dipole_grad = self._dipole_dipole_gradient(scf, density.alpha)
-        print("Dipole–dipole gradient time: {:.4f} s".format(time.time() - t0))
+        output.echo("Dipole–dipole gradient time: {:.4f} s".format(time.time() - t0))
 
         grad = canonical_grad + quad_grad + dipole_grad
 

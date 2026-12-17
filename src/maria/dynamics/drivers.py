@@ -363,6 +363,9 @@ def build_reference_translation_rotation_projectors(
     coords_bohr,
     masses,
     svd_tol=1e-10,
+    *,
+    project_trans=True,
+    project_rot=True,
 ):
     """Build fixed-reference projectors for gradients and BFGS steps.
 
@@ -426,7 +429,8 @@ def build_reference_translation_rotation_projectors(
         mode *= sqrtm[:, None]
         modes.append(mode.reshape(-1))
 
-    rigid_modes = np.column_stack(modes)
+    selected = (modes[:3] if project_trans else []) + (modes[3:] if project_rot else [])
+    rigid_modes = np.column_stack(selected) if selected else np.empty((3 * natom, 0))
     U, singular_values, _ = np.linalg.svd(rigid_modes, full_matrices=False)
     keep = singular_values > svd_tol
     Q = U[:, keep]

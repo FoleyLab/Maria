@@ -363,6 +363,35 @@ class CQEDCalculator:
 
         return energy_total, grad_total, g
 
+    def hessian(self, geometry, *, step=0.005, stencil=3, canonical="psi4"):
+        """Return the symmetric Cartesian Hessian in Eh/Bohr² from gradient differences."""
+        from maria.vibrations.hessian import gradient_hessian
+
+        self._require_restricted_reference("Unrestricted Hessians")
+        return gradient_hessian(self, geometry, step, stencil, canonical).matrix
+
+    def frequency(self, geometry, *, return_wfn=False, step=0.005, stencil=3,
+                  canonical="psi4", project_trans=True, project_rot=None):
+        """Return electronic energy in Eh, optionally paired with FrequencyResults.
+
+        Use a three- or five-point gradient stencil with step in Bohr.
+        By default remove translations, and rotations only at near-stationary
+        cavity-free geometries. See docs/vibrations.tex for conventions.
+        """
+        from maria.vibrations.analysis import analyze
+        from maria.vibrations.hessian import gradient_hessian
+
+        self._require_restricted_reference("Unrestricted frequencies")
+        fd = gradient_hessian(self, geometry, step, stencil, canonical, reference=True)
+        if project_rot is None:
+            project_rot = not np.any(self.lambda_vector) and np.sqrt(np.mean(fd.gradient**2)) < 1e-2
+        result = analyze(fd, project_trans, project_rot)
+        if not self.config.quiet:
+            output.property_("Hessian max |H - H.T|", fd.asymmetry, "Eh/Bohr^2")
+            for k, nu in enumerate(result.frequencies_cm1()):
+                output.echo(f"Mode {k:4d}  {result.frequency_analysis['TRV'].data[k]:2s}  {nu:.6f} cm^-1")
+        return (fd.energy, result) if return_wfn else fd.energy
+
     # -------------------------
     # response theory
     # -------------------------
