@@ -1,8 +1,29 @@
+from dataclasses import is_dataclass
+from inspect import signature
+
 import numpy as np
 import pytest
 
+from maria.vibrations import SincDVRResults, sinc_dvr
 from maria.vibrations.analysis import analyze
 from maria.vibrations.hessian import HessianData
+
+
+def test_sinc_dvr_api():
+    assert is_dataclass(SincDVRResults)
+    api = signature(sinc_dvr)
+    args = api.bind(None, 0, lambda xyz: 0.0)
+    args.apply_defaults()
+    assert args.kwargs == {
+        "sample_points": 11,
+        "sample_half_width_sigma": 4.0,
+        "fit_degree": None,
+        "dvr_points": None,
+        "dvr_half_width_sigma": None,
+        "allow_extrapolation": False,
+    }
+    with pytest.raises(TypeError):
+        api.bind(*args.args, 17)
 
 
 @pytest.mark.parametrize("trans,rot,rank", [

@@ -1,9 +1,10 @@
-"""Psi4-style access to Maria harmonic results in atomic units."""
+"""Harmonic and one-dimensional sinc DVR vibrational results."""
 
 from dataclasses import dataclass
 from typing import Dict
 
 import numpy as np
+from numpy.typing import NDArray
 
 from .hessian import HessianData
 
@@ -56,3 +57,34 @@ class FrequencyResults:
     def displaced_geometry(self, k, Q):
         """Cartesian positions in Bohr at scalar mass-weighted displacement Q."""
         return self.reference.coords + Q * self.mode_displacement(k)
+
+
+@dataclass
+class SincDVRResults:
+    """One-mode spectrum on a unit-mass normal coordinate.
+
+    Both Q grids use sqrt(m_e) * Bohr. Sample energies are absolute.
+    The diagonal potential matrix and sorted eigenvalues use the sampled
+    energy at Q=0 as their zero. The extrapolation mask follows the DVR grid.
+    omega_h is the Hessian frequency. omega_spec and dimensionless chi_e
+    are estimates from the lowest three DVR levels.
+    """
+
+    mode_index: int
+    sample_q: NDArray[np.float64]
+    sample_energies_eh: NDArray[np.float64]
+    relative_sample_energies_eh: NDArray[np.float64]
+    reference_energy_eh: float
+    dvr_q: NDArray[np.float64]
+    relative_dvr_energies_eh: NDArray[np.float64]
+    extrapolation_mask: NDArray[np.bool_]
+    kinetic_eh: NDArray[np.float64]
+    potential_eh: NDArray[np.float64]
+    eigenvalues_eh: NDArray[np.float64]
+    fundamental_eh: float
+    fundamental_cm1: float
+    omega_h_au: float
+    omega_h_cm1: float
+    omega_spec_au: float
+    omega_spec_cm1: float
+    chi_e: float

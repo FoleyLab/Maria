@@ -22,6 +22,18 @@ docs/               this documentation (Sphinx + MyST)
 Every module ported from cqed-scf starts with a comment naming its original
 path.
 
+## Development to-dos
+
+- [ ] **Centralize physical constants and unit conversions.** Collect the
+  constants in `maria.utils.helpers` and the Hartree-to-wavenumber conversion
+  in a dedicated Maria module. Keep existing imports working and verify
+  harmonic and DVR frequencies against Psi4.
+- [ ] **Design a shared molecule class.** Explore a `maria.geometry(...)`
+  constructor modeled on `psi4.geometry()`. Give single-point energies,
+  gradients, Hessians, DVR scans, and geometry optimization one way to
+  update coordinates while preserving atom order, units, charge,
+  multiplicity, and the laboratory frame relative to the cavity.
+
 ## Writing examples
 
 Follow the [example style guide](examples.md#writing-examples) for scripts
