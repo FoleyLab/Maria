@@ -374,6 +374,44 @@ class CQEDCalculator:
         return energy_total, grad_total, g
 
     # -------------------------
+    # fixed-orbital correlated methods
+    # -------------------------
+
+    def fci(self, geometry, *, nroots=1, n_photon=1, solver="davidson",
+            tol=1e-9, max_iterations=100, spin="no", photon_basis="coherent",
+            reference_orbitals=None):
+        """QED-FCI total energies and state properties in the full RHF orbital basis.
+
+        Requires maria-qed-native. See casci for solver and photon conventions.
+        """
+        from maria.correlated.ci import run_ci
+
+        self.geometry = geometry
+        return run_ci(self, geometry, nroots=nroots, n_photon=n_photon, solver=solver,
+                      tol=tol, max_iterations=max_iterations, spin=spin,
+                      photon_basis=photon_basis, reference_orbitals=reference_orbitals)
+
+    def casci(self, geometry, *, active_electrons, active_orbitals, nroots=1, n_photon=1,
+              solver="davidson", tol=1e-9, max_iterations=100, spin="no",
+              photon_basis="coherent", reference_orbitals=None):
+        """QED-CASCI with a contiguous fixed orbital space and a doubly occupied core.
+
+        The photon cutoff is inclusive. Use coherent with qed_rhf orbitals or
+        number with canonical orbitals. The orbital choice defaults to the
+        matching pair. Both use Maria SCF. Dense verification requires one
+        photon, Davidson accepts any nonnegative cutoff. Spin is 'no' (all
+        Ms=0 roots), 'singlet', 'triplet' or 'quintet'. Returns QEDCIResults
+        with absolute energies in Eh. Raises RuntimeError on nonconvergence.
+        """
+        from maria.correlated.ci import run_ci
+
+        self.geometry = geometry
+        return run_ci(self, geometry, active=(active_electrons, active_orbitals),
+                      nroots=nroots, n_photon=n_photon, solver=solver, tol=tol,
+                      max_iterations=max_iterations, spin=spin,
+                      photon_basis=photon_basis, reference_orbitals=reference_orbitals)
+
+    # -------------------------
     # response theory
     # -------------------------
 

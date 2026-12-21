@@ -253,6 +253,46 @@ strengths. This is configuration interaction in a composite electron–photon
 Fock basis, not linear-response QED-TDDFT. `calc.tddft()` is deliberately not
 implemented and should not be used as an alias for QED-CIS.
 
+### QED-FCI and QED-CASCI
+
+Install the optional `maria-qed-native` package and use a closed-shell singlet
+RHF reference with `symmetry c1`. For a small system such as LiH/STO-3G,
+compare the full space with two electrons in two active orbitals.
+
+```python
+full = calc.fci(geometry, nroots=2, n_photon=1)
+cas = calc.casci(geometry, active_electrons=2, active_orbitals=2,
+                 nroots=2, n_photon=1, spin="singlet")
+print(cas.energy, cas.energies, cas.excitation_energies)
+print(cas.photon_numbers, cas.spin_squared, cas.residual_norms)
+transition = cas.one_rdm(0, 1)
+```
+
+CASCI freezes the lowest (total electrons − active electrons)/2 orbitals
+as doubly occupied and uses the next `active_orbitals` canonical orbitals.
+The active electron count must be positive and even. Both methods keep
+orbitals fixed. Orbital optimization and correlated gradients are unavailable.
+
+- `photon_basis="coherent"` uses Maria's QED-RHF orbitals. `"number"` uses
+  Maria's zero-coupling RHF orbitals. Both CI Hamiltonians use the configured
+  coupling. Photon weights and mean occupations refer to the selected basis.
+- `n_photon` is the highest included occupation. At zero cutoff the dipole
+  self-energy remains for nonzero coupling. Use `solver="davidson"` (default)
+  for general cutoffs. The small-system `"dense"` check requires `n_photon=1`.
+- `spin="no"` includes all spins at Ms = 0. Use `"singlet"`, `"triplet"` or
+  `"quintet"` to target a sector. Root indices start at zero within the
+  requested spectrum. Energies are absolute Hartree and excitation energies
+  are relative to the first returned root. The default residual tolerance is
+  1e-9 Hartree. Davidson raises on failure to converge within 100 iterations
+  by default. Set `tol` and `max_iterations` to adjust these limits.
+- `one_rdm()`, `two_rdm()` and `photon_electron_rdm()` return spin-summed
+  MO densities including inactive orbitals and excluding external virtuals.
+  Pass a bra and ket index for transition densities. `dipoles[i, j]` gives
+  the Cartesian dipole in atomic units, including nuclei on the diagonal.
+  Oscillator strengths use root zero as the initial state.
+
+See `examples/qed-ci/lih_fci_casci.py` for a complete calculation.
+
 ## Energy scans
 
 For a scan, build one calculator for fixed electronic and cavity settings, then

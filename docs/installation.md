@@ -41,10 +41,9 @@ for the full suite.
 
 ## Optional correlated backend
 
-The standard Maria installation works without a compiler. Developers working
-on FCI, CASCI and CASSCF can install the companion package from the same
-checkout. It supplies the CI and orbital kernels. The correlated calculator
-methods are still under development.
+The standard Maria installation works without a compiler. QED-FCI and
+QED-CASCI require the companion package from the same checkout. It supplies
+the CI and orbital kernels. QED-CASSCF is still under development.
 
 On Apple Silicon, use Xcode Command Line Tools and the active Psi4 environment
 with LP64 OpenBLAS, LAPACKE and LLVM OpenMP. From Maria's repository root run
@@ -52,7 +51,8 @@ with LP64 OpenBLAS, LAPACKE and LLVM OpenMP. From Maria's repository root run
 ```bash
 conda install -c conda-forge openblas liblapacke llvm-openmp
 MARIA_BUILD_PREFIX="$CONDA_PREFIX" python -m pip install --no-cache-dir ./native
-MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_native.py
+MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_*.py
+python examples/qed-ci/lih_fci_casci.py
 ```
 
 Use `-e ./native` for an editable build. Repeat the install after changing

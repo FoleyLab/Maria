@@ -108,6 +108,22 @@ a copy of the wavefunction to the upstream comparison driver. It is a
 validation interface. Native Maria drivers can consume the typed reference
 directly. See `benchmarks/correlated/README.md` for the comparison commands.
 
+### Fixed-orbital CI checks
+
+The integral transformation contracts the doubly occupied inactive orbitals
+into the scalar, active one-electron operator and photon coupling. Keep the
+full projected quadrupole when truncating the MO space. At zero coupling the
+photon blocks are copies of the electronic Hamiltonian shifted by nω. A full
+active space must recover FCI.
+
+Maria's block Davidson solver uses native Hamiltonian products and projects
+both guesses and corrections when targeting spin. The dense check constructs
+the zero- and one-photon blocks from electronic replacement tables and
+diagonalizes them directly. Both routes check each final residual with the
+native product. The CI dimension is (n_photon + 1) times the square of the
+number of alpha strings. Dense storage grows quadratically in this dimension.
+The driver checks estimated storage against the Psi4 memory setting.
+
 ## Making a release
 
 1. Update `src/maria/version.py` and add a section to `CHANGELOG.md`.

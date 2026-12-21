@@ -1,7 +1,7 @@
 """Maria: ab initio cavity quantum electrodynamics.
 
-Maria collects mean-field, response, perturbative (QED-SAPT0), and, in future
-releases, correlated (QED-FCI/CASCI/CASSCF) methods for molecules coupled to
+Maria collects mean-field, response, perturbative (QED-SAPT0), and optional
+correlated (QED-FCI/CASCI) methods for molecules coupled to
 cavity photons through the Pauli-Fierz Hamiltonian.
 
 The recommended entry point is :class:`CQEDConfig` together with

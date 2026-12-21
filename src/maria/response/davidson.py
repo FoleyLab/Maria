@@ -93,6 +93,7 @@ def davidson_solve(
     max_subspace: Optional[int] = None,
     drop_tol: float = 1e-6,
     denominator_floor: float = 1e-8,
+    project_corrections: Optional[Callable[[np.ndarray], np.ndarray]] = None,
 ) -> DavidsonResult:
     """Lowest `nroots` eigenpairs of a real symmetric operator.
 
@@ -112,6 +113,9 @@ def davidson_solve(
         Expansion-space ceiling.  Clamped upward to a value that leaves room to
         expand after a thick restart -- a smaller request is a performance knob
         that would otherwise turn into a convergence failure.
+    project_corrections
+        Optional projection of preconditioned rows back into the invariant
+        subspace of the supplied guesses (e.g. a fixed total spin).
     """
 
     diagonal = np.asarray(diagonal, dtype=float).ravel()
@@ -212,6 +216,8 @@ def davidson_solve(
                 denominator[small] = denominator_floor
             corrections.append(residuals[k] / denominator)
 
+        if project_corrections is not None:
+            corrections = project_corrections(np.asarray(corrections))
         new = _orthonormalize(corrections, V, drop_tol)
         if not new:
             break  # stagnated: no new independent directions

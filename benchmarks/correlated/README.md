@@ -6,6 +6,16 @@ the revision recorded for the gradient paper's reruns. They test the reference
 and solver interfaces. Reproducing the paper's production data is a separate
 [migration milestone](../../docs/notes/qed_ci_migration.md).
 
+With Maria and its native companion installed, run the seven frozen FCI and
+CASCI cases through the calculator without an upstream checkout.
+
+```bash
+MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_ci.py -k test_upstream
+```
+
+Omit `-k test_upstream` to include dense comparisons, spin targeting, density
+matrices and energy reconstruction.
+
 ## What to compare
 
 The LiH geometry and solver settings follow upstream `examples/canonical`

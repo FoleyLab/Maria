@@ -26,6 +26,9 @@ First release. Ports the capabilities of
 - Test suite, examples, Sphinx documentation, citation metadata, and CI.
 - Optional `maria-qed-native` build and lazy loader for the QED-CI solver
   and orbital kernels, with frozen upstream benchmarks.
+- Fixed-orbital `CQEDCalculator.fci()` and `casci()` with Maria RHF references,
+  Davidson and dense solvers, spin selection, dipoles, photon properties and
+  reduced density matrices.
 
 ### Changed relative to cqed-scf
 

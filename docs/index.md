@@ -17,8 +17,9 @@ Maria 0.1 provides the methods originally developed in
 - QED-SAPT0 interaction energies and components
 - QED-CIS polaritonic excited states
 
-Correlated methods (QED-FCI, QED-CASCI, and QED-CASSCF) from
-[qed-ci](https://github.com/FoleyLab/qed-ci) are planned for a later release.
+The optional native package adds QED-FCI and QED-CASCI using Maria RHF
+references and the [QED-CI](https://github.com/mapol-chem/qed-ci) kernels.
+QED-CASSCF is planned for a later release.
 
 ```{toctree}
 :maxdepth: 2
