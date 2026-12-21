@@ -1,0 +1,91 @@
+# Frozen QED-CI reference calculations
+
+These small fixtures precede the Maria correlated implementation. They use
+[upstream main at 864dc59](https://github.com/mapol-chem/qed-ci/tree/864dc59bd1856c0e40be2f78ef8ccb3df2e6962a),
+the revision recorded for the gradient paper's reruns. They test the reference
+and solver interfaces. Reproducing the paper's production data is a separate
+[migration milestone](../../docs/notes/qed_ci_migration.md).
+
+## What to compare
+
+The LiH geometry and solver settings follow upstream `examples/canonical`
+with explicit neutral singlet charge and multiplicity, one thread, seed 12345
+and the paper's DF guess disabled. The bond is 1.4 Å along +z with Li at the
+origin. All calculations use STO-3G and PK. Unless specified, LiH uses
+λz = 0.05 au, ω = 0.12 Eh and photon occupations 0 and 1.
+
+| Case | Purpose | Lowest total energy (Eh) |
+| --- | --- | ---: |
+| water_fci_zero | Electronic FCI control from upstream `test_helperPFCI.py` with the duplicate photon sector removed | -75.012980182718 |
+| lih_fci_zero | Electronic FCI, λ = ω = 0 and no excited photon sectors | -7.878453652319 |
+| lih_fci | Coherent QED-RHF reference | -7.874946784710 |
+| lih_fci_number | Canonical RHF and photon-number basis | -7.874789381443 |
+| lih_casci | Fixed CAS(2,2) with inactive Li core | -7.856984580557 |
+| lih_casci_full | CAS(4,6) should recover FCI | -7.874946784710 |
+| lih_casci_dse | CAS(2,2), ω = 0 and zero-photon cutoff, DSE retained | -7.856860510549 |
+| lih_casscf | CAS(2,2), weights (1, 0) | -7.873402749676 |
+| lih_sa | CAS(2,2), equal weights and derivatives | -7.873402727695 |
+| lih_unequal | CAS(2,2), weights (0.75, 0.25) | -7.873402744189 |
+
+[reference.json](reference.json) records the exact input geometries, effective
+options, energies in Eh, convergence histories, properties and build identity.
+Use zero-based roots. The canonical case preserves upstream's unavailable SCF
+diagnostics. Its RHF energy is checked against the zero-coupling reference.
+The two representations can differ at finite photon cutoff.
+
+* Start with `lih_casci.arrays` under `cases`. Compare one-spin AO density D,
+  electronic dipole projection `d_exp` (Maria `d_exp_el`), quadrupole and
+  dipole matrices, then transformed one-body and occupied two-body blocks and
+  core energy. Align MO signs and degenerate subspaces before comparing MO
+  tensors. The number-state displacement uses the negative nuclear projection.
+* For orbital optimization compare initial CI energies, optimized root energies,
+  weighted objective and final residuals. `lih_sa` includes optimized orbitals
+  and the upstream flattened average density arrays. Preserve their index order.
+* Compare both state gradients in Eh/Bohr. Apply one relative state phase to
+  the full derivative coupling in Bohr⁻¹ and its energy-scaled vector in
+  Eh/Bohr. Only the gradients are tested for zero net translation here.
+  The coupling identity checks units and sign convention. Independent finite
+  differences remain part of the derivative implementation milestone.
+
+## Reproduce
+
+Use a fresh source checkout in a scientific environment with the
+[upstream native dependencies](https://github.com/mapol-chem/qed-ci/blob/864dc59bd1856c0e40be2f78ef8ccb3df2e6962a/docs/installation.md).
+From Maria's root with the conda environment active, run
+
+```bash
+work=$(mktemp -d)
+git clone https://github.com/mapol-chem/qed-ci.git "$work/qed-ci"
+git -C "$work/qed-ci" checkout --detach 864dc59bd1856c0e40be2f78ef8ccb3df2e6962a
+(cd "$work/qed-ci" && python tools/build_backend.py --prefix "$CONDA_PREFIX")
+python benchmarks/correlated/capture.py --upstream "$work/qed-ci" --output "$work/run1.json"
+python benchmarks/correlated/capture.py --upstream "$work/qed-ci" --output "$work/run2.json"
+cmp "$work/run1.json" "$work/run2.json"
+python -m pytest -q tests/test_correlated_baselines.py
+```
+
+The recorder starts one process per case and refuses to overwrite a file.
+The pytest command checks the committed fixture and runs Maria's LiH SCF when
+Psi4 is installed. It requires no upstream checkout. For a new platform compare
+the numerical fields of the new output with the committed data separately.
+Use absolute differences, starting at 1e-8 Eh for energies and 1e-6 Eh/Bohr
+for gradients as investigation thresholds. Inspect convergence, basis, phase
+and state identity before accepting any change. Keep new runs separate until
+reviewed.
+
+Two captures on Apple Silicon with Psi4 1.10 produced identical files with
+SHA-256 `eb5ec50ba7bc807e5f9d6b86151b1ba791dd70d008891e241f1b6287fc575a98`.
+This establishes repeatability on that build only.
+
+## Source inventory before importing code
+
+Upstream `pyproject.toml` declares GPL-3.0-only. Maria declares
+GPL-3.0-or-later. Preserve the upstream LICENSE and attribution when porting
+and resolve the distribution metadata with maintainers before shipping.
+`helper_PFCI.py` and `nuclear_grad.py` credit the Psi4NumPy Developers,
+Foley Lab and Mapol Project (2014–2023) and declare GNU-GPL-3.
+`helper_cqed_rhf.py` credits the Psi4NumPy Developers (2014–2018) and
+declares BSD-3-Clause. It is a comparison source for the Maria reference.
+Track the origins of `ci_solver.c/h`, `orbital.c/h`, `qed_blas.h`, the optional
+`psi4_dpd_shim.cpp`, build helper and Python solver modules individually
+when porting. No upstream solver source or compiled library is bundled here.

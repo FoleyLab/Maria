@@ -1,0 +1,4579 @@
+{
+  "revision": "864dc59bd1856c0e40be2f78ef8ccb3df2e6962a",
+  "controls": {
+    "QED_RANDOM_SEED": "12345",
+    "QED_SCF_GUESS_DF": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "blas": "OpenBLAS LP64",
+  "packages": {
+    "scipy": "1.16.0",
+    "numba": "0.65.1",
+    "llvmlite": "0.47.0",
+    "psutil": "7.2.2"
+  },
+  "cases": {
+    "water_fci_zero": {
+      "energies": {
+        "reference": -74.94207989868087,
+        "rhf_reference": -74.94207989868087,
+        "initial_ci": [
+          -75.01298018271807,
+          -74.73646258442264,
+          -74.68867428124706,
+          -74.64498592763144
+        ],
+        "final": [
+          -75.01298018271807,
+          -74.73646258442264,
+          -74.68867428124706,
+          -74.64498592763144
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.27651759829542755,
+          0.324305901471007,
+          0.36799425508662864
+        ],
+        "state_average": -74.7707757440048
+      },
+      "effective": {
+        "method": "fci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "omega": 0.0,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 0,
+        "active_electrons": null,
+        "active_orbitals": null,
+        "n_roots": 4,
+        "state_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 441,
+          "requested_root_vector_bytes": 14112,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "fci",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 0,
+          "n_act_orb": 7,
+          "n_act_el": 10,
+          "n_in_a": 0,
+          "H_dim": 441,
+          "target_spin": -1.0,
+          "photon_sectors": 1
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 2,
+          "energy_change": -8.526512829121202e-14,
+          "density_rms": 8.903935022472854e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 14,
+          "mean_residual": 2.9156949800026513e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 14,
+          "mean_residual": 2.9156949800026513e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                3.319829130704006e-16,
+                -3.5674037129827484e-14,
+                0.5322264508120523
+              ],
+              [
+                -1.555476131674281e-14,
+                1.2925762470068914e-14,
+                -4.230314906014278e-15
+              ],
+              [
+                0.0925697753471259,
+                2.778875930742285e-14,
+                3.677257558428767e-14
+              ],
+              [
+                -1.0538193890070539e-14,
+                2.877438231273889e-14,
+                2.6577326948190573e-14
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                3.578678749525105e-15,
+                4.476707364803664e-14,
+                -0.053391776969017535
+              ],
+              [
+                1.8019556714475417e-14,
+                4.4591905914313405e-14,
+                4.88357886139594e-15
+              ],
+              [
+                0.07834031704688141,
+                -9.975044160238997e-14,
+                -1.2781978619689013e-14
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.88112837225258e-14,
+                8.105188209757322e-14,
+                -0.04117709856807683
+              ],
+              [
+                2.7228316612446147e-14,
+                -2.0127793887580843e-13,
+                -3.4860633713694955e-15
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.617318673282823e-15,
+                1.710057472984283e-14,
+                -0.024464927119921098
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nO\nH 1 1.1\nH 1 1.1 2 104\nunits angstrom\nsymmetry c1\n"
+    },
+    "lih_fci_zero": {
+      "energies": {
+        "reference": -7.860538661057047,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.878453652319018,
+          -7.751795788824692
+        ],
+        "final": [
+          -7.878453652319018,
+          -7.751795788824692
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.12665786349432562
+        ],
+        "state_average": -7.8151247205718555
+      },
+      "effective": {
+        "method": "fci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "omega": 0.0,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 0,
+        "active_electrons": null,
+        "active_orbitals": null,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 225,
+          "requested_root_vector_bytes": 3600,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "fci",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 0,
+          "n_act_orb": 6,
+          "n_act_el": 4,
+          "n_in_a": 0,
+          "H_dim": 225,
+          "target_spin": -1.0,
+          "photon_sectors": 1
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 2,
+          "energy_change": 0.0,
+          "density_rms": 5.653477596918078e-16,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 10,
+          "mean_residual": 1.6633314919677966e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 10,
+          "mean_residual": 1.6633314919677966e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                -1.437491286542183e-14,
+                -4.65265333804097e-15,
+                -1.8280053986404514
+              ],
+              [
+                1.8865367009757598e-14,
+                3.019855608237298e-15,
+                3.1414636357904417e-12
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                -2.316591843989452e-14,
+                -1.3333995178861415e-14,
+                1.5738736981634731
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    },
+    "lih_fci": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.874946784710183,
+          -7.7564828404445505
+        ],
+        "final": [
+          -7.874946784710183,
+          -7.7564828404445505
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.11846394426563212
+        ],
+        "state_average": -7.815714812577367
+      },
+      "effective": {
+        "method": "fci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": null,
+        "active_orbitals": null,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 450,
+          "requested_root_vector_bytes": 7200,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "fci",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 6,
+          "n_act_el": 4,
+          "n_in_a": 0,
+          "H_dim": 450,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 1.7199901942133503e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 1.7199901942133503e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                2.7215233670051725e-14,
+                1.3375927382246127e-14,
+                -1.8290412706635886
+              ],
+              [
+                1.0999594122257623e-14,
+                -2.721482324416483e-15,
+                0.17672709468287043
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.2719907592630678e-15,
+                -1.7260944401869046e-15,
+                -1.5743342649452625
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    },
+    "lih_fci_number": {
+      "energies": {
+        "reference": -7.860538661057039,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.874789381442608,
+          -7.749902417634847
+        ],
+        "final": [
+          -7.874789381442608,
+          -7.749902417634847
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.12488696380776076
+        ],
+        "state_average": -7.812345899538728
+      },
+      "effective": {
+        "method": "fci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "number",
+        "reference_orbitals": "canonical",
+        "max_photons": 1,
+        "active_electrons": null,
+        "active_orbitals": null,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 450,
+          "requested_root_vector_bytes": 7200,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "fci",
+          "casscf_optimization": false,
+          "canonical_mos": true,
+          "coherent_state_basis": false,
+          "photon_number_basis": true,
+          "N_p": 1,
+          "n_act_orb": 6,
+          "n_act_el": 4,
+          "n_in_a": 0,
+          "H_dim": 450,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": null,
+          "reason": "psi4_diagnostics_unavailable",
+          "iterations": null
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 3.245776145320171e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 3.245776145320171e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                -1.4265909932600655e-14,
+                3.0092975162214098e-15,
+                -1.8272364915681658
+              ],
+              [
+                1.3711538589247994e-14,
+                -3.014682419535417e-15,
+                -0.2598842885542314
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                -9.811376489218341e-15,
+                4.459950874047723e-15,
+                -1.153314428461039
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n",
+      "arrays": {
+        "d_c": 0.008749108831632746,
+        "d_exp": -0.13228082878204797,
+        "d_cmo": [
+          [
+            7.958777275488365e-05,
+            0.006365270198533518,
+            -0.007462826611142064,
+            -3.438573552480249e-19,
+            3.17969981088311e-18,
+            0.004736207378545517
+          ],
+          [
+            0.006365270198533517,
+            -0.11364800750907383,
+            0.01654066816022267,
+            5.3108881176073216e-18,
+            1.277872882265634e-17,
+            0.026240431632765866
+          ],
+          [
+            -0.007462826611142065,
+            0.016540668160222666,
+            0.08309849180638065,
+            -2.1562737734038964e-18,
+            -5.130889243718786e-17,
+            -0.04684965377719262
+          ],
+          [
+            -3.438573552480249e-19,
+            5.3108881176073216e-18,
+            -2.1562737734038968e-18,
+            -4.946074977703929e-34,
+            4.086529831646989e-34,
+            4.664285504265201e-18
+          ],
+          [
+            3.17969981088311e-18,
+            1.2778728822656341e-17,
+            -5.1308892437187854e-17,
+            4.086529831646989e-34,
+            2.700254582910576e-32,
+            1.7958278758667485e-17
+          ],
+          [
+            0.004736207378545515,
+            0.026240431632765866,
+            -0.046849653777192614,
+            4.664285504265201e-18,
+            1.7958278758667488e-17,
+            -0.0847556294668037
+          ]
+        ]
+      }
+    },
+    "lih_casci": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.856984580557253,
+          -7.737541264385763
+        ],
+        "final": [
+          -7.856984580557253,
+          -7.737541264385763
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.1194433161714894
+        ],
+        "state_average": -7.797262922471508
+      },
+      "effective": {
+        "method": "casci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": 2,
+        "active_orbitals": 2,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 8,
+          "requested_root_vector_bytes": 128,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 2,
+          "n_act_el": 2,
+          "n_in_a": 1,
+          "H_dim": 8,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 3.2806874732670644e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 3.2806874732670644e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                5.645038751052768e-16,
+                -3.5198745756215285e-18,
+                -1.8879848736784464
+              ],
+              [
+                -1.5711280460010898e-17,
+                -7.532649069199342e-17,
+                -0.06986479784818601
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                5.575878070649562e-16,
+                3.7417828203525885e-17,
+                -1.815112900296949
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n",
+      "arrays": {
+        "D": [
+          [
+            1.01554845988524,
+            -0.04912868658279623,
+            -0.07297903495175503,
+            3.1819684547982257e-16,
+            -1.4087532031926422e-16,
+            -0.08913236159047698
+          ],
+          [
+            -0.04912868658279623,
+            0.18888543736446595,
+            0.15262107979670556,
+            -8.066748337143122e-17,
+            1.0325063823653744e-17,
+            0.23571831212775363
+          ],
+          [
+            -0.07297903495175503,
+            0.15262107979670556,
+            0.1244238359487878,
+            -7.504481224519102e-17,
+            1.2929355245928132e-17,
+            0.19138590017689344
+          ],
+          [
+            3.1819684547982257e-16,
+            -8.066748337143122e-17,
+            -7.504481224519102e-17,
+            1.2254370429058574e-31,
+            -4.5368207593534337e-32,
+            -1.0891488929324342e-16
+          ],
+          [
+            -1.4087532031926422e-16,
+            1.0325063823653744e-17,
+            1.2929355245928132e-17,
+            -4.5368207593534337e-32,
+            1.9608064465677307e-32,
+            1.6719264685640926e-17
+          ],
+          [
+            -0.08913236159047698,
+            0.23571831212775363,
+            0.19138590017689344,
+            -1.0891488929324342e-16,
+            1.6719264685640926e-17,
+            0.29493503911346836
+          ]
+        ],
+        "C": [
+          [
+            -0.9908397893609066,
+            -0.18380688698869344,
+            -0.2073601367653403,
+            -1.2569706992550341e-16,
+            -1.3292002910561136e-16,
+            -0.05713197839392821
+          ],
+          [
+            -0.03083667417672607,
+            0.43351417149867705,
+            0.8078767539769477,
+            6.612799471729709e-16,
+            4.668238877052683e-16,
+            0.7837283903890497
+          ],
+          [
+            0.008236555648155343,
+            0.3526414540292202,
+            -0.6079278185855357,
+            -3.8825530730236454e-16,
+            -1.569022203316319e-16,
+            1.0442593309568768
+          ],
+          [
+            -2.8288710357207684e-16,
+            -2.0620036596278586e-16,
+            1.912857143244674e-16,
+            -0.5756952496747569,
+            0.8176643440323895,
+            -5.825009466522892e-18
+          ],
+          [
+            1.3596535608246073e-16,
+            3.348860121066522e-17,
+            -4.565847049067691e-16,
+            0.8176643440323894,
+            0.5756952496747576,
+            -9.668148252804816e-17
+          ],
+          [
+            -0.01076835459376641,
+            0.5429724501784702,
+            -0.13283811512499416,
+            -2.657871825096705e-16,
+            -8.105263243146656e-17,
+            -1.2897321523471428
+          ]
+        ],
+        "d_ao": [
+          [
+            0.0,
+            0.0,
+            -0.007361998758789183,
+            0.0,
+            0.0,
+            -0.002684059673822117
+          ],
+          [
+            0.0,
+            0.0,
+            -0.09016491597642365,
+            0.0,
+            0.0,
+            -0.0463529533255812
+          ],
+          [
+            -0.007361998758789183,
+            -0.09016491597642365,
+            0.0,
+            0.0,
+            0.0,
+            -0.07019156367490659
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.002684059673822117,
+            -0.0463529533255812,
+            -0.07019156367490659,
+            0.0,
+            0.0,
+            -0.132280828782048
+          ]
+        ],
+        "q_PF_ao": [
+          [
+            0.0001725218761284945,
+            0.000142757530437041,
+            -0.0,
+            -0.0,
+            -0.0,
+            9.973593731961992e-05
+          ],
+          [
+            0.000142757530437041,
+            0.004861425497339207,
+            -0.0,
+            -0.0,
+            -0.0,
+            0.0033122411479753807
+          ],
+          [
+            -0.0,
+            -0.0,
+            0.008812622858808964,
+            0.0,
+            0.0,
+            0.004967241699926147
+          ],
+          [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0029375409529363234,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.002937540952936323,
+            0.0
+          ],
+          [
+            9.973593731961992e-05,
+            0.0033122411479753807,
+            0.004967241699926147,
+            0.0,
+            0.0,
+            0.009561014126808386
+          ]
+        ],
+        "d_cmo": [
+          [
+            7.50176988087577e-05,
+            0.006399310992642458,
+            -0.0074300583801815,
+            -5.6738493097830665e-18,
+            -2.2088380321528046e-18,
+            0.004756104393823717
+          ],
+          [
+            0.006399310992642458,
+            -0.1137782175351627,
+            0.016362680871431053,
+            2.3166847822536492e-17,
+            -4.736392380101417e-18,
+            0.026222778104407766
+          ],
+          [
+            -0.0074300583801815,
+            0.01636268087143105,
+            0.08283945535448876,
+            5.75733775621362e-17,
+            3.565434663120597e-17,
+            -0.04734473153912374
+          ],
+          [
+            -5.673849309783066e-18,
+            2.3166847822536495e-17,
+            5.75733775621362e-17,
+            3.7863631183255137e-32,
+            2.529998901611647e-32,
+            -4.63227540028044e-17
+          ],
+          [
+            -2.208838032152805e-18,
+            -4.7363923801014196e-18,
+            3.5654346631205974e-17,
+            2.529998901611647e-32,
+            1.3696895703189774e-32,
+            -2.3621926933056564e-17
+          ],
+          [
+            0.004756104393823717,
+            0.026222778104407762,
+            -0.04734473153912374,
+            -4.632275400280441e-17,
+            -2.362192693305656e-17,
+            -0.08436181291487684
+          ]
+        ],
+        "d_c": 0.025856835306051675,
+        "d_exp": -0.22740639967270787,
+        "H_spatial2": [
+          [
+            -4.77391624229775,
+            -0.11391368370056851,
+            -0.17102195133174902,
+            -3.2066918005384907e-16,
+            1.804438687959818e-17,
+            -0.012079850505514975
+          ],
+          [
+            -0.11391368370056848,
+            -1.59134191665796,
+            0.04009528942613251,
+            -6.930826597173496e-18,
+            2.012763296606793e-18,
+            0.12252699164056248
+          ],
+          [
+            -0.17102195133174908,
+            0.040095289426132594,
+            -1.114561607299276,
+            -2.959747931994135e-16,
+            -3.755826040111506e-16,
+            -0.045247598397848525
+          ],
+          [
+            -3.206691800538492e-16,
+            -6.9308265971734466e-18,
+            -2.9597479319941353e-16,
+            -1.1523385621997686,
+            -6.080531909205701e-16,
+            -4.591435186241243e-17
+          ],
+          [
+            1.8044386879598232e-17,
+            2.01276329660683e-18,
+            -3.7558260401115063e-16,
+            -6.0805319092057e-16,
+            -1.1523385621997695,
+            9.313384410907941e-19
+          ],
+          [
+            -0.012079850505514847,
+            0.12252699164056226,
+            -0.045247598397848525,
+            -4.5914351862412334e-17,
+            9.313384410907941e-19,
+            -0.9276490420066704
+          ]
+        ],
+        "gkl2": [
+          [
+            -1.0842529805170793,
+            0.0681385524246667
+          ],
+          [
+            0.06813855242466679,
+            -0.5227273008767366
+          ]
+        ],
+        "occupied_J": [
+          [
+            [
+              [
+                1.6574279260653888,
+                0.12321647249001377,
+                0.1366042854047514
+              ],
+              [
+                0.12321647249001377,
+                0.3935824504690542,
+                0.009635982151778582
+              ],
+              [
+                0.1366042854047514,
+                0.009635982151778582,
+                0.3960029404087444
+              ]
+            ],
+            [
+              [
+                0.12321647249001375,
+                0.01654556419098524,
+                0.01192334918524217
+              ],
+              [
+                0.01654556419098524,
+                -0.009302788789450518,
+                0.004165193921767062
+              ],
+              [
+                0.01192334918524217,
+                0.004165193921767062,
+                0.012949820934604584
+              ]
+            ],
+            [
+              [
+                0.13660428540475136,
+                0.011923349185242184,
+                0.021375662026425612
+              ],
+              [
+                0.011923349185242184,
+                0.019291429924385827,
+                -0.0003821484898656626
+              ],
+              [
+                0.021375662026425612,
+                -0.0003821484898656626,
+                -0.0027389654853641563
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.12321647249001375,
+                0.01654556419098524,
+                0.01192334918524217
+              ],
+              [
+                0.01654556419098524,
+                -0.009302788789450518,
+                0.004165193921767062
+              ],
+              [
+                0.01192334918524217,
+                0.004165193921767062,
+                0.012949820934604584
+              ]
+            ],
+            [
+              [
+                0.39358245046905416,
+                -0.009302788789450522,
+                0.019291429924385834
+              ],
+              [
+                -0.009302788789450522,
+                0.5153625154751509,
+                -0.047443904544457134
+              ],
+              [
+                0.019291429924385834,
+                -0.047443904544457134,
+                0.22069698531822884
+              ]
+            ],
+            [
+              [
+                0.009635982151778515,
+                0.004165193921767071,
+                -0.00038214848986564784
+              ],
+              [
+                0.004165193921767071,
+                -0.0474439045444572,
+                0.011698285737333735
+              ],
+              [
+                -0.00038214848986564784,
+                0.011698285737333735,
+                0.006054608784018755
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.13660428540475136,
+                0.011923349185242184,
+                0.021375662026425612
+              ],
+              [
+                0.011923349185242184,
+                0.019291429924385827,
+                -0.0003821484898656626
+              ],
+              [
+                0.021375662026425612,
+                -0.0003821484898656626,
+                -0.0027389654853641563
+              ]
+            ],
+            [
+              [
+                0.009635982151778515,
+                0.004165193921767071,
+                -0.00038214848986564784
+              ],
+              [
+                0.004165193921767071,
+                -0.0474439045444572,
+                0.011698285737333735
+              ],
+              [
+                -0.00038214848986564784,
+                0.011698285737333735,
+                0.006054608784018755
+              ]
+            ],
+            [
+              [
+                0.3960029404087444,
+                0.01294982093460457,
+                -0.0027389654853641624
+              ],
+              [
+                0.01294982093460457,
+                0.22069698531822884,
+                0.006054608784018752
+              ],
+              [
+                -0.0027389654853641624,
+                0.006054608784018752,
+                0.34589353899971403
+              ]
+            ]
+          ]
+        ],
+        "E_core": -7.89040455853011
+      }
+    },
+    "lih_casci_full": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.874946784710183,
+          -7.7564828404445505
+        ],
+        "final": [
+          -7.874946784710183,
+          -7.7564828404445505
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.11846394426563212
+        ],
+        "state_average": -7.815714812577367
+      },
+      "effective": {
+        "method": "casci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": 4,
+        "active_orbitals": 6,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 450,
+          "requested_root_vector_bytes": 7200,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 6,
+          "n_act_el": 4,
+          "n_in_a": 0,
+          "H_dim": 450,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 1.7199901942133503e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 11,
+          "mean_residual": 1.7199901942133503e-10,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                2.7215233670051725e-14,
+                1.3375927382246127e-14,
+                -1.8290412706635886
+              ],
+              [
+                1.0999594122257623e-14,
+                -2.721482324416483e-15,
+                0.17672709468287043
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.2719907592630678e-15,
+                -1.7260944401869046e-15,
+                -1.5743342649452625
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    },
+    "lih_casci_dse": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.856860510549493,
+          -7.686251826340782
+        ],
+        "final": [
+          -7.856860510549493,
+          -7.686251826340782
+        ],
+        "final_source": "CIeigs",
+        "excitation": [
+          0.0,
+          0.17060868420871067
+        ],
+        "state_average": -7.771556168445137
+      },
+      "effective": {
+        "method": "casci",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.0,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 0,
+        "active_electrons": 2,
+        "active_orbitals": 2,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 4,
+          "requested_root_vector_bytes": 64,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": false,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 0,
+          "n_act_orb": 2,
+          "n_act_el": 2,
+          "n_in_a": 1,
+          "H_dim": 4,
+          "target_spin": -1.0,
+          "photon_sectors": 1
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 4.455470137154822e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 4.455470137154822e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": false,
+          "converged": null,
+          "reason": "not_requested",
+          "iterations": 0,
+          "history": []
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                5.636011449538985e-16,
+                -9.974193076281599e-18,
+                -1.8949727652304604
+              ],
+              [
+                1.7942934874632645e-29,
+                -2.7765519903074764e-29,
+                -7.931153362028831e-14
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                -3.612213087717786e-16,
+                1.302980247314748e-15,
+                2.0298420399798305
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "CIeigs"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    },
+    "lih_casscf": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.856984580557253,
+          -7.737541264385763
+        ],
+        "final": [
+          -7.873402749675753,
+          -7.753458776833133
+        ],
+        "final_source": "eigenvals",
+        "excitation": [
+          0.0,
+          0.11994397284261993
+        ],
+        "state_average": -7.873402749675753
+      },
+      "effective": {
+        "method": "casscf",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": 2,
+        "active_orbitals": 2,
+        "n_roots": 2,
+        "state_weights": [
+          1.0,
+          0.0
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 8,
+          "requested_root_vector_bytes": 128,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": true,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 2,
+          "n_act_el": 2,
+          "n_in_a": 1,
+          "H_dim": 8,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 3.2806874732670644e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 6.172331258007702e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": true,
+          "converged": true,
+          "reason": "energy_and_gradient",
+          "iterations": 5,
+          "history": [
+            {
+              "iteration": 0,
+              "energy": -7.856984580557253,
+              "energy_change": -7.856984580557253,
+              "gradient_norm": null
+            },
+            {
+              "iteration": 1,
+              "energy": -7.872350537176345,
+              "energy_change": -0.015365956619092458,
+              "gradient_norm": 0.001947891421794361
+            },
+            {
+              "iteration": 2,
+              "energy": -7.8734012222671526,
+              "energy_change": -0.0010506850908074128,
+              "gradient_norm": 0.006514554129578492
+            },
+            {
+              "iteration": 3,
+              "energy": -7.873402749675004,
+              "energy_change": -1.5274078517535372e-06,
+              "gradient_norm": 0.00023712413702193017
+            },
+            {
+              "iteration": 4,
+              "energy": -7.873402749675753,
+              "energy_change": -7.487344078072056e-13,
+              "gradient_norm": 1.9851747521049728e-07
+            }
+          ],
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "gradient": 1e-06
+          },
+          "energy_change": -7.487344078072056e-13,
+          "gradient_norm": 1.9851747521049728e-07,
+          "trigger_iteration": 4
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                2.9207814849793824e-11,
+                -8.71712584119347e-12,
+                -1.8542267056441473
+              ],
+              [
+                1.163416132802364e-12,
+                -8.589193814892235e-13,
+                0.025838898718986154
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.9194400374843614e-11,
+                -8.710357754436334e-12,
+                -1.854584885079766
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "eigenvals"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    },
+    "lih_sa": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.856984580557253,
+          -7.737541264385763
+        ],
+        "final": [
+          -7.873402727695095,
+          -7.7534588426464675
+        ],
+        "final_source": "eigenvals",
+        "excitation": [
+          0.0,
+          0.11994388504862741
+        ],
+        "state_average": -7.813430785170781
+      },
+      "effective": {
+        "method": "casscf",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": 2,
+        "active_orbitals": 2,
+        "n_roots": 2,
+        "state_weights": [
+          0.5,
+          0.5
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          },
+          "nuclear_grad": {
+            "_QED_PROJ_ALL": false,
+            "_QED_PROJ_ALL_YZ": true,
+            "_QED_NO_HF_RESPONSE": false,
+            "_QED_YZ_SIGN": 1.0,
+            "_QED_PHOTON_FRAME": false,
+            "_QED_DEGEN_TOL": 1e-05,
+            "_QED_CI_PROJ": "degen",
+            "_QED_DPHOTON_NUC": true,
+            "_QED_PROJ_B": true
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 8,
+          "requested_root_vector_bytes": 128,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": true,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 2,
+          "n_act_el": 2,
+          "n_in_a": 1,
+          "H_dim": 8,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 3.2806874732670644e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 2.5235541403151445e-14,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": true,
+          "converged": true,
+          "reason": "energy_and_gradient",
+          "iterations": 5,
+          "history": [
+            {
+              "iteration": 0,
+              "energy": -7.797262922471508,
+              "energy_change": -7.797262922471508,
+              "gradient_norm": null
+            },
+            {
+              "iteration": 1,
+              "energy": -7.8123765003969865,
+              "energy_change": -0.015113577925478516,
+              "gradient_norm": 0.004448056788530355
+            },
+            {
+              "iteration": 2,
+              "energy": -7.813429234401623,
+              "energy_change": -0.0010527340046362355,
+              "gradient_norm": 0.006543619042701925
+            },
+            {
+              "iteration": 3,
+              "energy": -7.813430785169993,
+              "energy_change": -1.5507683706061925e-06,
+              "gradient_norm": 0.00023791434862240136
+            },
+            {
+              "iteration": 4,
+              "energy": -7.813430785170781,
+              "energy_change": -7.878142582740111e-13,
+              "gradient_norm": 2.033106785788688e-07
+            }
+          ],
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "gradient": 1e-06
+          },
+          "energy_change": -7.878142582740111e-13,
+          "gradient_norm": 2.033106785788688e-07,
+          "trigger_iteration": 4
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                -1.691987805564988e-11,
+                4.3347665239404326e-11,
+                -1.8541571157467471
+              ],
+              [
+                -4.2660076679728e-13,
+                -1.1410250432435304e-12,
+                -0.02586784500499788
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                -1.6917945856996413e-11,
+                4.3330833627769536e-11,
+                -1.8545160053587084
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "eigenvals"
+        },
+        "gradient_state_0": {
+          "states": [
+            0,
+            0
+          ],
+          "units": "Eh/bohr",
+          "value": [
+            [
+              1.2607332212981157e-15,
+              1.1714172516622755e-14,
+              0.03363889543774526
+            ],
+            [
+              -1.2607332212983206e-15,
+              -1.1714172516622023e-14,
+              -0.03363889543774535
+            ]
+          ],
+          "deriv_type": null
+        },
+        "gradient_state_1": {
+          "states": [
+            1,
+            1
+          ],
+          "units": "Eh/bohr",
+          "value": [
+            [
+              -3.7832568377039474e-15,
+              3.4362850268043176e-15,
+              0.0337601803813683
+            ],
+            [
+              3.78325683770384e-15,
+              -3.4362850268040872e-15,
+              -0.033760180381368424
+            ]
+          ],
+          "deriv_type": null
+        },
+        "nac_0_1_full": {
+          "states": [
+            0,
+            1
+          ],
+          "units": "1/bohr",
+          "value": [
+            [
+              -3.081994417398528e-13,
+              9.48911261506071e-13,
+              -0.006008216156480422
+            ],
+            [
+              2.8580913316638343e-13,
+              -9.747987986129051e-13,
+              0.003987946122171132
+            ]
+          ],
+          "deriv_type": "full"
+        },
+        "h0_0_1_full": {
+          "states": [
+            0,
+            1
+          ],
+          "units": "Eh/bohr",
+          "value": [
+            [
+              -3.6966638412096045e-14,
+              1.138161032714322e-13,
+              -0.0007206487880201936
+            ],
+            [
+              3.4281057814356535e-14,
+              -1.1692115504636639e-13,
+              0.00047832975125781366
+            ]
+          ],
+          "deriv_type": "full",
+          "energy_gap": 0.11994388504862741,
+          "energy_gap_units": "Eh",
+          "definition": "nac * (E[state2] - E[state1])"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n",
+      "arrays": {
+        "opt_C": [
+          [
+            -0.991755878493252,
+            -0.17973402040811837,
+            -0.1500195287637836,
+            -1.1203280971029087e-08,
+            -1.6677095537551455e-08,
+            0.15303871905921307
+          ],
+          [
+            -0.02891867004534164,
+            0.42022676172487455,
+            1.0759547573722728,
+            2.5431123617787885e-08,
+            3.787040024445679e-08,
+            -0.3473830972048167
+          ],
+          [
+            0.009366053638044306,
+            0.31243633042352287,
+            0.6560829942636937,
+            -7.521737811350739e-08,
+            -1.119615467256985e-07,
+            1.0277784488683153
+          ],
+          [
+            -5.1652147706515085e-15,
+            5.19423994682322e-12,
+            -1.619337271500386e-11,
+            -0.5756952496747908,
+            0.8176643440323664,
+            4.69494932376575e-08
+          ],
+          [
+            -2.9529408444297894e-13,
+            -1.0403870452529834e-11,
+            -1.3333728303463983e-11,
+            0.8176643440323644,
+            0.5756952496747823,
+            1.2256561838658184e-07
+          ],
+          [
+            -0.007417196459251586,
+            0.580335012849759,
+            -1.1951689191039543,
+            3.36014141800359e-08,
+            4.9988110621151335e-08,
+            -0.45903980394587796
+          ]
+        ],
+        "D_tu_avg": [
+          1.9643704110102427,
+          0.05655009826338482,
+          0.05655009826338482,
+          0.03562958898976397
+        ],
+        "D_tuvw_avg": [
+          1.9619365628771903,
+          0.06503417668663211,
+          0.06503417668663208,
+          0.0024338481330524477,
+          0.0650341766866321,
+          -0.12637959603812585,
+          -0.1263795960381259,
+          -0.008484078423247278,
+          0.0650341766866321,
+          -0.12637959603812585,
+          -0.1263795960381259,
+          -0.008484078423247278,
+          0.0024338481330524477,
+          -0.00848407842324728,
+          -0.008484078423247273,
+          0.033195740856711536
+        ],
+        "Dpe_tu_avg": [
+          -0.0020024830954142813,
+          0.019768977926967704,
+          0.0197689779269677,
+          0.00200325245146041
+        ]
+      }
+    },
+    "lih_unequal": {
+      "energies": {
+        "reference": -7.856679201849147,
+        "rhf_reference": -7.860538661057039,
+        "initial_ci": [
+          -7.856984580557253,
+          -7.737541264385763
+        ],
+        "final": [
+          -7.8734027441885726,
+          -7.753458815179021
+        ],
+        "final_source": "eigenvals",
+        "excitation": [
+          0.0,
+          0.1199439290095512
+        ],
+        "state_average": -7.843416761936185
+      },
+      "effective": {
+        "method": "casscf",
+        "lambda_vector": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "omega": 0.12,
+        "psi4_options": {
+          "basis": "sto-3g",
+          "scf_type": "pk",
+          "e_convergence": 1e-10,
+          "d_convergence": 1e-10
+        },
+        "reference": "rhf",
+        "charge": 0,
+        "multiplicity": 1,
+        "photon_basis": "coherent",
+        "reference_orbitals": "qed_rhf",
+        "max_photons": 1,
+        "active_electrons": 2,
+        "active_orbitals": 2,
+        "n_roots": 2,
+        "state_weights": [
+          0.75,
+          0.25
+        ],
+        "spin": "no",
+        "rdm_root": 0,
+        "ci_solver": {
+          "algorithm": "auto",
+          "threshold": 1e-09,
+          "initial_subspace": 4,
+          "max_subspace": 20,
+          "max_iterations": 100,
+          "guess": "unit guess"
+        },
+        "casscf": {
+          "energy_threshold": null,
+          "gradient_threshold": null,
+          "micro_gradient_floor": null,
+          "micro_energy_floor": null,
+          "micro_gradient_scale": null,
+          "micro_energy_scale": null,
+          "uncoupled_ci_iterations": null,
+          "coupled_ci_iterations": null,
+          "coupled_ci_factor": null
+        },
+        "natural_orbitals": false,
+        "natural_orbital_weights": [
+          1.0,
+          1.0
+        ],
+        "ignore_coupling": false,
+        "ignore_dse_terms": false,
+        "test_mode": false,
+        "orbital_guess_file": null,
+        "orbital_output_file": null,
+        "natural_orbital_output_file": null,
+        "occupation_output_file": null,
+        "initial_orbital_output_file": null,
+        "quiet": true,
+        "verbosity": "normal",
+        "output_file": null,
+        "output_mode": "w",
+        "scratch_directory": null,
+        "legacy": false,
+        "diagnostics": [],
+        "effective_casscf": {
+          "energy_threshold": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MACRO_ENERGY_CONV"
+          },
+          "gradient_threshold": {
+            "value": 1e-06,
+            "source": "module/default",
+            "environment_name": "QED_GRAD_CONV"
+          },
+          "micro_gradient_floor": {
+            "value": 1e-07,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_FLOOR"
+          },
+          "micro_energy_floor": {
+            "value": 1e-10,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_FLOOR"
+          },
+          "micro_gradient_scale": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_GRAD_SCALE"
+          },
+          "micro_energy_scale": {
+            "value": 0.01,
+            "source": "module/default",
+            "environment_name": "QED_MICRO_ENERGY_SCALE"
+          },
+          "uncoupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_UNCOUPLED_MAXITER"
+          },
+          "coupled_ci_iterations": {
+            "value": 5,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_MAXITER"
+          },
+          "coupled_ci_factor": {
+            "value": 0.1,
+            "source": "module/default",
+            "environment_name": "QED_CI_COUPLED_FACTOR"
+          }
+        },
+        "legacy_environment": {
+          "QED_RANDOM_SEED": "12345",
+          "QED_SCF_GUESS_DF": "0"
+        },
+        "import_time_controls": {
+          "helper_cqed_rhf": {
+            "_QED_SCF_TIMING": false,
+            "_QED_SCF_JK": true,
+            "_QED_SCF_JK_MEM": 1000000000.0,
+            "_QED_SCF_REUSE_JK": false,
+            "_QED_SCF_GUESS_DF_RAW": "0",
+            "_QED_SCF_GUESS_DF_EXPLICIT": true,
+            "_QED_SCF_GUESS_DF": null,
+            "_QED_PSI4_MEM": null
+          },
+          "orbital_sigma": {
+            "_QED_SOLVER_STATS": 0,
+            "_QED_G_SYMV": 0
+          },
+          "lstrs_trust_region": {},
+          "trust_region_solvers": {},
+          "davidson_augmented_hessian": {},
+          "helper_PFCI": {
+            "_QED_CI_UNCOUPLED_MAXITER": 5,
+            "_QED_CI_COUPLED_FACTOR": 0.1,
+            "_QED_CI_COUPLED_MAXITER": 5,
+            "_QED_ORBITAL_SYMMETRY": 0,
+            "_QED_RANDOM_SEED": "12345",
+            "_QED_D2H_PROJECT": false,
+            "_QED_MACRO_MAXITER": 1000,
+            "_QED_DUMP_CI_VECTORS": "",
+            "_QED_CI_INTERNAL_FACTOR": 0.0,
+            "_QED_CI_INTERNAL_FLOOR": 1e-08,
+            "_QED_CI_INTERNAL_CEIL": 0.0001,
+            "_QED_INTERNAL_MAXITER": 20,
+            "_QED_FRESH_HDIAG_SORT": 0,
+            "_QED_SKIP_GKL": 0,
+            "_QED_LIBTRANS_OO": 0,
+            "_QED_JK_H2E_DISK": "",
+            "_QED_JK_H2E_STREAM": 1,
+            "_QED_JK_STREAM_MB": 256,
+            "_QED_LIBTRANS_MEM_MB": 0,
+            "_QED_DISABLE_QN": 0,
+            "_QED_USE_MINRES": 1,
+            "_QED_PROFILE_INTERMEDIATES": 0,
+            "_QED_VERIFY_L_CACHE": 0,
+            "_QED_SOLVER_STATS": 0,
+            "_QED_MINRES_TRACE": 1,
+            "_QED_GLTR_TOL_SCALE": 1.0,
+            "_QED_NEWTON_MAXITER": 20,
+            "_QED_NEWTON_FORCING": 0.0,
+            "_QED_NEWTON_RANDOM_START": 0.0,
+            "_QED_NEWTON_SCIPY": 0.0,
+            "_QED_NEWTON_DUMP": "",
+            "_QED_LSTRS_HARD_DUMP": "",
+            "_QED_TRS_HARD_FALLBACK": 1,
+            "_QED_LSTRS_MAX_ITER": 50,
+            "_QED_TRS_FALLBACK_DENSE_MAX": 4096,
+            "_QED_LSTRS_HARD_PATIENCE": 25,
+            "_QED_INTERNAL_EXACT_TRS": 0,
+            "_QED_NEWTON_DUMP_MAX": 12,
+            "_QED_NEWTON_DUMP_STRIDE": 1,
+            "_QED_LSTRS_NORM_TOL": 0.001,
+            "_QED_STEP_CONTROL": 0,
+            "_QED_LSTRS_EPS_HC": 1e-06,
+            "_QED_TRUST_PERSIST": 0,
+            "_QED_TR_MAX": 0.75,
+            "_QED_TR_INIT": 0.5,
+            "_QED_TRUE_ENERGY_RATIO": 0,
+            "_QED_TRUE_ENERGY_TOL": 0.0,
+            "_QED_TRUE_ENERGY_MAX_REJECT": 8,
+            "_QED_TRUE_ENERGY_MIN_RADIUS": 1e-06,
+            "_QED_TRUE_ENERGY_REEXPAND": 0,
+            "_QED_TRUE_ENERGY_REACTIVE": 0,
+            "_QED_TRUE_ENERGY_REACTIVE_TOL": 1e-10,
+            "_QED_TRUE_ENERGY_PROBE": 0,
+            "_QED_TRUE_ENERGY_PROBE_TOL": 0.1,
+            "_QED_TRUE_ENERGY_ADAPTIVE": 0,
+            "_QED_TRUE_ENERGY_EPS_C": 0.005,
+            "_QED_DEGEN_CANON": 0,
+            "_QED_DEGEN_TOL": 1e-06,
+            "_QED_GLTR_REUSE": 0,
+            "_QED_MV_BENCH": 0,
+            "_QED_JD_MAXITER": 5,
+            "_QED_JD_TOL": 0.1,
+            "_QED_G_TILED": 1,
+            "_QED_BI_FASTPATH": 1,
+            "_QED_PROFILE_GLUE": 0,
+            "_QED_GRAD_CONV": 1e-06,
+            "_QED_MACRO_ENERGY_CONV": 1e-10,
+            "_QED_MICRO_GRAD_FLOOR": 1e-07,
+            "_QED_MICRO_ENERGY_FLOOR": 1e-10,
+            "_QED_MICRO_GRAD_SCALE": 0.1,
+            "_QED_MICRO_ENERGY_SCALE": 0.01,
+            "_QED_GRAD_BLOCKS": 1,
+            "_QED_NTHREAD": "1",
+            "_QED_LIBTRANS": 1,
+            "_QED_OTR_TR": 0,
+            "_QED_OTR_MAXITER": 50,
+            "_QED_OTR_RANDOM_VECS": 1,
+            "_QED_OTR_SUBSOLVER": "davidson",
+            "_QED_OTR_RED_FACTOR": 0.001,
+            "_QED_AH_KRYLOV": 0,
+            "_QED_AH_KRYLOV_QN": 0,
+            "_QED_OTR_TR_QN": 0,
+            "_QED_EXACT_TR": 0,
+            "_QED_EXACT_TR_BATCH": 32,
+            "_QED_ADAPTIVE_TOL": 0,
+            "_QED_ADAPTIVE_TOL_BASE": 1e-07,
+            "_QED_ADAPTIVE_TOL_MIN": 1e-11,
+            "_QED_ADAPTIVE_TOL_MAX": 0.0001,
+            "_QED_ADAPTIVE_TOL_WINDOW": 5,
+            "_QED_ADAPTIVE_TOL_TIGHT": 0.05,
+            "_QED_ADAPTIVE_TOL_LOOSE": 0.25,
+            "_QED_ADAPTIVE_TOL_FACTOR": 3.0,
+            "_QED_SUBSPACE_TOL": 0,
+            "_QED_SUBSPACE_TOL_BASE": 1e-07,
+            "_QED_SUBSPACE_TOL_MIN": 1e-07,
+            "_QED_SUBSPACE_TOL_MAX": 0.0001,
+            "_QED_SUBSPACE_TOL_WINDOW": 4,
+            "_QED_SUBSPACE_TOL_HI": 0.75,
+            "_QED_SUBSPACE_TOL_LO": 0.25,
+            "_QED_SUBSPACE_TOL_FACTOR": 10.0,
+            "_QED_SUBSPACE_TOL_RECENT": 2,
+            "_QED_EXIT_CONTROL": 0,
+            "_QED_EXIT_CONTROL_DAMP": 0.7,
+            "_QED_EXIT_CONTROL_MIN": 0.05,
+            "_QED_EXIT_CONTROL_WINDOW": 4,
+            "_QED_EXIT_CONTROL_LO": 0.25,
+            "_QED_ACTVIRT_SHIFT": 0,
+            "_QED_ACTVIRT_SHIFT_EPS": 0.001,
+            "_QED_ACTVIRT_SHIFT_DELTA": 0.01,
+            "_QED_G_SYMV": 0,
+            "_QED_PROFILE_MICRO": 0
+          }
+        },
+        "dimensions": {
+          "ci_dimension": 8,
+          "requested_root_vector_bytes": 128,
+          "note": "Vector storage only; not a total memory estimate"
+        },
+        "engine": {
+          "ci_level": "cas",
+          "casscf_optimization": true,
+          "canonical_mos": false,
+          "coherent_state_basis": true,
+          "photon_number_basis": false,
+          "N_p": 1,
+          "n_act_orb": 2,
+          "n_act_el": 2,
+          "n_in_a": 1,
+          "H_dim": 8,
+          "target_spin": -1.0,
+          "photon_sectors": 2
+        }
+      },
+      "convergence": {
+        "scf": {
+          "converged": true,
+          "reason": "energy_and_density",
+          "iterations": 7,
+          "energy_change": 1.7763568394002505e-15,
+          "density_rms": 6.706101957758114e-15,
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "density_rms": 1e-10
+          }
+        },
+        "ci_initial": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 3.2806874732670644e-15,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "ci_final": {
+          "converged": true,
+          "reason": "residual_threshold",
+          "iterations": 1,
+          "mean_residual": 1.532426465053068e-14,
+          "residuals": null,
+          "threshold": 1e-09
+        },
+        "casscf": {
+          "applicable": true,
+          "converged": true,
+          "reason": "energy_and_gradient",
+          "iterations": 5,
+          "history": [
+            {
+              "iteration": 0,
+              "energy": -7.82712375151438,
+              "energy_change": -7.82712375151438,
+              "gradient_norm": null
+            },
+            {
+              "iteration": 1,
+              "energy": -7.842363337984022,
+              "energy_change": -0.015239586469641964,
+              "gradient_norm": 0.0031645418436276273
+            },
+            {
+              "iteration": 2,
+              "energy": -7.8434152223304,
+              "energy_change": -0.0010518843463778182,
+              "gradient_norm": 0.006538470264843812
+            },
+            {
+              "iteration": 3,
+              "energy": -7.843416761935408,
+              "energy_change": -1.5396050079274914e-06,
+              "gradient_norm": 0.00023744260060776955
+            },
+            {
+              "iteration": 4,
+              "energy": -7.843416761936185,
+              "energy_change": -7.771561172376096e-13,
+              "gradient_norm": 2.0066119428807708e-07
+            }
+          ],
+          "thresholds": {
+            "energy_Eh": 1e-10,
+            "gradient": 1e-06
+          },
+          "energy_change": -7.771561172376096e-13,
+          "gradient_norm": 2.0066119428807708e-07,
+          "trigger_iteration": 4
+        }
+      },
+      "properties": {
+        "dipole": {
+          "units": "e bohr",
+          "value": [
+            [
+              [
+                -8.94032990300085e-12,
+                -3.104774835332475e-11,
+                -1.8541921720051509
+              ],
+              [
+                1.5333547741239945e-13,
+                7.957728700093448e-13,
+                -0.025853337159735163
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                -8.937262566285207e-12,
+                -3.1035860637517363e-11,
+                -1.8545507038570959
+              ]
+            ]
+          ],
+          "axes": [
+            "bra_state",
+            "ket_state",
+            "xyz"
+          ],
+          "energy_source": "eigenvals"
+        }
+      },
+      "warnings": [],
+      "input_geometry": "0 1\nLi 0 0 0\nH 0 0 1.4\nunits angstrom\nsymmetry c1\nno_reorient\nno_com\n"
+    }
+  },
+  "engine": {
+    "package": "qed-ci",
+    "package_version": "0.1.0",
+    "python": "3.13.13",
+    "numpy": "2.4.3",
+    "psi4": "1.10",
+    "backend": "src/cfunctions.so",
+    "backend_sha256": "98084925a3375c3cde93371925ed7786485b27b1f83ffe852d8a290c4430c9a4"
+  }
+}
