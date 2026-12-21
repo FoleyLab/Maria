@@ -22,12 +22,11 @@ Maria is in early development. Planned work, roughly in order:
    providing integrals and SCF guesses.  Basic wavefunction analysis capabilities are also available.
    [Illustrative examples of each method ship with this package](examples/)
 2. **Correlated ab initio QED methods (near-term goal).** Integrate the
-   correlated methods from [qed-ci](https://github.com/FoleyLab/qed-ci):
+   correlated methods from [qed-ci](https://github.com/mapol-chem/qed-ci):
    QED-FCI, QED-CASCI, and ground-state and state-averaged QED-CASSCF
    (including SA-QED-CASSCF analytic gradients), in the `maria.correlated`
-   subpackage. These rely on a compiled
-   C/C++ CI/CASSCF kernel, so this step also adds a compiled-extension build
-   to Maria.
+   subpackage. The [optional native kernels](docs/installation.md#optional-correlated-backend)
+   are available for development. Calculator support is still in progress.
 3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 

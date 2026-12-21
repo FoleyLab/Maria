@@ -1,0 +1,2 @@
+include build_backend.py
+include kernels/*.c kernels/*.h

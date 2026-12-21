@@ -73,11 +73,26 @@ for gradients as investigation thresholds. Inspect convergence, basis, phase
 and state identity before accepting any change. Keep new runs separate until
 reviewed.
 
+### Replay the CI kernel inside Maria
+
+With the optional native package installed, run
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/correlated/replay_casci.py
+```
+
+This checks the two Davidson roots, residual and vector orthonormality
+without a new reference calculation. The replay combines the frozen integral
+blocks with the small diagonal and integer tables recorded at the first
+`c_get_roots` call of upstream `examples/canonical/qed_casci_energy.py`.
+The inputs are specific to this geometry, orbital ordering and photon cutoff.
+Run the test in a separate process because it configures the ctypes signature.
+
 Two captures on Apple Silicon with Psi4 1.10 produced identical files with
 SHA-256 `eb5ec50ba7bc807e5f9d6b86151b1ba791dd70d008891e241f1b6287fc575a98`.
 This establishes repeatability on that build only.
 
-## Source inventory before importing code
+## Source inventory
 
 Upstream `pyproject.toml` declares GPL-3.0-only. Maria declares
 GPL-3.0-or-later. Preserve the upstream LICENSE and attribution when porting
@@ -86,6 +101,6 @@ and resolve the distribution metadata with maintainers before shipping.
 Foley Lab and Mapol Project (2014–2023) and declare GNU-GPL-3.
 `helper_cqed_rhf.py` credits the Psi4NumPy Developers (2014–2018) and
 declares BSD-3-Clause. It is a comparison source for the Maria reference.
-Track the origins of `ci_solver.c/h`, `orbital.c/h`, `qed_blas.h`, the optional
-`psi4_dpd_shim.cpp`, build helper and Python solver modules individually
-when porting. No upstream solver source or compiled library is bundled here.
+The separate [native distribution](../../native/NOTICE) preserves upstream
+licensing and records the origin of the C kernels, headers and build helpers.
+The optional `psi4_dpd_shim.cpp` and Python solver modules are still upstream.

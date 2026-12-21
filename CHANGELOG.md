@@ -24,7 +24,8 @@ First release. Ports the capabilities of
   dynamics (`maria.dynamics`).
 - `CQEDConfig` and `CQEDCalculator` as the user-facing interface.
 - Test suite, examples, Sphinx documentation, citation metadata, and CI.
-- Empty `maria.correlated` subpackage reserved for QED-FCI/CASCI/CASSCF.
+- Optional `maria-qed-native` build and lazy loader for the QED-CI solver
+  and orbital kernels, with frozen upstream benchmarks.
 
 ### Changed relative to cqed-scf
 
