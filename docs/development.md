@@ -76,11 +76,37 @@ python -m pip install --force-reinstall --no-deps native/dist/*.whl
 MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_*.py
 ```
 
-The native job runs both LAPACK drivers and replays the frozen LiH CASCI
-problem through the native Davidson solver. Only core-only jobs may
-skip the native numerical tests. The frozen LiH and water data in
-`benchmarks/correlated` use the upstream Python driver until the Maria
-reference adapter and solvers are available.
+The native job runs both LAPACK drivers and replays LiH CASCI through
+Davidson with frozen inputs and with fresh Maria integrals. Only core-only
+jobs may skip the native numerical tests.
+
+### Correlated SCF references
+
+Use the internal `calc._correlated_reference(geometry, photon_basis=...)`
+for singlet RHF calculations in C1. Both routes retain the final Maria
+canonicalization, including MO signs. For `"coherent"` the SCF uses the
+configured coupling. For `"number"` it uses a copy of the configuration
+with zero coupling. The physical CI coupling stays in `lambda_vector` and
+the actual SCF coupling in `scf_lambda_vector`. The calculator configuration
+is unchanged.
+
+For the selected determinant read `reference.energy` or
+`reference.wfn.energy()`. The wavefunction's alpha and beta Fock matrices
+are updated with the converged Maria Fock. Psi4's named `HF TOTAL ENERGY`
+and `SCF TOTAL ENERGY` variables still describe its conventional calculation.
+
+The reference keeps read-only snapshots of the orbitals, one-spin density,
+Fock matrix and AO operators. The displacement x is the projected electronic
+dipole in the coherent representation and minus the projected nuclear dipole
+in the number representation. Use the scaled one-body term −x d and scalar
+x²/2 with the projected quadrupole. Add the two-electron DSE once during
+the integral transformation. The bare one-electron energy is twice the trace
+of the one-spin density times the sum of kinetic and nuclear attraction matrices.
+
+The private `_pf_inputs()` mapping supplies independent writable arrays and
+a copy of the wavefunction to the upstream comparison driver. It is a
+validation interface. Native Maria drivers can consume the typed reference
+directly. See `benchmarks/correlated/README.md` for the comparison commands.
 
 ## Making a release
 

@@ -50,9 +50,10 @@ def native_env():
     return dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
 
 
-def test_lih_casci(native_env, tmp_path):
+@pytest.mark.parametrize("args", [[], ["--maria-reference"]], ids=["frozen", "maria"])
+def test_lih_casci(native_env, tmp_path, args):
     script = Path(__file__).resolve().parents[1] / "benchmarks/correlated/replay_casci.py"
-    subprocess.run([sys.executable, str(script)], cwd=tmp_path, env=native_env,
+    subprocess.run([sys.executable, str(script), *args], cwd=tmp_path, env=native_env,
                    timeout=60, check=True)
 
 

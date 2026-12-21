@@ -73,17 +73,43 @@ for gradients as investigation thresholds. Inspect convergence, basis, phase
 and state identity before accepting any change. Keep new runs separate until
 reviewed.
 
+### Compare Maria's SCF with the upstream solver
+
+After building the upstream checkout above, run from Maria's root
+
+```bash
+python benchmarks/correlated/capture.py --upstream "$work/qed-ci" \
+    --maria-reference --output "$work/maria-reference.json"
+```
+
+Each isolated process prepares one Maria reference and supplies it to the
+pinned Python solver at its SCF call site. This substitution is confined to
+the benchmark. The output records Maria source hashes and each case's signed
+SCF coefficients, orbital energies and SCF coupling in `maria_scf`. In the
+number basis the orbitals come from Maria at λ = 0, while the CI integrals
+use the finite physical coupling. Compare signs directly within the same
+Maria run. Between independent implementations allow orbital signs and
+degenerate subspace rotations to differ.
+
+The comparison checks reference, initial CI, final and weighted energies to
+1e-8 Eh, gradients and scaled coupling to 1e-6 Eh/Bohr, and the full derivative
+coupling to 1e-6 Bohr⁻¹. A common relative state phase is allowed for the two
+coupling vectors. A mismatch fails the command and preserves the output.
+
 ### Replay the CI kernel inside Maria
 
 With the optional native package installed, run
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/correlated/replay_casci.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/correlated/replay_casci.py --maria-reference
 ```
 
-This checks the two Davidson roots, residual and vector orthonormality
-without a new reference calculation. The replay combines the frozen integral
-blocks with the small diagonal and integer tables recorded at the first
+Both commands check the two Davidson roots, residual and vector orthonormality.
+The first uses frozen integral blocks. The second runs Maria SCF, builds the
+occupied ERIs with the two-electron DSE, and checks the transformed blocks
+after sign alignment. It retains Maria's original signs for the solve.
+Both use the small diagonal and integer tables recorded at the first
 `c_get_roots` call of upstream `examples/canonical/qed_casci_energy.py`.
 The inputs are specific to this geometry, orbital ordering and photon cutoff.
 Run the test in a separate process because it configures the ctypes signature.

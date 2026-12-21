@@ -195,7 +195,7 @@ class CQEDCalculator:
 
         return CQEDUSCF(geometry=geometry, config=self.config)
 
-    def _run_scf(self, geometry):
+    def _run_scf(self, geometry, *, correlated_lambda=None):
         # Single funnel for energy(), energy_and_gradient(), cis(), and
         # response(), so one call here covers every path that runs an SCF.
         validate_geometry_against_config(geometry, self.config)
@@ -210,7 +210,17 @@ class CQEDCalculator:
         output.banner("CQED-SCF Energy Calculation")
         if self.config.base_scf_functional is not None:
             output.echo(f"  Functional = {self.config.base_scf_functional}")
+        if correlated_lambda is not None:
+            return scf.run(correlated_lambda=correlated_lambda)
         return scf.run()
+
+    def _correlated_reference(self, geometry, *, photon_basis="coherent", reference_orbitals=None):
+        """Prepare a single RHF reference for the correlated drivers."""
+        from maria.correlated.reference import build_reference
+
+        with output.quiet_context(self.config.quiet):
+            return build_reference(self, geometry, photon_basis=photon_basis,
+                                   reference_orbitals=reference_orbitals)
 
     def _compute_dispersion_energy(self, geometry, energy_no_disp):
         import psi4

@@ -44,7 +44,7 @@ CASES = {
 }
 
 
-def record(name):
+def record(name, maria_reference=False):
     import numpy as np
     import psi4
     import qed_ci
@@ -58,6 +58,33 @@ def record(name):
                                      e_convergence=1e-10, d_convergence=1e-10),
                    ci_solver=qed_ci.CISolverOptions(threshold=1e-9), quiet=True)
     config = qed_ci.CQEDConfig(**(options | CASES[name]))
+    if maria_reference:
+        # Isolated benchmark process only. Keep the pinned solver, replace its
+        # one SCF call with an already prepared Maria reference.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+        from maria import CQEDCalculator, CQEDConfig
+        import helper_PFCI
+
+        calc = CQEDCalculator(config=CQEDConfig(
+            lambda_vector=config.lambda_vector, omega=config.omega,
+            reference="rhf", charge=0, multiplicity=1, dispersion_policy="none",
+            psi4_options=config.psi4_options, quiet=True,
+        ))
+        reference = calc._correlated_reference(
+            geometry, photon_basis=config.photon_basis, reference_orbitals=config.reference_orbitals,
+        )
+        calls = 0
+
+        def supply_reference(coupling, molecule, psi_options, canonical_basis=False):
+            nonlocal calls
+            calls += 1
+            if (calls != 1 or molecule.strip() != geometry.strip()
+                    or canonical_basis != (config.photon_basis == "number")
+                    or not np.array_equal(coupling, reference.lambda_vector)):
+                raise RuntimeError("Solver requested an inconsistent reference")
+            return reference._pf_inputs()
+
+        helper_PFCI.cqed_rhf = supply_reference
     if name == "lih_sa":
         with calculation_output(config):
             from nuclear_grad import nuclear_grad
@@ -68,6 +95,8 @@ def record(name):
     else:
         job = qed_ci.calculate(geometry, config)
     data = job.result.summary()
+    if maria_reference and calls != 1:
+        raise RuntimeError("Solver bypassed the Maria reference")
     if data["effective"]["method"] != config.method:
         raise RuntimeError(f"{name}: unexpected method")
     for stage, status in data["convergence"].items():
@@ -87,6 +116,12 @@ def record(name):
     result = {key: data[key] for key in ("energies", "effective", "convergence",
                                          "properties", "warnings")}
     result["input_geometry"] = geometry
+    if maria_reference:
+        result["maria_scf"] = {
+            "lambda_vector": reference.scf_lambda_vector,
+            "coefficients": reference.coefficients.tolist(),
+            "orbital_energies": reference.orbital_energies.tolist(),
+        }
     if name in ("lih_casci", "lih_fci_number", "lih_sa"):
         fields = {
             "lih_casci": "D C d_ao q_PF_ao d_cmo d_c d_exp H_spatial2 gkl2 occupied_J E_core",
@@ -98,7 +133,30 @@ def record(name):
     Path("result.json").write_text(json.dumps([provenance, result], allow_nan=False))
 
 
-def capture(root, output):
+def check_maria_reference(bundle):
+    """Check tracked roots and state derivatives without imposing an MO phase."""
+    import numpy as np
+
+    frozen = json.loads(Path(__file__).with_name("reference.json").read_text())["cases"]
+    if bundle["cases"].keys() != frozen.keys():
+        raise ValueError("Different set of benchmark cases")
+    for name, case in bundle["cases"].items():
+        for field in ("reference", "initial_ci", "final", "state_average"):
+            expected = frozen[name]["energies"][field]
+            if expected is not None:
+                np.testing.assert_allclose(case["energies"][field], expected, atol=1e-8,
+                                           rtol=0, equal_nan=False, err_msg=f"{name}: {field}")
+    props = bundle["cases"]["lih_sa"]["properties"]
+    expected = frozen["lih_sa"]["properties"]
+    nac = "nac_0_1_full"
+    phase = -1 if np.vdot(props[nac]["value"], expected[nac]["value"]) < 0 else 1
+    for key in ("gradient_state_0", "gradient_state_1", nac, "h0_0_1_full"):
+        sign = phase if key in (nac, "h0_0_1_full") else 1
+        np.testing.assert_allclose(sign * np.array(props[key]["value"]), expected[key]["value"],
+                                   atol=1e-6, rtol=0, equal_nan=False, err_msg=key)
+
+
+def capture(root, output, maria_reference=False):
     from importlib.metadata import version
 
     def git(*args):
@@ -116,9 +174,18 @@ def capture(root, output):
                   compiler=build["compiler"].splitlines()[0], blas=build["backend"],
                   packages={p: version(p) for p in ("scipy", "numba", "llvmlite", "psutil")},
                   cases={})
+    extra = []
+    if maria_reference:
+        extra = ["--maria-reference"]
+        bundle["reference_provider"] = "maria"
+        src = Path(__file__).resolve().parents[2] / "src/maria"
+        bundle["reference_sha256"] = {
+            path: hashlib.sha256((src / path).read_bytes()).hexdigest()
+            for path in ("calculator.py", "scf/restricted.py", "correlated/reference.py")
+        }
     for name in CASES:
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run([sys.executable, str(Path(__file__).resolve()), "--case", name],
+            subprocess.run([sys.executable, str(Path(__file__).resolve()), "--case", name, *extra],
                            check=True, cwd=tmp, env=dict(env, PSI_SCRATCH=tmp))
             provenance, result = json.loads((Path(tmp) / "result.json").read_text())
         if (provenance["backend_sha256"] != build["library_sha256"]
@@ -128,6 +195,8 @@ def capture(root, output):
         print(name, result["energies"]["final"], flush=True)
     with output.open("x") as stream:
         stream.write(json.dumps(bundle, indent=2, allow_nan=False) + "\n")
+    if maria_reference:
+        check_maria_reference(bundle)
 
 
 if __name__ == "__main__":
@@ -135,10 +204,12 @@ if __name__ == "__main__":
     parser.add_argument("--case", choices=CASES, help=argparse.SUPPRESS)
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--maria-reference", action="store_true",
+                        help="supply Maria orbitals to the upstream correlated solver")
     args = parser.parse_args()
     if args.case:
-        record(args.case)
+        record(args.case, args.maria_reference)
     elif args.upstream and args.output:
-        capture(args.upstream.resolve(), args.output)
+        capture(args.upstream.resolve(), args.output, args.maria_reference)
     else:
         parser.error("supply --upstream and --output")

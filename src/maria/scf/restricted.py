@@ -15,6 +15,16 @@ else:
     build_superfunctional = psi4.driver.dft_funcs.build_superfunctional
 
 
+def _project_multipoles(coupling, dipoles, quadrupoles):
+    """Project Psi4 electronic moments in xx, xy, xz, yy, yz, zz order."""
+    x, y, z = coupling
+    xx, xy, xz, yy, yz, zz = quadrupoles
+    d = sum(coupling[i] * dipoles[i] for i in range(3))
+    q = (-0.5 * x**2 * xx - 0.5 * y**2 * yy - 0.5 * z**2 * zz
+         - x * y * xy - x * z * xz - y * z * yz)
+    return d, q
+
+
 class DIISSubspace:
     def __init__(self, max_dim=6):
         self.max_dim = max_dim
@@ -133,11 +143,14 @@ class CQEDSCF:
     # main driver
     # -------------------------
 
-    def run(self):
+    def run(self, *, correlated_lambda=None):
+        """Optionally retain AO operators at a separate, physical CI coupling."""
         output.banner("Restricted Closed-Shell CQED-SCF Calculation")
         self._prepare_options()
 
         self.mol = psi4.geometry(self.geometry)
+        if correlated_lambda is not None and self.mol.schoenflies_symbol().lower() != "c1":
+            raise ValueError("Correlated orbitals require symmetry c1 in the geometry")
 
         # Closed-shell backstop.  This fires here, before the Psi4 reference SCF
         # below, because _prepare_options() forces REFERENCE = rhf|rks and Psi4
@@ -179,18 +192,8 @@ class CQEDSCF:
 
         # dipole and quadrupole AO integrals
         mu_ao = np.asarray(self.mints.ao_dipole())
-        d_ao = sum(self.lambda_vector[i] * mu_ao[i] for i in range(3))
-
         Q = [np.asarray(x) for x in self.mints.ao_quadrupole()]
-        Q_PF = (
-            -0.5 * self.lambda_vector[0] ** 2 * Q[0]
-            -0.5 * self.lambda_vector[1] ** 2 * Q[3]
-            -0.5 * self.lambda_vector[2] ** 2 * Q[5]
-            -self.lambda_vector[0] * self.lambda_vector[1] * Q[1]
-            -self.lambda_vector[0] * self.lambda_vector[2] * Q[2]
-            -self.lambda_vector[1] * self.lambda_vector[2] * Q[4]
-        )
-
+        d_ao, Q_PF = _project_multipoles(self.lambda_vector, mu_ao, Q)
         H = H0 + Q_PF
 
         # orthogonalizer
@@ -380,6 +383,21 @@ class CQEDSCF:
 
         self._print_final_energy(E, len(iterations))
 
+        if correlated_lambda is not None:
+            # The CI driver also consumes the wavefunction's Fock and energy.
+            # Psi4 initially populated these with the warm-start values.
+            self.wfn.Fa().np[:] = F
+            self.wfn.Fb().np[:] = F
+            self.wfn.set_energy(float(E))
+            ci_d, ci_q = d_ao, Q_PF
+            if not np.array_equal(correlated_lambda, self.lambda_vector):
+                ci_d, ci_q = _project_multipoles(correlated_lambda, mu_ao, Q)
+            results.update(kinetic=T, potential=V, dipoles=mu_ao, ci_d_ao=ci_d, ci_q_pf=ci_q)
+            results["scf_diagnostics"] = dict(
+                converged=True, reason="energy_and_density", iterations=it,
+                energy_change=float(dE), density_rms=float(dRMS),
+                thresholds=dict(energy_Eh=e_conv, density_rms=d_conv),
+            )
         results.update(
             energy_scf=E,
             energy_psi4=E_psi4,
