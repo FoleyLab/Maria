@@ -73,9 +73,11 @@ class SincDVRResults:
     mode_index: int
     sample_q: NDArray[np.float64]
     sample_energies_eh: NDArray[np.float64]
+    sample_h: float
     relative_sample_energies_eh: NDArray[np.float64]
     reference_energy_eh: float
     dvr_q: NDArray[np.float64]
+    dvr_h: float
     relative_dvr_energies_eh: NDArray[np.float64]
     extrapolation_mask: NDArray[np.bool_]
     kinetic_eh: NDArray[np.float64]
