@@ -13,6 +13,7 @@ The recommended interface is {class}`maria.CQEDConfig` together with
    maria.analysis
    maria.scf
    maria.gradients
+   maria.vibrations
    maria.sapt
    maria.response
    maria.dynamics
