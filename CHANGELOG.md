@@ -12,6 +12,9 @@ First release. Ports the capabilities of
 
 ### Added
 
+- QED-CASSCF analytic state gradients, full and ETF derivative couplings,
+  energy-scaled numerators and response diagnostics.
+
 - QED-RHF/RKS (`maria.scf.restricted`) and QED-UHF/UKS
   (`maria.scf.unrestricted`) energies, with spin diagnostics for unrestricted
   references.

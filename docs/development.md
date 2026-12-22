@@ -156,7 +156,7 @@ rotation derivatives and the absolute change in the weighted energy. A
 stationary starting point can converge at iteration zero. Text restarts use
 ordered orthogonalization in the new AO overlap metric. Keep the same basis,
 center order and frame. The initial reference and final coefficients are
-separate. Derivative response and nonadiabatic couplings remain for step 6.
+separate. The derivative driver consumes both sets of orbitals.
 
 Run the native checks from the repository root with the companion installed.
 
@@ -173,8 +173,8 @@ photon representations, DSE-only calculations, symmetry restrictions,
 iteration caps and geometry restarts. The asymmetric water CAS(6,5)/6-31G
 test compares central differences of each root and the weighted objective
 against the Molpro z gradient of the second hydrogen for equal and 5:2:1
-weights. It uses steps of 0.0002 and 0.0001 Bohr. Analytic derivatives
-require separate tests.
+weights. It uses steps of 0.0002 and 0.0001 Bohr. The same test checks the
+analytic derivatives and the full coupling between the two excited roots.
 
 The single-threaded LiH validation with Python 3.13.13 and Psi4 1.10 gave
 the following absolute deviations from the frozen two-root calculations.
@@ -184,6 +184,51 @@ the following absolute deviations from the frozen two-root calculations.
 | 1, 0 | 11 | 3.44e-11 | 3.38e-14 | 7.60e-8 |
 | 0.5, 0.5 | 11 | 7.85e-12 | 1.87e-14 | 3.58e-8 |
 | 0.75, 0.25 | 10 | 2.52e-11 | 3.29e-14 | 6.94e-8 |
+
+### Step 6 — analytic QED-CASSCF derivatives
+
+This milestone implements row 5 of the zero-based migration plan. The
+[LiH derivative example](../examples/qed-ci/lih_derivatives.py) evaluates
+both states and two coupling conventions from a single optimization.
+
+The Python implementation follows the conventions of QED-CI
+[`nuclear_grad.py` at 864dc59](https://github.com/mapol-chem/qed-ci/blob/864dc59bd1856c0e40be2f78ef8ccb3df2e6962a/src/nuclear_grad.py).
+It uses Maria's existing native Hamiltonian products, RDMs and orbital
+Hessian. No upstream Python installation is required.
+
+1. `correlated/_response.py` forms the fixed-CI orbital Hessian and
+   differentiates the Hamiltonian with respect to independent orbital
+   rotations. The mixed blocks use √(2w) times the projected Hamiltonian
+   derivative on each positive-weight root. The CI block applies H − E
+   with native sigma products. Project out only equal-weight internal
+   rotations. Retain mixing with unequal-weight and zero-weight partners.
+2. A preconditioned GMRES solve gives the adjoint for the selected state or
+   transition. Check the unpreconditioned residual. Results retain solver
+   diagnostics keyed by (bra, ket, form, photon_frame). A failed response
+   raises and can be retried without repeating the optimization.
+3. `correlated/_derivatives.py` differentiates the state-average RDMs along
+   the adjoint and adds the state or transition RDM. Transform to the AO
+   basis and contract with Psi4 integral derivatives. Include the overlap
+   derivative through symmetric metric transport. The two-body DSE contributes
+   once to the effective dipole density. A coherent displacement requires a
+   separate RHF adjoint. The number-state displacement is −λ·μ_nuc.
+4. The full numerator includes the orbital and AO basis connection. ETF
+   omits these terms. The coherent photon connection uses the antisymmetric
+   ladder matrix element times the derivative of the total projected RHF
+   dipole divided by √(2ω). Its electronic and nuclear derivatives cancel
+   for neutral rigid translation. Disable it with `photon_frame=False` for
+   the original frozen LiH fixture. Both scaled forms avoid gap division.
+
+The orbital and mixed blocks and AO two-electron derivatives are dense.
+Use a full-rank AO basis and PK SCF. Finite-coupling coherent derivatives
+reject DF references. A symmetry-constrained solution must also be stationary
+in the unrestricted set of spatial orbital rotations.
+
+Run the native checks above. They include signed determinant and displaced
+photon overlaps, central differences, translation, Molpro values, the
+zero-photon DSE limit, a resonant LiH splitting and degenerate photon
+replicas. See the [ethylene comparison](../benchmarks/correlated/README.md)
+for the larger restart check.
 
 ## Making a release
 

@@ -317,7 +317,7 @@ print(sa.average_one_rdm(), sa.one_rdm(1), sa.photon_numbers)
 - Only Davidson CI is supported. `tol` and `max_iterations` control each CI
   solve. The orbital defaults are `gradient_tol=1e-7`, `energy_tol=1e-10`,
   `max_macroiterations=100` and `max_microiterations=4`. The gradient is with
-  respect to orbital rotations. Nuclear gradients and couplings are unavailable.
+  respect to orbital rotations. Use `gradient(state)` for nuclear derivatives.
 - `sa.orbitals` contains optimized AO-by-MO coefficients. `sa.reference`
   preserves the original SCF. `sa.ci` provides final CI properties including
   transition densities and oscillator strengths in the optimized basis.
@@ -332,6 +332,39 @@ print(sa.average_one_rdm(), sa.one_rdm(1), sa.photon_numbers)
 
 This implementation stores full MO integrals and a dense orbital Hessian.
 Start with small systems such as `examples/qed-ci/lih_casscf.py`.
+
+### QED-CASSCF nuclear gradients and derivative couplings
+
+Use `scf_type="pk"` in `psi4_options`, `density_fitting=False` in `CQEDConfig`
+and a fixed C1 frame with `no_com` and `no_reorient`. Reuse the converged
+job for all derivatives at one geometry.
+
+```python
+g0 = sa.gradient(state=0)
+g1 = sa.gradient(state=1)
+d01 = sa.derivative_coupling(0, 1, form="full")
+etf = sa.derivative_coupling(0, 1, form="etf")
+h01 = sa.derivative_coupling(0, 1, form="scaled")
+print(sa.response_diagnostics)
+```
+
+- Arrays have shape `(natom, 3)`. Gradients and scaled vectors use Eh/Bohr.
+  Full and ETF couplings use inverse Bohr. The full coupling is
+  ⟨i|∂j⟩ including the electronic basis contribution. The electron translation
+  factor (ETF) convention omits that contribution.
+- `"scaled"` and `"scaled_etf"` return the corresponding numerators directly.
+  Away from degeneracy each equals the coupling times E[j] − E[i]. Use
+  `"scaled_etf"` for the branching plane. Division is blocked for gaps below
+  1e-10 Eh. Track state identity and relative phases between geometries.
+- `photon_frame=True` includes coherent photon basis motion. Set it to
+  `False` to reproduce fixed-frame couplings. Number states have no frame motion.
+- Check convergence before using results. Both response solves use absolute
+  residual tolerance `response_tol=1e-9` and `response_max_iterations=500`.
+  Failure raises. Derivatives require stationarity in the full orbital space.
+  Finite-coupling coherent response requires conventional SCF integrals.
+- For a single state use `energy, gradient = calc.casscf_energy_and_gradient(
+  geometry, **space, state=0)`. Supply the same root count and weights as in
+  the intended optimization. See `examples/qed-ci/lih_derivatives.py`.
 
 ## Energy scans
 

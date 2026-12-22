@@ -189,10 +189,198 @@ no_com
 """
         r = calc.casscf(geom, active_electrons=6, active_orbitals=5, spin="singlet",
                         nroots=3, n_photon=0, state_weights=weights)
-        return r.energies
+        return r
+
+    job = energy(0.)
+    np.testing.assert_allclose([job.gradient(i)[2, 2] for i in range(3)],
+                               gradients, atol=1e-6, rtol=0)
+    # Molpro SA-MC NACME for h2o_c1, roots 1 and 2. One phase per pair.
+    expected = np.array([
+        [-.172831297, -1.983690921, -.155187130],
+        [.012743422, 1.011258439, -.658307736],
+        [.169506250, 1.088813223, .815540450],
+    ] if weights[0] == 1 else [
+        [-.192342067, -2.095452437, -.259561664],
+        [.015166779, 1.002265688, -.627632671],
+        [.183151357, 1.168160949, .887617920],
+    ])
+    nac = job.derivative_coupling(1, 2)
+    np.testing.assert_allclose(nac * np.sign(np.sum(nac*expected)), expected, atol=2e-6, rtol=0)
 
     for step in (2e-4, 1e-4):
-        fd = (energy(step) - energy(-step)) / (2*step)
+        fd = (energy(step).energies - energy(-step).energies) / (2*step)
         np.testing.assert_allclose(fd, gradients, atol=1e-6, rtol=0)
         assert np.average(fd, weights=weights) == pytest.approx(
             np.average(gradients, weights=weights), abs=1e-6)
+
+
+@native
+@pytest.mark.parametrize("weights,g0,g1,full,etf", [
+    # QED-CI 864dc59, capture.py LiH settings, QED_PHOTON_FRAME=1.
+    ((1, 1), .03363889544, .03376018038, (-.00236442334, .00034415330), -.00115357113),
+    ((3, 1), .03363895357, .03376008918, (-.00235318788, .00033440002), -.00114334991),
+    ((1, 0), .03363898048, .03375997087, (.00234212450, -.00032481290), .00113329700),
+])
+def test_lih_derivatives(weights, g0, g1, full, etf, monkeypatch):
+    job = calculator().casscf(LIH, **CAS, nroots=2, state_weights=weights)
+    monkeypatch.setattr(psi4, "energy", lambda *a, **kw: pytest.fail("repeated SCF"))
+    for i, value in enumerate((g0, g1)):
+        np.testing.assert_allclose(job.gradient(i), [[0, 0, value], [0, 0, -value]], atol=1e-7)
+    nac = job.derivative_coupling(0, 1)
+    phase = np.sign(nac[0, 2]*full[0])
+    np.testing.assert_allclose(phase*nac[:, 2], full, atol=1e-7)
+    np.testing.assert_allclose(job.derivative_coupling(1, 0), -nac, atol=1e-9)
+    gap = np.diff(job.energies)[0]
+    np.testing.assert_allclose(job.derivative_coupling(0, 1, form="scaled"), gap*nac, atol=1e-12)
+    d = job.derivative_coupling(0, 1, form="etf")
+    np.testing.assert_allclose(phase*d[:, 2], [etf, -etf], atol=1e-7)
+    np.testing.assert_allclose(d.sum(axis=0), 0., atol=1e-9)
+    if weights == (1, 1):
+        frozen = CASES["lih_sa"]["properties"]
+        fixed = job.derivative_coupling(0, 1, photon_frame=False)
+        np.testing.assert_allclose(phase*fixed, frozen["nac_0_1_full"]["value"], atol=1e-7)
+    for record in job.response_diagnostics.values():
+        assert max(record["residual"], record["hf_residual"]) <= record["tolerance"]
+
+
+def _overlap(left, right):
+    """Independent determinant overlaps in native alpha/beta string order."""
+    from itertools import combinations
+
+    a, b = left.reference, right.reference
+    mints = psi4.core.MintsHelper(a.wfn.basisset())
+    s = np.asarray(mints.ao_overlap(a.wfn.basisset(), b.wfn.basisset()))
+    mo = left.orbitals.T @ s @ right.orbitals
+    pairs = left.active_electrons // 2
+    core = list(range(a.ndocc-pairs))
+    active = range(len(core), len(core)+left.active_orbitals)
+    strings = [core + list(occ) for occ in combinations(active, pairs)]
+    det = np.array([[np.linalg.det(mo[np.ix_(i, j)]) for j in strings] for i in strings])
+    photon = np.eye(left.n_photon+1)
+    if a.photon_basis == "coherent" and left.n_photon:
+        from scipy.linalg import expm
+
+        delta = b.displacement - a.displacement + np.dot(
+            a.lambda_vector, b.nuclear_dipole - a.nuclear_dipole)
+        up = np.diag(np.sqrt(np.arange(1, 8)), -1)
+        photon = expm((up-up.T)*delta/np.sqrt(2*a.omega))[:len(photon), :len(photon)]
+    overlap = left.ci_vectors @ np.kron(photon, np.kron(det, det)) @ right.ci_vectors.T
+    assert np.min(abs(overlap.diagonal())) > .999
+    return overlap * np.sign(overlap.diagonal())
+
+
+@native
+@pytest.mark.parametrize("basis,cutoff", [("coherent", 1), ("number", 1), ("coherent", 2)])
+def test_cartesian_derivatives(basis, cutoff):
+    calc = calculator(lambda_vector=(.018, .013, .05))
+
+    def point(dz):
+        geom = LIH.replace("1.4", str(1.4 + dz * psi4.constants.bohr2angstroms))
+        return calc.casscf(geom, **CAS, nroots=2, photon_basis=basis, n_photon=cutoff,
+                           gradient_tol=1e-9, tol=1e-11)
+
+    job = point(0)
+    grad = [job.gradient(k)[1, 2] for k in range(2)]
+    nac = job.derivative_coupling(0, 1)[1, 2]
+    for step in (.001, .0005):
+        plus, minus = point(step), point(-step)
+        fd = (plus.energies-minus.energies)/(2*step)
+        np.testing.assert_allclose(grad, fd, atol=1e-7, rtol=0)
+        overlap = (_overlap(job, plus)-_overlap(job, minus))/(2*step)
+        assert nac == pytest.approx(overlap[0, 1], abs=1e-6)
+
+
+@native
+def test_derivative_limits():
+    calc = calculator(omega=0., lambda_vector=(.018, .013, .05))
+    energy, grad = calc.casscf_energy_and_gradient(LIH, **CAS, n_photon=0)
+    assert np.isfinite(energy)
+    assert grad[1, 2] == pytest.approx(-.03333613, abs=1e-7)
+    job = calculator().casscf(LIH, **CAS, nroots=2)
+    with pytest.raises(RuntimeError, match="response failed"):
+        job.gradient(response_max_iterations=1)
+    assert not job.response_diagnostics[0, 0, "gradient", False]["converged"]
+    with pytest.raises(ValueError, match="distinct"):
+        job.derivative_coupling(0, 0)
+    with pytest.raises(IndexError):
+        job.gradient(2)
+    with pytest.raises(RuntimeError, match="did not converge"):
+        calculator().casscf(LIH, **CAS, max_macroiterations=1).gradient()
+    with pytest.raises(NotImplementedError, match="PK"):
+        calculator(density_fitting=True).casscf(LIH, **CAS).gradient()
+    # Identical uncoupled photon replicas at omega=0. The numerator is regular.
+    replica = calculator(omega=0., lambda_vector=(0., 0., 0.)).casscf(LIH, **CAS, nroots=2)
+    with pytest.raises(ValueError, match="Vanishing"):
+        replica.derivative_coupling(0, 1)
+    for form in ("scaled", "scaled_etf"):
+        np.testing.assert_allclose(replica.derivative_coupling(0, 1, form=form), 0., atol=1e-8)
+
+
+@native
+def test_translated_coherent_derivatives():
+    shifted = LIH.replace("Li 0 0 0", "Li 0 0 1").replace("H 0 0 1.4", "H 0 0 2.4")
+    calc = calculator()
+    a, b = [calc.casscf(geom, **CAS, nroots=2) for geom in (LIH, shifted)]
+    assert abs(a.reference.displacement - b.reference.displacement) > .3
+    for state in range(2):
+        np.testing.assert_allclose(a.gradient(state), b.gradient(state), atol=1e-7)
+    d, shifted_d = [job.derivative_coupling(0, 1) for job in (a, b)]
+    np.testing.assert_allclose(d, shifted_d * np.sign(np.sum(d*shifted_d)), atol=1e-7)
+
+
+@native
+def test_near_resonance():
+    # A photon replica meets the first singlet excitation. Check the curvature
+    # of the squared splitting without assigning either displaced polariton.
+    space = dict(active_electrons=4, active_orbitals=6, spin="singlet", tol=1e-11)
+    bare = calculator(omega=0., lambda_vector=(0., 0., 0.)).casscf(
+        LIH, n_photon=0, nroots=2, **space)
+    calc = calculator(omega=np.diff(bare.energies)[0], lambda_vector=(0., 0., 1e-5))
+
+    def point(delta):
+        geom = LIH.replace("1.4", str(1.4 + delta*psi4.constants.bohr2angstroms))
+        return calc.casscf(geom, nroots=3, **space)
+
+    def splitting(job):
+        return job.energies[2] - job.energies[1]
+
+    job = point(0.)
+    assert 0 < splitting(job) < 1e-5
+    g = (job.gradient(1)-job.gradient(2))[1, 2]
+    h = job.derivative_coupling(1, 2, form="scaled_etf")[1, 2]
+    for dx in (1e-4, 5e-5):
+        second = (splitting(point(dx))**2 + splitting(point(-dx))**2 - 2*splitting(job)**2)
+        assert second/(2*dx**2) == pytest.approx(g*g + 4*h*h, abs=1e-8)
+
+
+@native
+def test_water_cavity_response():
+    # QED-CI numerical_gradient_check.py h2o_cav, unequal weights.
+    calc = calculator(omega=.1212727168509417, lambda_vector=(.05, 0., 0.),
+                      psi4_options=dict(basis="6-31g", scf_type="pk",
+                                        e_convergence=1e-11, d_convergence=1e-11))
+
+    def point(dx):
+        geom = f"""0 1
+O {dx} 0 -0.068516219320
+H 0 -0.790689573744 0.543701060715
+H 0.134217 0.831145 0.601233
+units angstrom
+symmetry c1
+no_reorient
+no_com
+"""
+        return calc.casscf(geom, active_electrons=6, active_orbitals=5, spin="singlet",
+                           nroots=3, state_weights=(5, 2, 1), gradient_tol=1e-9, tol=1e-11)
+
+    job = point(0.)
+    gradients = np.array([job.gradient(i) for i in range(3)])
+    np.testing.assert_allclose(gradients.sum(axis=1), 0., atol=1e-8)
+    dx = 1e-4
+    plus, minus = point(dx), point(-dx)
+    factor = psi4.constants.bohr2angstroms/(2*dx)
+    np.testing.assert_allclose(gradients[:, 0, 0], (plus.energies-minus.energies)*factor,
+                               atol=5e-6, rtol=0)
+    fd = (_overlap(job, plus)-_overlap(job, minus))*factor
+    for i, j in [(0, 1), (0, 2), (1, 2)]:
+        assert job.derivative_coupling(i, j)[0, 0] == pytest.approx(fd[i, j], abs=5e-6)

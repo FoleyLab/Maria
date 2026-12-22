@@ -395,6 +395,7 @@ class CQEDSCF:
             results.update(kinetic=T, potential=V, dipoles=mu_ao, ci_d_ao=ci_d, ci_q_pf=ci_q)
             results["scf_diagnostics"] = dict(
                 converged=True, reason="energy_and_density", iterations=it,
+                jk_type=self.jk.name(),
                 energy_change=float(dE), density_rms=float(dRMS),
                 thresholds=dict(energy_Eh=e_conv, density_rms=d_conv),
             )

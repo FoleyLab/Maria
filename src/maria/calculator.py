@@ -437,6 +437,14 @@ class CQEDCalculator:
             orbital_guess=orbital_guess, orbital_output_file=orbital_output_file,
             orbital_symmetry=orbital_symmetry)
 
+    def casscf_energy_and_gradient(self, geometry, *, state=0, response_tol=1e-9,
+                                   response_max_iterations=500, **options):
+        """Optimize once and return the selected root energy and nuclear gradient."""
+        job = self.casscf(geometry, **options)
+        gradient = job.gradient(state, response_tol=response_tol,
+                                response_max_iterations=response_max_iterations)
+        return float(job.energies[state]), gradient
+
     # -------------------------
     # response theory
     # -------------------------

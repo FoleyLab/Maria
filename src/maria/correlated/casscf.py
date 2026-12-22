@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 from numbers import Real
 from os import PathLike
 
@@ -40,6 +41,60 @@ class QEDCASSCFResults:
     max_iterations: int
     reason: str
     method: str = field(default="casscf", init=False)
+    response_diagnostics: dict = field(default_factory=dict, init=False, repr=False)
+
+    @cached_property
+    def _response(self):
+        from ._response import Response
+
+        if not self.ci.reference.diagnostics.get("converged"):
+            raise RuntimeError("Derivatives require converged SCF")
+        if "DF" in self.reference.diagnostics["jk_type"].upper() and any(self.reference.scf_lambda_vector):
+            raise NotImplementedError("Coherent displacement response requires a PK reference")
+        return Response(self)
+
+    def _derivative(self, i, j, form, photon_frame, response_tol, response_max_iterations):
+        from ._derivatives import evaluate
+        from ._response import ResponseFailure
+
+        for root in (i, j):
+            if _integer("state", root, 0) >= self.ci.nroots:
+                raise IndexError("State outside computed roots")
+        if not isinstance(photon_frame, bool):
+            raise ValueError("photon_frame must be boolean")
+        if (not isinstance(response_tol, Real) or isinstance(response_tol, bool)
+                or not np.isfinite(response_tol) or response_tol <= 0):
+            raise ValueError("response_tol must be finite and positive")
+        limit = _integer("response_max_iterations", response_max_iterations)
+        divide = form in ("full", "etf")
+        gap = self.energies[j] - self.energies[i]
+        if divide and abs(gap) < 1e-10:
+            raise ValueError("Vanishing gap, use a scaled coupling")
+        key = (i, j, form, photon_frame)
+        try:
+            value, record = evaluate(self, i, j, form in ("full", "scaled"), photon_frame,
+                                     response_tol, limit)
+        except ResponseFailure as failure:
+            self.response_diagnostics[key] = failure.record
+            raise
+        self.response_diagnostics[key] = record
+        return value / gap if divide else value
+
+    def gradient(self, state=0, *, response_tol=1e-9, response_max_iterations=500):
+        """Analytic state gradient in Eh/Bohr, shape (natom, 3)."""
+        return self._derivative(state, state, "gradient", False, response_tol,
+                                response_max_iterations)
+
+    def derivative_coupling(self, i, j, *, form="full", photon_frame=True,
+                            response_tol=1e-9, response_max_iterations=500):
+        """Return <i|d j> in inverse Bohr or its numerator in Eh/Bohr.
+
+        'scaled' and 'scaled_etf' omit division by E_j - E_i for the full
+        and ETF forms respectively. photon_frame includes coherent basis motion.
+        """
+        if i == j or form not in ("full", "etf", "scaled", "scaled_etf"):
+            raise ValueError("Use distinct roots and full, etf, scaled or scaled_etf")
+        return self._derivative(i, j, form, photon_frame, response_tol, response_max_iterations)
 
     @property
     def converged(self):

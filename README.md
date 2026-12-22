@@ -27,8 +27,9 @@ Maria is in early development. Planned work, roughly in order:
    photon occupations and reduced density matrices. See the
    [LiH CI example](examples/qed-ci/lih_fci_casci.py). Use `calc.casscf()`
    for [ground-state and state-averaged QED-CASSCF](examples/qed-ci/lih_casscf.py).
-   Analytic correlated gradients from
-   [qed-ci](https://github.com/mapol-chem/qed-ci) are planned.
+   A converged CASSCF job provides [analytic state gradients and
+   derivative couplings](examples/qed-ci/lih_derivatives.py) following
+   [QED-CI](https://github.com/mapol-chem/qed-ci).
 3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 

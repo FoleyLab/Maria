@@ -61,7 +61,38 @@ The two representations can differ at finite photon cutoff.
   the full derivative coupling in Bohr⁻¹ and its energy-scaled vector in
   Eh/Bohr. Only the gradients are tested for zero net translation here.
   The coupling identity checks units and sign convention. Independent finite
-  differences remain part of the derivative implementation milestone.
+  differences and signed overlap checks are in `tests/test_correlated_casscf.py`.
+
+## Derivative checks
+
+For the moving-frame LiH regressions, use the same pinned source, geometry,
+seed and controls as the recorder below. Set `QED_PHOTON_FRAME=1` before
+importing the solver. Use the `nuclear_grad` branch of `record` for
+`lih_sa`, `lih_unequal` and `lih_casscf`. Evaluate `compute_grad(0, 1)`
+for ETF in addition to the two gradients and the full coupling. The
+tests compare both forms with a single relative phase for each job.
+
+For the tight ethylene check, use the gradient results repository at
+`7a24487caa7e1744d67033e78c989b081186e79e`. The command reads the stored
+geometry, compressed orbitals and seed 12345 rows from the 2026-12-18
+derivative table. It runs one Maria optimization with two threads and a
+6 GB Psi4 memory setting. It compares four components of each gradient and
+the full coupling to both archived analytic and finite-difference values.
+It does not rerun the displaced ethylene jobs or the paper workflow.
+
+```bash
+python benchmarks/correlated/ethylene_derivatives.py ../qed_casscf_gradient_results
+```
+
+With the local native build the gap was 0.15214855 eV and the orbital
+gradient norm was 8.61e-11. Maximum absolute deviations over the four
+components were as follows.
+
+| Quantity | Archived analytic | Archived finite difference |
+|---|---:|---:|
+| State 0 gradient (Eh/Bohr) | 2.08e-8 | 3.06e-9 |
+| State 1 gradient (Eh/Bohr) | 1.57e-8 | 2.50e-9 |
+| Full coupling (1/Bohr) | 3.64e-6 | 3.72e-7 |
 
 ## Reproduce
 
