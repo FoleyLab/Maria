@@ -145,7 +145,7 @@ class Strings:
                                        s.links, s.orbitals, s.strings, len(rows), s.n_photon, 1.)
         return out
 
-    def rdm(self, vectors, bra, ket, kind):
+    def rdm(self, vectors, bra, ket, kind, *, photon=None):
         s = self.space
         rows = self._rows(vectors)
         for index in (bra, ket):
@@ -158,8 +158,17 @@ class Strings:
             if 8 * (scratch + s.occupied**4 + s.orbitals**4) > psi4.get_memory():
                 raise MemoryError("Two-electron RDM exceeds the Psi4 memory budget")
         out = np.zeros((s.occupied,) * (4 if kind == "two" else 2))
+        sectors = s.n_photon + 1
+        if photon is not None:
+            if (kind != "one" or isinstance(photon, bool)
+                    or not isinstance(photon, (int, np.integer)) or not 0 <= photon < sectors):
+                raise ValueError("Expected a photon number between 0 and n_photon")
+            # Each contiguous determinant block is a one-sector CI vector.
+            rows = rows.reshape(-1, s.strings**2)
+            bra, ket = int(bra)*sectors + int(photon), int(ket)*sectors + int(photon)
+            sectors = 1
         args = (rows, rows, out, self.table, s.pairs, s.orbitals, s.inactive,
-                s.n_photon + 1, bra, ket)
+                sectors, bra, ket)
         with _lock:
             if kind == "mixed":
                 library().build_photon_electron_one_rdm(*args)
@@ -167,4 +176,8 @@ class Strings:
                 library().build_two_rdm(*args, False)
             else:
                 library().build_one_rdm(*args, False)
+                if photon is not None and s.inactive:
+                    # The native core assumes orthonormal complete roots.
+                    # Projected sectors instead carry their own bra-ket overlap.
+                    np.fill_diagonal(out[:s.inactive, :s.inactive], 2 * (rows[bra] @ rows[ket]))
         return out

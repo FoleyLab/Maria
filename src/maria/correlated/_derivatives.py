@@ -64,8 +64,13 @@ def _hf_response(ref, scale, tol, limit):
             scale - dx @ step, iterations, error)
 
 
-def evaluate(job, i, j, full, photon_frame, tol, limit):
-    """Return the gradient or the undivided coupling numerator and diagnostics."""
+def evaluate(job, i, j, full, photon_frame, tol, limit, *,
+             omit_hf_response=False, omit_photon_nuclei=False):
+    """Return the gradient or undivided coupling numerator and diagnostics.
+
+    The two omissions are private negative controls for the gradient paper.
+    Both deliberately break derivative identities. Public calls retain all terms.
+    """
     import psi4
 
     ref, c = job.reference, job.orbitals
@@ -91,9 +96,14 @@ def evaluate(job, i, j, full, photon_frame, tol, limit):
         if any(ref.lambda_vector):
             p, q, factor, hf_iterations, hf_error = _hf_response(
                 ref, scale+nuclear, tol, limit)
-            one += p
-            two += q
+            if omit_hf_response:
+                factor = scale + nuclear
+            else:
+                one += p
+                two += q
             extra = factor * 2 * ref.density
+        if omit_photon_nuclei:
+            nuclear = 0.
     else:
         nuclear = -scale  # x = -lambda . mu_nuc
 

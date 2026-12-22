@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from functools import cached_property
+from itertools import combinations
 from numbers import Integral, Real
 
 import numpy as np
@@ -39,6 +40,7 @@ class QEDCIResults:
     photon_weights: np.ndarray
     _strings: Strings = field(repr=False)
     _orbitals: np.ndarray | None = field(default=None, repr=False)
+    ci_guess_seed: int | None = None
 
     @property
     def converged(self):
@@ -70,13 +72,55 @@ class QEDCIResults:
         return self._strings.space.orbitals
 
     @property
+    def inactive_orbitals(self):
+        """Number of doubly occupied spatial MOs preceding the active space."""
+        return self._strings.space.inactive
+
+    @property
+    def ci_blocks(self):
+        """Read-only view indexed by root, photon number, alpha string, beta string."""
+        count = self._strings.space.strings
+        return self.ci_vectors.reshape(self.nroots, self.n_photon + 1, count, count)
+
+    @cached_property
+    def string_occupations(self):
+        """Occupied active MO indices for each spin string, in CI order.
+
+        Each row lists zero-based columns of orbitals, including the offset
+        for inactive MOs. The same table applies to alpha and beta strings.
+        """
+        start = self.inactive_orbitals
+        active = range(start, start + self.active_orbitals)
+        rows = np.array(list(combinations(active, self.active_electrons // 2)), dtype=int)
+        rows.setflags(write=False)
+        return rows
+
+    def state_overlaps(self, other, *, photon_frame=True):
+        """Signed overlaps between this job's roots (rows) and another's (columns).
+
+        Compare QEDCIResults with matching spaces and cavity settings in a
+        common Cartesian frame. For CASSCF use the converged job.ci objects.
+        Includes inactive determinants and coherent photon motion by default.
+        """
+        from ._overlap import state_overlaps
+
+        if not isinstance(other, QEDCIResults):
+            raise TypeError("Expected QEDCIResults. For CASSCF pass job.ci")
+        return state_overlaps(self, other, photon_frame)
+
+    @property
     def photon_numbers(self):
         """Occupation of the selected (possibly displaced) photon basis."""
         return self.photon_weights @ np.arange(self.photon_weights.shape[1])
 
-    def one_rdm(self, state=0, ket=None):
-        """Spin-summed <state|E_pq|ket>. Omit ket for the state density."""
-        return self._strings.rdm(self.ci_vectors, state, state if ket is None else ket, "one")
+    def one_rdm(self, state=0, ket=None, *, photon=None):
+        """Spin-summed <state|E_pq|ket>. Omit ket for the state density.
+
+        With photon=n return the unnormalized contribution of sector n.
+        Summing these matrices recovers the full state or transition density.
+        """
+        return self._strings.rdm(self.ci_vectors, state, state if ket is None else ket,
+                                 "one", photon=photon)
 
     def two_rdm(self, state=0, ket=None):
         """Spin-free <E_pq E_rs - delta_qr E_ps>, in chemists' index order."""
@@ -134,7 +178,7 @@ def _spin_projector(strings, spin):
     return project
 
 
-def _guesses(strings, nroots, project):
+def _guesses(strings, nroots, project, ci_guess_seed):
     from maria.response.davidson import _orthonormalize
 
     diagonal = strings.diagonal
@@ -146,7 +190,8 @@ def _guesses(strings, nroots, project):
         block = np.zeros((len(indices), len(order)))
         block[np.arange(len(indices)), indices] = 1.
         if project is None:
-            return block
+            guesses = block
+            break
         block = project(block)
         block = block[np.linalg.norm(block, axis=1) > 1e-10]
         guesses.extend(_orthonormalize(block, np.asarray(guesses), 1e-7))
@@ -154,10 +199,19 @@ def _guesses(strings, nroots, project):
             break
     if len(guesses) < nroots:
         raise RuntimeError("Insufficient independent spin-projected CI guesses")
-    return np.array(guesses[:size])
+    guesses = np.asarray(guesses[:size])
+    if ci_guess_seed is None or len(guesses) == len(order):
+        return guesses
+    # A low diagonal can miss an entire symmetry block. A converged
+    # residual in the represented blocks alone does not certify root order.
+    # Include reproducible full-support guesses without changing global RNG.
+    probes = np.random.default_rng(ci_guess_seed).standard_normal((nroots, len(order)))
+    if project is not None:
+        probes = project(probes)
+    return np.vstack((guesses, probes))
 
 
-def _solve(integrals, strings, solver, spin, nroots, tol, max_iterations):
+def _solve(integrals, strings, solver, spin, nroots, tol, max_iterations, ci_guess_seed=None):
     project = None if spin is None else _spin_projector(strings, spin)
     if solver == "dense":
         h = integrals.dense(strings)
@@ -175,7 +229,8 @@ def _solve(integrals, strings, solver, spin, nroots, tol, max_iterations):
 
     result = davidson_solve(
         lambda rows: strings.sigma(integrals, rows), strings.diagonal,
-        _guesses(strings, nroots, project), nroots, tol=tol, max_iterations=max_iterations,
+        _guesses(strings, nroots, project, ci_guess_seed), nroots,
+        tol=tol, max_iterations=max_iterations,
         project_corrections=project,
     )
     if not result.converged:
@@ -223,22 +278,26 @@ def _prepare(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="david
 
 def run_ci(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidson",
            tol=1e-9, max_iterations=100, spin="no", photon_basis="coherent",
-           reference_orbitals=None):
+           reference_orbitals=None, ci_guess_seed=None):
+    if ci_guess_seed is not None:
+        if solver != "davidson":
+            raise ValueError("ci_guess_seed requires Davidson")
+        ci_guess_seed = _integer("ci_guess_seed", ci_guess_seed, 0)
     ref, space, target = _prepare(
         calc, geometry, active=active, nroots=nroots, n_photon=n_photon, solver=solver,
         tol=tol, max_iterations=max_iterations, spin=spin, photon_basis=photon_basis,
         reference_orbitals=reference_orbitals)
     integrals = Integrals.transform(ref, space)
     return _solve_at(ref, space, target, integrals, "fci" if active is None else "casci",
-                     solver, spin, nroots, tol, max_iterations, calc.config.quiet)
+                     solver, spin, nroots, tol, max_iterations, calc.config.quiet, ci_guess_seed)
 
 
 def _solve_at(ref, space, target, integrals, method, solver, spin, nroots, tol,
-              max_iterations, quiet):
+              max_iterations, quiet, ci_guess_seed=None):
     n_photon = space.n_photon
     strings = Strings(space, integrals, target)
     energies, vectors, iterations = _solve(integrals, strings, solver, target, nroots,
-                                           tol, max_iterations)
+                                           tol, max_iterations, ci_guess_seed)
     residuals = np.linalg.norm(strings.sigma(integrals, vectors) - energies[:, None]*vectors, axis=1)
     if not np.isfinite(residuals).all() or np.max(residuals) > tol:
         raise RuntimeError(f"CI residual check failed: {residuals} Eh")
@@ -247,7 +306,7 @@ def _solve_at(ref, space, target, integrals, method, solver, spin, nroots, tol,
         raise RuntimeError("Computed roots are outside the requested spin sector")
     weights = (vectors.reshape(nroots, n_photon+1, -1)**2).sum(axis=2)
     result = QEDCIResults(
-        method=method, solver=solver, spin=spin, tol=tol,
+        method=method, solver=solver, spin=spin, tol=tol, ci_guess_seed=ci_guess_seed,
         reference=ref,
         energies=_snapshot(energies), ci_vectors=_snapshot(vectors), iterations=iterations,
         residual_norms=_snapshot(residuals), spin_squared=_snapshot(np.sum(s2*vectors, axis=1)),

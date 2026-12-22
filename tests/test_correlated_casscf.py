@@ -265,6 +265,11 @@ def _overlap(left, right):
         up = np.diag(np.sqrt(np.arange(1, 8)), -1)
         photon = expm((up-up.T)*delta/np.sqrt(2*a.omega))[:len(photon), :len(photon)]
     overlap = left.ci_vectors @ np.kron(photon, np.kron(det, det)) @ right.ci_vectors.T
+    np.testing.assert_allclose(left.ci.state_overlaps(right.ci), overlap, atol=1e-12, rtol=0)
+    np.testing.assert_allclose(right.ci.state_overlaps(left.ci), overlap.T, atol=1e-12, rtol=0)
+    fixed = left.ci_vectors @ np.kron(np.eye(len(photon)), np.kron(det, det)) @ right.ci_vectors.T
+    np.testing.assert_allclose(left.ci.state_overlaps(right.ci, photon_frame=False),
+                               fixed, atol=1e-12, rtol=0)
     assert np.min(abs(overlap.diagonal())) > .999
     return overlap * np.sign(overlap.diagonal())
 
@@ -291,8 +296,27 @@ def test_cartesian_derivatives(basis, cutoff):
 
 
 @native
+def test_paper_derivative_controls():
+    from maria.correlated._derivatives import evaluate
+
+    job = calculator().casscf(LIH, **CAS, nroots=2, ci_guess_seed=12345)
+    assert job.ci.ci_guess_seed == 12345
+    full = job.derivative_coupling(0, 1, form="scaled", photon_frame=True)
+    for control in ("omit_hf_response", "omit_photon_nuclei"):
+        partial, record = evaluate(job, 0, 1, True, True, 1e-9, 500, **{control:True})
+        assert record["converged"] and np.linalg.norm(full - partial) > 1e-7
+    np.testing.assert_allclose(job.derivative_coupling(0, 1, form="scaled"), full, atol=1e-12)
+
+
+@native
 def test_derivative_limits():
     calc = calculator(omega=0., lambda_vector=(.018, .013, .05))
+    a = calc.casscf(LIH, **CAS, n_photon=0)
+    b = calc.casscf(LIH.replace("1.4", "1.401"), **CAS, n_photon=0)
+    with pytest.raises(ValueError, match="zero-frequency"):
+        a.ci.state_overlaps(b.ci)
+    assert abs(a.ci.state_overlaps(b.ci, photon_frame=False)[0, 0]) > .999
+    np.testing.assert_allclose(a.one_rdm(photon=0), a.one_rdm(), atol=1e-12)
     energy, grad = calc.casscf_energy_and_gradient(LIH, **CAS, n_photon=0)
     assert np.isfinite(energy)
     assert grad[1, 2] == pytest.approx(-.03333613, abs=1e-7)

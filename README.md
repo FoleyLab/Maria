@@ -29,7 +29,9 @@ Maria is in early development. Planned work, roughly in order:
    for [ground-state and state-averaged QED-CASSCF](examples/qed-ci/lih_casscf.py).
    A converged CASSCF job provides [analytic state gradients and
    derivative couplings](examples/qed-ci/lih_derivatives.py) following
-   [QED-CI](https://github.com/mapol-chem/qed-ci).
+   [QED-CI](https://github.com/mapol-chem/qed-ci). The LiH examples show how
+   to [track state character across geometries](examples/qed-ci/lih_state_tracking.py)
+   and [locate a polaritonic crossing](examples/qed-ci/lih_mecp.py).
 3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 

@@ -285,6 +285,11 @@ orbitals fixed. Use QED-CASSCF for orbital optimization.
   are relative to the first returned root. The default residual tolerance is
   1e-9 Hartree. Davidson raises on failure to converge within 100 iterations
   by default. Set `tol` and `max_iterations` to adjust these limits.
+- For FCI, CASCI or CASSCF, `ci_guess_seed=12345` supplements Davidson's
+  diagonal guesses with reproducible random vectors in the requested spin
+  space. The default is `None`. At high symmetry a small residual can hide
+  a skipped lower root. Compare several seeds and check against dense CI
+  where feasible before assigning states.
 - `one_rdm()`, `two_rdm()` and `photon_electron_rdm()` return spin-summed
   MO densities including inactive orbitals and excluding external virtuals.
   Pass a bra and ket index for transition densities. `dipoles[i, j]` gives
@@ -365,6 +370,117 @@ print(sa.response_diagnostics)
 - For a single state use `energy, gradient = calc.casscf_energy_and_gradient(
   geometry, **space, state=0)`. Supply the same root count and weights as in
   the intended optimization. See `examples/qed-ci/lih_derivatives.py`.
+
+### Inspecting correlated states
+
+For FCI or CASCI use the returned result directly as `ci`. For a converged
+CASSCF calculation use `ci = sa.ci`. The latter uses the optimized orbitals.
+Keep the initial SCF coefficients in `sa.reference.coefficients` separate.
+All root, MO and photon indices start at zero.
+
+```python
+import numpy as np
+
+ci = sa.ci
+root = 1
+print(ci.energies[root], ci.spin_squared[root], ci.photon_weights[root])
+n, a, b = np.unravel_index(abs(ci.ci_blocks[root]).argmax(), ci.ci_blocks[root].shape)
+print(n, ci.string_occupations[a], ci.string_occupations[b])
+print(ci.ci_blocks[root, n, a, b])
+print(ci.dipoles[0, root], ci.oscillator_strengths[root])
+```
+
+- `ci_vectors` has one real row per root. `ci_blocks` views the same data
+  as (root, photon number, alpha string, beta string), with beta varying
+  fastest. `string_occupations` lists occupied **active** columns of
+  `ci.orbitals` for either spin. Also occupy the first `ci.inactive_orbitals`
+  columns in both spins. The largest coefficient depends on the MO basis.
+- `photon_weights[i, n]` sums squared coefficients over both string indices.
+  `photon_numbers[i]` is the mean occupation. At cutoffs above one, the
+  probability of a nonzero occupation is `1 - ci.photon_weights[i, 0]`.
+  Both quantities refer to the selected photon representation.
+- `one_rdm(i, j)`, `two_rdm(i, j)` and `photon_electron_rdm(i, j)` use bra
+  i and ket j. Omit j for a state density. For a CASSCF average use
+  `sa.average_one_rdm()`, `sa.average_two_rdm()` or
+  `sa.average_photon_electron_rdm()`. These averages apply the normalized
+  state weights. The mixed density includes the photon ladder operators.
+- `one_rdm(i, j, photon=n)` selects the contribution from occupation n.
+  Sum over n to recover the complete density. A state contribution has
+  trace N times its photon weight, including the inactive electrons.
+  Divide by a well-resolved weight to get a conditional state density.
+  Individual transition contributions can have nonzero trace even though
+  their sum has zero trace for distinct orthonormal states.
+
+For an AO one-electron operator, use the same orbitals as the RDM. For
+example, recover a transition dipole in atomic units with
+
+```python
+d = ci.one_rdm(0, 1)
+c = ci.orbitals[:, :d.shape[0]]
+mu = np.einsum("xpq,pq->x", c.T @ ci.reference.dipoles @ c, d)
+np.testing.assert_allclose(mu, ci.dipoles[0, 1], atol=1e-10)
+```
+
+Add `ci.reference.nuclear_dipole` for a permanent dipole. Maria includes
+this term on the diagonal of `ci.dipoles`.
+
+### Following roots between geometries
+
+For two converged CASSCF jobs in the same fixed frame, compute
+`overlap = previous.ci.state_overlaps(current.ci)`. Rows label previous
+roots and columns label current roots. This signed matrix includes AO
+overlap, the occupied determinants and the change of coherent photon
+displacement. Raw CI dot products omit basis motion.
+
+Keep the atom order, active space, inactive count, photon cutoff, photon
+basis, frequency and coupling fixed. Use `photon_frame=False` for an
+electronic comparison with fixed photon labels, including zero-frequency
+DSE-only scans. The full displaced-oscillator overlap at positive frequency
+also accounts for displacement of the vacuum at zero cutoff.
+
+Match roots one-to-one by maximizing the sum of absolute overlaps. Use
+the signs of matched overlaps to align phases before comparing transition
+properties. A transition between two roots picks up both signs. At a
+degeneracy inspect the singular values of the overlap between the two
+subspaces. Individual vectors can rotate freely. Check spin, photon
+weights and densities, shorten the step or include more roots if an
+assignment is ambiguous. Orbital restarts improve the initial guess and
+do not enforce state identity.
+
+See `examples/qed-ci/lih_state_tracking.py` for a complete scan.
+
+### Minimum-energy crossing points
+
+Use a fixed C1 frame and the same PK derivative settings as above.
+For the LiH example with three equally weighted singlets, follow the
+crossing between the two excited roots.
+
+```python
+from maria.dynamics.mecp import casscf_mecp
+
+search = casscf_mecp(
+    calc, geometry, states=(1, 2), active_electrons=4, active_orbitals=9,
+    nroots=3, spin="singlet", state_weights=(1, 1, 1), n_photon=1,
+    energy_tol=1e-11, photon_frame=False, trust=0.10, max_steps=30,
+    gap_tol=1e-6, seam_tol=5e-4,
+)
+last = search.history[-1]
+print(search.converged, last.gap, last.seam_norm, last.coords_bohr)
+```
+
+Each evaluation reuses one CASSCF job for both gradients and the scaled
+ETF coupling. The default fixed photon frame matches QED-CI. The driver
+removes translations and rotations about the polarization axis at finite
+coupling. At zero coupling it removes all rotations. It uses energy-ordered
+roots throughout. Check that the intended pair stays isolated.
+
+Both the gap (Eh) and projected Cartesian seam gradient (Eh/Bohr) must
+pass at the same evaluated geometry. `last.continued` reports reuse of a
+previous branching direction when the coupling loses rank. If the search
+hits `max_steps`, inspect `search.history`. Restart with `search.geometry`
+and `orbital_guess=search.job.orbitals` using the same options. This resets
+the optimizer Hessian and trust radius. Electronic and response failures
+raise immediately. See `examples/qed-ci/lih_mecp.py` for the complete setup.
 
 ## Energy scans
 

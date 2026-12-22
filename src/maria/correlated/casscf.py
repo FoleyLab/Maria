@@ -191,8 +191,9 @@ class QEDCASSCFResults:
     def dipoles(self):
         return self.ci.dipoles
 
-    def one_rdm(self, state=0, ket=None):
-        return self.ci.one_rdm(state, ket)
+    def one_rdm(self, state=0, ket=None, *, photon=None):
+        """Optimized-MO density or the contribution of one photon sector."""
+        return self.ci.one_rdm(state, ket, photon=photon)
 
     def two_rdm(self, state=0, ket=None):
         return self.ci.two_rdm(state, ket)
@@ -253,12 +254,14 @@ def _start(ref, guess):
 def run_casscf(calc, geometry, *, active, nroots, state_weights, n_photon, solver,
                tol, max_iterations, spin, photon_basis, reference_orbitals,
                gradient_tol, energy_tol, max_macroiterations, max_microiterations, orbital_guess,
-               orbital_output_file, orbital_symmetry):
+               orbital_output_file, orbital_symmetry, ci_guess_seed=None):
     import psi4
     from maria.utils import output
 
     if solver != "davidson":
         raise ValueError("CASSCF requires solver='davidson'")
+    if ci_guess_seed is not None:
+        ci_guess_seed = _integer("ci_guess_seed", ci_guess_seed, 0)
     weights = _weights(state_weights, _integer("nroots", nroots))
     limit = _integer("max_macroiterations", max_macroiterations)
     micro_limit = _integer("max_microiterations", max_microiterations)
@@ -279,7 +282,7 @@ def run_casscf(calc, geometry, *, active, nroots, state_weights, n_photon, solve
     def solve(ops):
         ints = Integrals.from_mo(ref, space, ops)
         return _solve_at(ref, space, target, ints, "casscf", solver, spin, nroots,
-                         tol, max_iterations, True)
+                         tol, max_iterations, True, ci_guess_seed)
 
     ops = Operators.build(ref, c)
     ci = solve(ops)

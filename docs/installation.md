@@ -39,6 +39,7 @@ pytest -m "not slow"
 The fast test suite takes a few minutes on a laptop. See {doc}`development`
 for the full suite.
 
+(optional-correlated-backend)=
 ## Optional correlated backend
 
 The standard Maria installation works without a compiler. QED-FCI, QED-CASCI

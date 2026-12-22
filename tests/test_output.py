@@ -4,6 +4,21 @@ from maria import CQEDCalculator, CQEDConfig
 from maria.utils import output
 
 
+def test_import_preserves_psi4_output(tmp_path):
+    import subprocess
+    import sys
+
+    script = """
+import psi4
+psi4.core.set_output_file("worker.out", False)
+before = psi4.core.get_output_file()
+import maria
+assert psi4.core.get_output_file() == before
+"""
+    subprocess.run([sys.executable, "-c", script], cwd=tmp_path, check=True)
+    assert not (tmp_path / "MD_test.out").exists()
+
+
 def _reset_verbosity():
     output.set_quiet(False)
 

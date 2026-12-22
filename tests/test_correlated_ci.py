@@ -108,6 +108,14 @@ def test_full_space_and_frozen_core():
     assert fci.energy < small.energy < small.reference.energy
     assert small.active_electrons == small.active_orbitals == 2
     assert small.one_rdm()[0, 0] == pytest.approx(2.)
+    assert small.inactive_orbitals == 1
+    np.testing.assert_array_equal(small.string_occupations, [[1], [2]])
+    np.testing.assert_allclose(abs(fci.state_overlaps(full)), np.eye(2), atol=1e-7)
+    with pytest.raises(ValueError, match="matching active spaces"):
+        full.state_overlaps(small)
+    for invalid in (-1, 2, False, 0.5):
+        with pytest.raises(ValueError, match="photon number"):
+            small.one_rdm(photon=invalid)
     with pytest.raises(IndexError):
         small.one_rdm(-1)
     with pytest.raises(IndexError):
@@ -132,6 +140,12 @@ def test_rdms_reconstruct_energy(basis):
     for i in range(2):
         for j in range(2):
             one = result.one_rdm(i, j)
+            parts = [result.one_rdm(i, j, photon=n) for n in range(3)]
+            np.testing.assert_allclose(sum(parts), one, atol=1e-11)
+            for n, part in enumerate(parts):
+                overlap = np.vdot(result.ci_blocks[i, n], result.ci_blocks[j, n])
+                assert part[0, 0] == pytest.approx(2*overlap, abs=1e-12)
+                assert np.trace(part) == pytest.approx(4*overlap, abs=1e-12)
             two = result.two_rdm(i, j)
             mixed = result.photon_electron_rdm(i, j)
             assert np.trace(one) == pytest.approx(4 * (i == j), abs=1e-10)
@@ -147,6 +161,63 @@ def test_rdms_reconstruct_energy(basis):
             assert value == pytest.approx(result.energies[i] * (i == j), abs=1e-9)
             if i == j:
                 assert number == pytest.approx(result.photon_numbers[i])
+
+
+@native
+def test_vacuum_overlap_and_cavity_settings():
+    calc = calculator()
+    left = calc.casci(LIH, **SPACE, n_photon=0)
+    right = calc.casci(LIH.replace("1.4", "1.5"), **SPACE, n_photon=0)
+    a, b = left.reference, right.reference
+    delta = b.displacement - a.displacement + np.dot(
+        a.lambda_vector, b.nuclear_dipole - a.nuclear_dipole)
+    fixed = left.state_overlaps(right, photon_frame=False)
+    assert abs(delta) > 1e-6
+    np.testing.assert_allclose(left.state_overlaps(right),
+                               fixed * np.exp(-delta**2 / (4*a.omega)), atol=1e-12, rtol=0)
+    number = calc.casci(LIH, **SPACE, n_photon=0, photon_basis="number")
+    with pytest.raises(ValueError, match="cavity settings"):
+        left.state_overlaps(number)
+
+
+@native
+def test_string_order_and_sector_weights():
+    result = calculator().fci(LIH, nroots=2)
+    blocks = result.ci_blocks
+    assert not blocks.flags.writeable and np.shares_memory(blocks, result.ci_vectors)
+    assert not result.string_occupations.flags.writeable
+    assert blocks.shape == (2, 2, 15, 15)
+    np.testing.assert_allclose((blocks**2).sum(axis=(2, 3)), result.photon_weights)
+    # Recover MO populations independently from determinant probabilities.
+    occupied = np.zeros((15, 6))
+    occupied[np.arange(15)[:, None], result.string_occupations] = 1
+    for root, row in enumerate(blocks):
+        prob = (row**2).sum(axis=0)
+        populations = (prob.sum(axis=0) + prob.sum(axis=1)) @ occupied
+        np.testing.assert_allclose(populations, np.diag(result.one_rdm(root)), atol=1e-12)
+
+
+@native
+def test_seeded_guesses_recover_water_symmetry_sector():
+    # The historical four-root diagonal-start fixture omits a lower triplet.
+    # Independently build the dense spectrum with replicas above these roots.
+    case = CASES["water_fci_zero"]
+    calc = calculator("water_fci_zero")
+    geom = case["input_geometry"]
+    dense = CQEDCalculator(config=calc.config.copy_with(omega=1.)).fci(
+        geom, nroots=5, solver="dense", n_photon=1)
+    assert dense.energies[3] < case["energies"]["final"][3] - .008
+    assert dense.energies[4] == pytest.approx(case["energies"]["final"][3], abs=1e-9, rel=0)
+    for seed in (12345, 1, 2):
+        result = calc.fci(geom, n_photon=0, nroots=4, ci_guess_seed=seed)
+        assert result.ci_guess_seed == seed
+        np.testing.assert_allclose(result.energies, dense.energies[:4], atol=1e-9, rtol=0)
+        np.testing.assert_allclose(result.spin_squared, dense.spin_squared[:4], atol=1e-8)
+    for seed in (-1, True, .1):
+        with pytest.raises(ValueError, match="ci_guess_seed"):
+            calc.casci(geom, **SPACE, ci_guess_seed=seed)
+    with pytest.raises(ValueError, match="Davidson"):
+        calc.fci(geom, solver="dense", ci_guess_seed=1)
 
 
 @native

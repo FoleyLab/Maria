@@ -379,7 +379,7 @@ class CQEDCalculator:
 
     def fci(self, geometry, *, nroots=1, n_photon=1, solver="davidson",
             tol=1e-9, max_iterations=100, spin="no", photon_basis="coherent",
-            reference_orbitals=None):
+            reference_orbitals=None, ci_guess_seed=None):
         """QED-FCI total energies and state properties in the full RHF orbital basis.
 
         Requires maria-qed-native. See casci for solver and photon conventions.
@@ -388,12 +388,13 @@ class CQEDCalculator:
 
         self.geometry = geometry
         return run_ci(self, geometry, nroots=nroots, n_photon=n_photon, solver=solver,
+                      ci_guess_seed=ci_guess_seed,
                       tol=tol, max_iterations=max_iterations, spin=spin,
                       photon_basis=photon_basis, reference_orbitals=reference_orbitals)
 
     def casci(self, geometry, *, active_electrons, active_orbitals, nroots=1, n_photon=1,
               solver="davidson", tol=1e-9, max_iterations=100, spin="no",
-              photon_basis="coherent", reference_orbitals=None):
+              photon_basis="coherent", reference_orbitals=None, ci_guess_seed=None):
         """QED-CASCI with a contiguous fixed orbital space and a doubly occupied core.
 
         The photon cutoff is inclusive. Use coherent with qed_rhf orbitals or
@@ -402,11 +403,14 @@ class CQEDCalculator:
         photon, Davidson accepts any nonnegative cutoff. Spin is 'no' (all
         Ms=0 roots), 'singlet', 'triplet' or 'quintet'. Returns QEDCIResults
         with absolute energies in Eh. Raises RuntimeError on nonconvergence.
+        Set ci_guess_seed to a nonnegative integer to supplement diagonal
+        Davidson guesses with reproducible probes across symmetry sectors.
         """
         from maria.correlated.ci import run_ci
 
         self.geometry = geometry
         return run_ci(self, geometry, active=(active_electrons, active_orbitals),
+                      ci_guess_seed=ci_guess_seed,
                       nroots=nroots, n_photon=n_photon, solver=solver, tol=tol,
                       max_iterations=max_iterations, spin=spin,
                       photon_basis=photon_basis, reference_orbitals=reference_orbitals)
@@ -416,12 +420,13 @@ class CQEDCalculator:
                max_iterations=100, spin="no", photon_basis="coherent",
                reference_orbitals=None, gradient_tol=1e-7, energy_tol=1e-10,
                max_macroiterations=100, max_microiterations=4, orbital_guess=None,
-               orbital_output_file=None, orbital_symmetry=None):
+               orbital_output_file=None, orbital_symmetry=None, ci_guess_seed=None):
         """Optimize a ground state or weighted average of Davidson CI roots.
 
         Weights default to equal and may include zeros. max_iterations limits
         each CI solve. orbital_guess accepts AO coefficients or a text path.
         Optional orbital_symmetry labels restrict rotations to matching labels.
+        ci_guess_seed supplements the diagonal guesses at every Davidson solve.
         Returns QEDCASSCFResults. Check converged before accessing energies.
         """
         from maria.correlated.casscf import run_casscf
@@ -435,7 +440,7 @@ class CQEDCalculator:
             energy_tol=energy_tol, max_macroiterations=max_macroiterations,
             max_microiterations=max_microiterations,
             orbital_guess=orbital_guess, orbital_output_file=orbital_output_file,
-            orbital_symmetry=orbital_symmetry)
+            orbital_symmetry=orbital_symmetry, ci_guess_seed=ci_guess_seed)
 
     def casscf_energy_and_gradient(self, geometry, *, state=0, response_tol=1e-9,
                                    response_max_iterations=500, **options):

@@ -165,6 +165,51 @@ Two captures on Apple Silicon with Psi4 1.10 produced identical files with
 SHA-256 `eb5ec50ba7bc807e5f9d6b86151b1ba791dd70d008891e241f1b6287fc575a98`.
 This establishes repeatability on that build only.
 
+## LiH polaritonic crossing
+
+Run the [canonical search](../../examples/qed-ci/lih_mecp.py) with the native
+companion. The standalone tests use a known cone and the native regression
+interrupts the LiH search after two evaluations and restarts from the last
+evaluated geometry and orbitals. A restart resets the trust radius and BFGS
+matrix.
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python examples/qed-ci/lih_mecp.py
+MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_mecp.py tests/test_correlated_mecp.py
+```
+
+For QED-CI `864dc59` parity use the ETF numerator with `photon_frame=False`.
+The Newton correction closes the linearized gap while keeping the coupling
+component zero. The numerator avoids division by the gap. BFGS minimizes
+the mean energy along the remaining seam directions. The stopping norm
+removes the Cartesian branching plane before projecting out rigid motion.
+For LiH at a tilt, translation and rotation about z leave two coordinates.
+Both belong to the branching plane, so the seam norm should be near zero
+throughout. The energy gap controls the trust radius in this case.
+
+Single-thread controls from 1.88 Å and 85° with Python 3.13.18, Psi4 1.11
+and native library SHA-256
+`dcf3dec446eafbe2335faed5bcf12c69d2e29cfe40d150cf82e282bd5c65de34`
+gave the following results after five evaluations each.
+
+| Frequency input | Distance (Å) | Angle (degrees) | Gap (Eh) |
+|---|---:|---:|---:|
+| Canonical example, 3.086 eV | 1.8571291 | 89.999945 | 1.58e-8 |
+| Gradient paper, 0.11342269942 Eh | 1.8568607 | 89.999945 | 1.57e-8 |
+
+The second control changes only the frequency. Use the full Hartree value
+from `qed_casscf_gradient_results` at `7a24487`, Result 2, for paper
+comparisons. Both runs agree with the rounded 1.857 Å target. These checks
+do not cover the paper's full set of starting geometries or seeds.
+
+## Gradient paper reruns
+
+See `../qed_casscf_gradient_results/MARIA.md` from the Maria repository
+root for the workstation commands and preliminary differences. The paper
+adapter lives with the drivers. Its omission tests deliberately remove
+individual response terms and are private validation controls. Keep the
+archived QED-CI data as the reference until the numerical checks pass.
+
 ## Source inventory
 
 Upstream `pyproject.toml` declares GPL-3.0-only. Maria declares
