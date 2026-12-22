@@ -271,7 +271,7 @@ transition = cas.one_rdm(0, 1)
 CASCI freezes the lowest (total electrons − active electrons)/2 orbitals
 as doubly occupied and uses the next `active_orbitals` canonical orbitals.
 The active electron count must be positive and even. Both methods keep
-orbitals fixed. Orbital optimization and correlated gradients are unavailable.
+orbitals fixed. Use QED-CASSCF for orbital optimization.
 
 - `photon_basis="coherent"` uses Maria's QED-RHF orbitals. `"number"` uses
   Maria's zero-coupling RHF orbitals. Both CI Hamiltonians use the configured
@@ -292,6 +292,46 @@ orbitals fixed. Orbital optimization and correlated gradients are unavailable.
   Oscillator strengths use root zero as the initial state.
 
 See `examples/qed-ci/lih_fci_casci.py` for a complete calculation.
+
+### Ground-state and state-averaged QED-CASSCF
+
+Use the same singlet RHF reference, C1 geometry, native package and active
+space conventions as CASCI. A single root optimizes the ground state. With
+multiple roots the default objective is their equally weighted mean.
+
+```python
+space = dict(active_electrons=2, active_orbitals=2, n_photon=1)
+ground = calc.casscf(geometry, **space)
+sa = calc.casscf(geometry, **space, nroots=2, state_weights=(3, 1))
+if not sa.converged:
+    raise RuntimeError(f"{sa.reason} at iteration {sa.iterations}")
+print(ground.energy, sa.energies, sa.state_average_energy)  # Hartree
+print(sa.state_weights, sa.gradient_norm, sa.residual_norms)
+print(sa.average_one_rdm(), sa.one_rdm(1), sa.photon_numbers)
+```
+
+- Supply one finite nonnegative weight per root with a positive sum. Maria
+  normalizes the weights. With `(1, 0)` the second root is solved but makes
+  no contribution to the objective. Root indices follow energy order in the
+  selected spin sector. Check state character near crossings.
+- Only Davidson CI is supported. `tol` and `max_iterations` control each CI
+  solve. The orbital defaults are `gradient_tol=1e-7`, `energy_tol=1e-10`,
+  `max_macroiterations=100` and `max_microiterations=4`. The gradient is with
+  respect to orbital rotations. Nuclear gradients and couplings are unavailable.
+- `sa.orbitals` contains optimized AO-by-MO coefficients. `sa.reference`
+  preserves the original SCF. `sa.ci` provides final CI properties including
+  transition densities and oscillator strengths in the optimized basis.
+- Restart with `orbital_guess=sa.orbitals` or pass the path written by
+  `sa.save_orbitals(path)`. Use the same basis, AO ordering and frame.
+  `orbital_output_file=path` automatically writes converged orbitals only.
+  An orbital iteration cap leaves `history`, `reason` and restart orbitals
+  available. Accessing final energies then raises. CI failure raises immediately.
+- Optional `orbital_symmetry` takes one label per starting MO. Only orbitals
+  with equal labels can mix. Assign labels consistent with the cavity and
+  molecular symmetry. Maria does not infer them from the C1 reference.
+
+This implementation stores full MO integrals and a dense orbital Hessian.
+Start with small systems such as `examples/qed-ci/lih_casscf.py`.
 
 ## Energy scans
 

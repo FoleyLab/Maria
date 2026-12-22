@@ -411,6 +411,32 @@ class CQEDCalculator:
                       max_iterations=max_iterations, spin=spin,
                       photon_basis=photon_basis, reference_orbitals=reference_orbitals)
 
+    def casscf(self, geometry, *, active_electrons, active_orbitals, nroots=1,
+               state_weights=None, n_photon=1, solver="davidson", tol=1e-9,
+               max_iterations=100, spin="no", photon_basis="coherent",
+               reference_orbitals=None, gradient_tol=1e-7, energy_tol=1e-10,
+               max_macroiterations=100, max_microiterations=4, orbital_guess=None,
+               orbital_output_file=None, orbital_symmetry=None):
+        """Optimize a ground state or weighted average of Davidson CI roots.
+
+        Weights default to equal and may include zeros. max_iterations limits
+        each CI solve. orbital_guess accepts AO coefficients or a text path.
+        Optional orbital_symmetry labels restrict rotations to matching labels.
+        Returns QEDCASSCFResults. Check converged before accessing energies.
+        """
+        from maria.correlated.casscf import run_casscf
+
+        self.geometry = geometry
+        return run_casscf(
+            self, geometry, active=(active_electrons, active_orbitals), nroots=nroots,
+            state_weights=state_weights, n_photon=n_photon, solver=solver, tol=tol,
+            max_iterations=max_iterations, spin=spin, photon_basis=photon_basis,
+            reference_orbitals=reference_orbitals, gradient_tol=gradient_tol,
+            energy_tol=energy_tol, max_macroiterations=max_macroiterations,
+            max_microiterations=max_microiterations,
+            orbital_guess=orbital_guess, orbital_output_file=orbital_output_file,
+            orbital_symmetry=orbital_symmetry)
+
     # -------------------------
     # response theory
     # -------------------------

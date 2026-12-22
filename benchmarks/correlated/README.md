@@ -16,6 +16,12 @@ MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_ci.py -k test_u
 Omit `-k test_upstream` to include dense comparisons, spin targeting, density
 matrices and energy reconstruction.
 
+Run the three optimized LiH cases with
+`MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_casscf.py -k test_upstream`.
+The comparison aligns active orbitals and symmetrizes the first pair of
+two-RDM indices to match upstream's orbital intermediate. Maria's public
+averaged two-RDM retains the original spin-free CI indices.
+
 ## What to compare
 
 The LiH geometry and solver settings follow upstream `examples/canonical`

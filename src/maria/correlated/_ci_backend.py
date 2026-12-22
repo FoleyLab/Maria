@@ -31,6 +31,7 @@ def library():
         "build_one_rdm": [f]*3 + [i] + [n]*6 + [ct.c_bool],
         "build_two_rdm": [f]*3 + [i] + [n]*6 + [ct.c_bool],
         "build_photon_electron_one_rdm": [f]*3 + [i] + [n]*6,
+        "build_sigma_reduced": [f, f, i, f, f, f] + [n]*5,
         "set_ci_print_level": [n],
     }
     for name, types in signatures.items():

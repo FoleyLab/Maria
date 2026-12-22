@@ -41,9 +41,9 @@ for the full suite.
 
 ## Optional correlated backend
 
-The standard Maria installation works without a compiler. QED-FCI and
-QED-CASCI require the companion package from the same checkout. It supplies
-the CI and orbital kernels. QED-CASSCF is still under development.
+The standard Maria installation works without a compiler. QED-FCI, QED-CASCI
+and QED-CASSCF require the companion package from the same checkout. It supplies
+the CI and orbital kernels.
 
 On Apple Silicon, use Xcode Command Line Tools and the active Psi4 environment
 with LP64 OpenBLAS, LAPACKE and LLVM OpenMP. From Maria's repository root run

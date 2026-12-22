@@ -19,18 +19,18 @@ class Integrals:
     @classmethod
     def transform(cls, ref, space):
         """Transform only inactive + active orbitals, preserving Maria's MO phases."""
-        import psi4
+        from ._orbitals import Operators
 
-        k, n = space.inactive, space.occupied
-        c = ref.coefficients[:, :n]
-        block = psi4.core.Matrix.from_array(c)
-        mints = psi4.core.MintsHelper(ref.wfn.basisset())
-        eri = np.asarray(mints.mo_eri(block, block, block, block)).reshape((n,)*4)
-        d = np.ascontiguousarray(c.T @ ref.d_ao @ c)
-        # Chemists' ERIs with the separable two-body DSE added exactly once.
-        for i in range(n):
-            eri[i] += d[i, :, None, None] * d
-        h = c.T @ (ref.kinetic + ref.potential + ref.quadrupole_pf + ref.scaled_dipole) @ c
+        ops = Operators.build(ref, ref.coefficients[:, :space.occupied])
+        return cls.from_mo(ref, space, ops)
+
+    @classmethod
+    def from_mo(cls, ref, space, ops):
+        """Contract the inactive core after transforming the PF operators."""
+        k, m = space.inactive, space.occupied
+        h = ops.h[:m, :m]
+        eri = ops.eri[:m, :m, :m, :m]
+        d = np.ascontiguousarray(ops.d[:m, :m])
         f = h + 2 * np.einsum("iipq->pq", eri[:k, :k]) - np.einsum("piiq->pq", eri[:, :k, :k])
         core = np.trace(h[:k, :k] + f[:k, :k])
         # E_pq E_rs includes delta_qr E_ps. Subtract it in the active one-body term.

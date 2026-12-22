@@ -25,8 +25,9 @@ Maria is in early development. Planned work, roughly in order:
    [optional native package](docs/installation.md#optional-correlated-backend),
    `calc.fci()` and `calc.casci()` provide fixed-orbital energies, dipoles,
    photon occupations and reduced density matrices. See the
-   [LiH example](examples/qed-ci/lih_fci_casci.py). Ground-state and
-   state-averaged QED-CASSCF and analytic gradients from
+   [LiH CI example](examples/qed-ci/lih_fci_casci.py). Use `calc.casscf()`
+   for [ground-state and state-averaged QED-CASSCF](examples/qed-ci/lih_casscf.py).
+   Analytic correlated gradients from
    [qed-ci](https://github.com/mapol-chem/qed-ci) are planned.
 3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.

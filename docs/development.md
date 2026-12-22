@@ -13,7 +13,7 @@ src/maria/
   response/         QED-CIS and the Davidson solver
   dynamics/         BFGS optimization, velocity-Verlet MD, observables
   utils/            constants, geometry parsing, output control
-  correlated/       lazy loader for the optional CI and orbital kernels
+  correlated/       RHF references, CI, CASSCF and lazy native kernel loader
 native/             separate maria-qed-native distribution
 tests/              pytest suite and reference data
 examples/           runnable scripts, grouped by method
@@ -123,6 +123,67 @@ diagonalizes them directly. Both routes check each final residual with the
 native product. The CI dimension is (n_photon + 1) times the square of the
 number of alpha strings. Dense storage grows quadratically in this dimension.
 The driver checks estimated storage against the Psi4 memory setting.
+
+### Step 5 — ground-state and state-averaged QED-CASSCF
+
+The fifth implementation milestone corresponds to row 4 (orbital optimization)
+in the zero-based [migration plan](notes/qed_ci_migration.md). The calculator
+now exposes `casscf()`. See the [user guide](user_guide.md) for options and
+the [LiH example](../examples/qed-ci/lih_casscf.py) for a complete calculation.
+
+The Python driver in `correlated/casscf.py` prepares one Maria reference per
+job. Each macroiteration solves Davidson CI and forms the weighted spin-free
+one-, two- and photon-electron densities. The SCF displacement stays fixed.
+The one-body operator includes the full PF quadrupole and −x d. Add d ⊗ d
+once to the chemists' ERIs. The mixed density enters the orbital energy as
+−√(ω/2) times its contraction with d. With zero photons this term vanishes
+and the DSE remains. At zero coupling and zero cutoff this reduces to
+electronic CASSCF.
+
+`correlated/_orbitals.py` rotates between inactive, active and external
+subspaces with a real skew matrix exponential. It symmetrizes the two-RDM
+within integral pairs for differentiation and preserves the public CI RDM
+convention. The unchanged native `build_sigma_reduced` kernel applies the
+fixed-CI orbital Hessian to unit generators. Microiterations use an augmented
+Hessian and a trust-region boundary solve. Acceptance compares the predicted
+decrease with the weighted energy after solving CI again. The Python optimizer
+uses dense MO tensors and a dense reduced Hessian, so memory grows as the
+fourth power of the basis size. It checks an estimate against Psi4 memory.
+Upstream iteration counts and large-system streaming performance can differ.
+
+The orbital convergence tests use the Euclidean norm of the independent
+rotation derivatives and the absolute change in the weighted energy. A
+stationary starting point can converge at iteration zero. Text restarts use
+ordered orthogonalization in the new AO overlap metric. Keep the same basis,
+center order and frame. The initial reference and final coefficients are
+separate. Derivative response and nonadiabatic couplings remain for step 6.
+
+Run the native checks from the repository root with the companion installed.
+
+```bash
+MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_casscf.py
+MARIA_REQUIRE_NATIVE=1 python -m pytest -q tests/test_correlated_*.py
+```
+
+The LiH tests check both roots against QED-CI `864dc59` to 1e-8 Eh and the
+weighted objective to 1e-9 Eh for equal, unequal and zero weights. They align
+the optimized active subspace before comparing averaged densities. Further
+checks cover directional orbital derivatives, the full-active FCI limit,
+photon representations, DSE-only calculations, symmetry restrictions,
+iteration caps and geometry restarts. The asymmetric water CAS(6,5)/6-31G
+test compares central differences of each root and the weighted objective
+against the Molpro z gradient of the second hydrogen for equal and 5:2:1
+weights. It uses steps of 0.0002 and 0.0001 Bohr. Analytic derivatives
+require separate tests.
+
+The single-threaded LiH validation with Python 3.13.13 and Psi4 1.10 gave
+the following absolute deviations from the frozen two-root calculations.
+
+| Weights | Accepted steps | Largest root error (Eh) | Mean energy error (Eh, weighted) | Orbital gradient norm |
+|---|---:|---:|---:|---:|
+| 1, 0 | 11 | 3.44e-11 | 3.38e-14 | 7.60e-8 |
+| 0.5, 0.5 | 11 | 7.85e-12 | 1.87e-14 | 3.58e-8 |
+| 0.75, 0.25 | 10 | 2.52e-11 | 3.29e-14 | 6.94e-8 |
 
 ## Making a release
 

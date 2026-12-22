@@ -38,6 +38,7 @@ class QEDCIResults:
     spin_squared: np.ndarray
     photon_weights: np.ndarray
     _strings: Strings = field(repr=False)
+    _orbitals: np.ndarray | None = field(default=None, repr=False)
 
     @property
     def converged(self):
@@ -89,7 +90,7 @@ class QEDCIResults:
     def dipoles(self):
         """Permanent and transition dipoles (bra, ket, xyz) in e Bohr."""
         ref = self.reference
-        c = ref.coefficients[:, :self._strings.space.occupied]
+        c = self.orbitals[:, :self._strings.space.occupied]
         mu = c.T @ ref.dipoles @ c
         n = len(self.energies)
         result = np.empty((n, n, 3))
@@ -101,6 +102,10 @@ class QEDCIResults:
                 result[i, j] = result[j, i] = value
         result.setflags(write=False)
         return result
+
+    @property
+    def orbitals(self):
+        return self.reference.coefficients if self._orbitals is None else self._orbitals
 
     @property
     def transition_dipoles(self):
@@ -179,10 +184,10 @@ def _solve(integrals, strings, solver, spin, nroots, tol, max_iterations):
     return result.eigenvalues, np.ascontiguousarray(result.eigenvectors.T), result.n_iterations
 
 
-def run_ci(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidson",
+def _prepare(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidson",
            tol=1e-9, max_iterations=100, spin="no", photon_basis="coherent",
            reference_orbitals=None):
-    """Run one SCF and solve in the selected fixed orbital space."""
+    """Validate the CI problem and prepare one immutable SCF reference."""
     import psi4
 
     nroots = _integer("nroots", nroots)
@@ -213,7 +218,24 @@ def run_ci(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidso
     if space.occupied > ref.wfn.nmo() or space.inactive < 0:
         raise ValueError("Active space exceeds the reference electrons or orbitals")
     space.validate(nroots, solver, target, psi4.get_memory())
+    return ref, space, target
+
+
+def run_ci(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidson",
+           tol=1e-9, max_iterations=100, spin="no", photon_basis="coherent",
+           reference_orbitals=None):
+    ref, space, target = _prepare(
+        calc, geometry, active=active, nroots=nroots, n_photon=n_photon, solver=solver,
+        tol=tol, max_iterations=max_iterations, spin=spin, photon_basis=photon_basis,
+        reference_orbitals=reference_orbitals)
     integrals = Integrals.transform(ref, space)
+    return _solve_at(ref, space, target, integrals, "fci" if active is None else "casci",
+                     solver, spin, nroots, tol, max_iterations, calc.config.quiet)
+
+
+def _solve_at(ref, space, target, integrals, method, solver, spin, nroots, tol,
+              max_iterations, quiet):
+    n_photon = space.n_photon
     strings = Strings(space, integrals, target)
     energies, vectors, iterations = _solve(integrals, strings, solver, target, nroots,
                                            tol, max_iterations)
@@ -225,13 +247,13 @@ def run_ci(calc, geometry, *, active=None, nroots=1, n_photon=1, solver="davidso
         raise RuntimeError("Computed roots are outside the requested spin sector")
     weights = (vectors.reshape(nroots, n_photon+1, -1)**2).sum(axis=2)
     result = QEDCIResults(
-        method="fci" if active is None else "casci", solver=solver, spin=spin, tol=tol,
+        method=method, solver=solver, spin=spin, tol=tol,
         reference=ref,
         energies=_snapshot(energies), ci_vectors=_snapshot(vectors), iterations=iterations,
         residual_norms=_snapshot(residuals), spin_squared=_snapshot(np.sum(s2*vectors, axis=1)),
         photon_weights=_snapshot(weights), _strings=strings,
     )
-    if not calc.config.quiet:
+    if not quiet:
         from maria.utils import output
 
         label = "QED-" + result.method.upper()

@@ -29,6 +29,8 @@ First release. Ports the capabilities of
 - Fixed-orbital `CQEDCalculator.fci()` and `casci()` with Maria RHF references,
   Davidson and dense solvers, spin selection, dipoles, photon properties and
   reduced density matrices.
+- Ground-state and state-averaged `CQEDCalculator.casscf()` with orbital
+  optimization, weighted densities, convergence records and orbital restarts.
 
 ### Changed relative to cqed-scf
 
