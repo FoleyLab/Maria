@@ -47,8 +47,8 @@ Ashlyn Shehan, Peyton Roden, Tran Nguyen, Jonathan McTague, Jay Foley
 | QED-RHF and QED-RKS analytic gradients | Ruby Manderna, Peyton Roden, Nam Vu, Jay Foley |
 | QED-CIS | Jonathan McTague, Jay Foley |
 | QED-CASCI | Nam Vu, Jay Foley |
-| QED-CASSCF | Nam Vu, Kenny Ampoh, Jay Foley |
-| QED-CASSCF analytic gradients and derivative couplings | Nam Vu, Jay Foley |
+| QED-CASSCF | Nam Vu |
+| QED-CASSCF analytic gradients and derivative couplings |
 | QED-SAPT0 | Kenny Ampoh, Jay Foley |
 
 <!-- credits-end -->
