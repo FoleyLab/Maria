@@ -29,12 +29,12 @@
     },
     "casscf": {
       "title": "QED-CASSCF",
-      "developers": ["Nam Vu", "Kenny Ampoh", "Jay Foley"],
+      "developers": ["Nam Vu"],
       "citation": "casscf.bib"
     },
     "casscf_gradient": {
       "title": "QED-CASSCF analytic gradients and derivative couplings",
-      "developers": ["Nam Vu", "Jay Foley"],
+      "developers": ["Nam Vu"],
       "citation": "casscf_gradient.bib"
     },
     "sapt0": {

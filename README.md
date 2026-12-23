@@ -48,7 +48,7 @@ Ashlyn Shehan, Peyton Roden, Tran Nguyen, Jonathan McTague, Jay Foley
 | QED-CIS | Jonathan McTague, Jay Foley |
 | QED-CASCI | Nam Vu, Jay Foley |
 | QED-CASSCF | Nam Vu |
-| QED-CASSCF analytic gradients and derivative couplings | Nam Vu
+| QED-CASSCF analytic gradients and derivative couplings | Nam Vu |
 | QED-SAPT0 | Kenny Ampoh, Jay Foley |
 
 <!-- credits-end -->
