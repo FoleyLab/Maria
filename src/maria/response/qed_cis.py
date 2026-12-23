@@ -553,6 +553,10 @@ class QEDCIS(CQEDResponse):
         dipole matrix for each Cartesian axis in the returned eigenbasis.
         """
 
+        from maria.utils import output
+
+        if self.config is not None and not self.config.quiet:
+            output.method_banner("cis")
         solver = solver.lower()
         if solver == "dense":
             H = self.build_dense_hamiltonian()

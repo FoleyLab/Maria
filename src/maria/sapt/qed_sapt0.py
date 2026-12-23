@@ -1650,6 +1650,8 @@ class QEDSAPT0Driver:
     def run(self) -> float:
         """Run QED-SAPT0 and return the total interaction energy."""
 
+        if not self.config.quiet:
+            output.method_banner("sapt0")
         monomers = self.prepare_monomers()
         integrals = self.build_integrals()
 

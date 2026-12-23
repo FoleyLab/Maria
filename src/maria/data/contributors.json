@@ -1,0 +1,46 @@
+{
+  "contributors": [
+    "Nam Vu",
+    "Ruby Manderna",
+    "Kenny Ampoh",
+    "Saye Xavier",
+    "Laila Eshel",
+    "Ian Chaput",
+    "Ashlyn Shehan",
+    "Peyton Roden",
+    "Tran Nguyen",
+    "Jonathan McTague",
+    "Jay Foley"
+  ],
+  "methods": {
+    "scf_gradient": {
+      "title": "QED-RHF and QED-RKS analytic gradients",
+      "developers": ["Ruby Manderna", "Peyton Roden", "Nam Vu", "Jay Foley"]
+    },
+    "cis": {
+      "title": "QED-CIS",
+      "developers": ["Jonathan McTague", "Jay Foley"],
+      "citation": "cis.bib"
+    },
+    "casci": {
+      "title": "QED-CASCI",
+      "developers": ["Nam Vu", "Jay Foley"],
+      "citation": "casci.bib"
+    },
+    "casscf": {
+      "title": "QED-CASSCF",
+      "developers": ["Nam Vu", "Kenny Ampoh", "Jay Foley"],
+      "citation": "casscf.bib"
+    },
+    "casscf_gradient": {
+      "title": "QED-CASSCF analytic gradients and derivative couplings",
+      "developers": ["Nam Vu", "Jay Foley"],
+      "citation": "casscf_gradient.bib"
+    },
+    "sapt0": {
+      "title": "QED-SAPT0",
+      "developers": ["Kenny Ampoh", "Jay Foley"],
+      "citation": "sapt0.bib"
+    }
+  }
+}

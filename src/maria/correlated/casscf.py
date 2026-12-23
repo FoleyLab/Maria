@@ -8,6 +8,8 @@ from os import PathLike
 
 import numpy as np
 
+from maria.utils import output
+
 from ._hamiltonian import Integrals
 from ._orbitals import Operators, Rotations
 from .ci import QEDCIResults, _integer, _prepare, _solve_at
@@ -40,6 +42,7 @@ class QEDCASSCFResults:
     max_microiterations: int
     max_iterations: int
     reason: str
+    _quiet: bool = field(default=False, repr=False)
     method: str = field(default="casscf", init=False)
     response_diagnostics: dict = field(default_factory=dict, init=False, repr=False)
 
@@ -71,6 +74,8 @@ class QEDCASSCFResults:
         if divide and abs(gap) < 1e-10:
             raise ValueError("Vanishing gap, use a scaled coupling")
         key = (i, j, form, photon_frame)
+        if not self._quiet:
+            output.method_banner("casscf_gradient")
         try:
             value, record = evaluate(self, i, j, form in ("full", "scaled"), photon_frame,
                                      response_tol, limit)
@@ -256,7 +261,6 @@ def run_casscf(calc, geometry, *, active, nroots, state_weights, n_photon, solve
                gradient_tol, energy_tol, max_macroiterations, max_microiterations, orbital_guess,
                orbital_output_file, orbital_symmetry, ci_guess_seed=None):
     import psi4
-    from maria.utils import output
 
     if solver != "davidson":
         raise ValueError("CASSCF requires solver='davidson'")
@@ -278,6 +282,8 @@ def run_casscf(calc, geometry, *, active, nroots, state_weights, n_photon, solve
     if 8 * (6*max(c.shape)**4 + 12*(n*m)**2) > psi4.get_memory():
         raise MemoryError("Dense orbital tensors exceed the Psi4 memory budget")
     rotations = Rotations(n, space, orbital_symmetry)
+    if not calc.config.quiet:
+        output.method_banner("casscf")
 
     def solve(ops):
         ints = Integrals.from_mo(ref, space, ops)
@@ -332,7 +338,7 @@ def run_casscf(calc, geometry, *, active, nroots, state_weights, n_photon, solve
         _ci=final, state_weights=weights, initial_energies=initial, orbital_gradient=_snapshot(g),
         history=tuple(history), gradient_tol=gradient_tol, energy_tol=energy_tol,
         max_macroiterations=limit, max_microiterations=micro_limit,
-        max_iterations=max_iterations, reason=reason)
+        max_iterations=max_iterations, reason=reason, _quiet=calc.config.quiet)
     if orbital_output_file is not None and result.converged:
         result.save_orbitals(orbital_output_file)
     return result

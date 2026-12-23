@@ -15,9 +15,15 @@ Psi4-aware helper is provided for that.
 
 from __future__ import annotations
 
+import json
 import os
+import re
 import tempfile
+import textwrap
 from contextlib import contextmanager
+from functools import lru_cache
+from importlib.resources import files
+from pathlib import Path
 from typing import Iterable, Sequence
 
 
@@ -84,6 +90,17 @@ def echo(message: str = "") -> None:
 
 
 _startup_banner_shown: bool = False
+_methods_shown: set[str] = set()
+
+
+@lru_cache(maxsize=None)
+def _data(name: str) -> str:
+    return files("maria").joinpath("data", name).read_text(encoding="utf-8").strip("\n")
+
+
+@lru_cache(maxsize=1)
+def _credits() -> dict:
+    return json.loads(_data("contributors.json"))
 
 
 def startup_banner(force: bool = False) -> None:
@@ -97,13 +114,13 @@ def startup_banner(force: bool = False) -> None:
     global _startup_banner_shown
     if is_quiet() or (_startup_banner_shown and not force):
         return None
-    from importlib.resources import files
-
     from maria.version import __version__
 
-    art = files("maria").joinpath("data/maria_banner.txt").read_text(encoding="utf-8")
-    echo(art.rstrip("\n"))
+    echo(_data("maria_banner.txt"))
     echo(f"\n  Maria v{__version__}  |  https://github.com/FoleyLab/Maria\n")
+    echo("  Contributors")
+    echo(textwrap.fill(", ".join(_credits()["contributors"]), width=78,
+                       initial_indent="    ", subsequent_indent="    "))
     _startup_banner_shown = True
     return None
 
@@ -115,6 +132,42 @@ def banner(title: str) -> None:
         return None
     echo(f"\n  ==> {title} <== \n")
     return None
+
+
+def _save_citation(entry: str) -> None:
+    """Keep existing entries across sessions and changes of working directory."""
+    path = Path("maria.bibtex")
+    key = entry.split("{", 1)[1].split(",", 1)[0]
+    try:
+        with path.open("a+", encoding="utf-8") as stream:
+            stream.seek(0)
+            previous = stream.read()
+            if not re.search(r"(?im)^\s*@\w+\s*[{(]\s*" + re.escape(key) + r"\s*,", previous):
+                stream.write(("\n\n" if previous else "") + entry + "\n")
+    except (OSError, UnicodeError) as exc:
+        echo(f"  Could not save {key} to {path} ({exc})")
+
+
+def method_banner(method: str) -> None:
+    """Print each method once, but collect citations in every run directory."""
+    if is_quiet():
+        return
+    startup_banner()
+    info = _credits()["methods"][method]
+    entry = _data(info["citation"]) if "citation" in info else None
+    if entry:
+        _save_citation(entry)
+    if method in _methods_shown:
+        return
+    banner(info["title"])
+    echo("  Key developers  |  " + ", ".join(info["developers"]))
+    if entry:
+        echo("\n  Please cite\n")
+        # Keep the full abstract in the file and the terminal entry copyable.
+        fields, abstract, _ = entry.partition("\n  abstract")
+        echo(fields.rstrip(",") + "\n}" if abstract else entry)
+    echo()
+    _methods_shown.add(method)
 
 
 def property_(

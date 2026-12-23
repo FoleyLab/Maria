@@ -4,6 +4,7 @@ import numpy as np
 import opt_einsum as oe
 import psi4
 from maria.scf import ao_density
+from maria.utils import output
 import time 
 
 
@@ -32,6 +33,7 @@ class CQEDGradient:
     # =========================
 
     def compute(self, scf):
+        output.method_banner("scf_gradient")
         density = ao_density(scf)
         total_density = density.total
         if self.canonical == "psi4":

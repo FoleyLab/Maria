@@ -46,7 +46,7 @@ version = { attr = "maria.version.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-maria = ["data/*.txt"]
+maria = ["data/*.txt", "data/*.json", "data/*.bib"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

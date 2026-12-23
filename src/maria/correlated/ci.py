@@ -315,6 +315,8 @@ def _solve_at(ref, space, target, integrals, method, solver, spin, nroots, tol,
     if not quiet:
         from maria.utils import output
 
+        if result.method == "casci":
+            output.method_banner("casci")
         label = "QED-" + result.method.upper()
         output.banner(f"{label} ({solver}, {space.dimension} configurations)")
         output.echo("  Root       Energy (Eh)       <S²>       <n>    Residual (Eh)")

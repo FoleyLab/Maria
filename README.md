@@ -35,6 +35,27 @@ Maria is in early development. Planned work, roughly in order:
 3. **New developments.** Further correlated and polaritonic methods built on
    this foundation.
 
+## Contributors
+
+<!-- credits-start -->
+
+Nam Vu, Ruby Manderna, Kenny Ampoh, Saye Xavier, Laila Eshel, Ian Chaput,
+Ashlyn Shehan, Peyton Roden, Tran Nguyen, Jonathan McTague, Jay Foley
+
+| Method | Key developers |
+| --- | --- |
+| QED-RHF and QED-RKS analytic gradients | Ruby Manderna, Peyton Roden, Nam Vu, Jay Foley |
+| QED-CIS | Jonathan McTague, Jay Foley |
+| QED-CASCI | Nam Vu, Jay Foley |
+| QED-CASSCF | Nam Vu, Kenny Ampoh, Jay Foley |
+| QED-CASSCF analytic gradients and derivative couplings | Nam Vu, Jay Foley |
+| QED-SAPT0 | Kenny Ampoh, Jay Foley |
+
+<!-- credits-end -->
+
+To update the credits, edit [contributors.json](src/maria/data/contributors.json)
+or the linked BibTeX files and run `python docs/update_credits.py`.
+
 ## How to cite
 
 If you use Maria in your research, please cite it:
@@ -59,6 +80,166 @@ use that version's DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.2
 (v0.1.0 is [10.5281/zenodo.24889542](https://doi.org/10.5281/zenodo.24889542)).
 GitHub's "Cite this repository" button reads the same information from
 [`CITATION.cff`](CITATION.cff).
+
+### Method papers
+
+Please also cite the papers for the methods you used. Maria shows each
+method's credits once per Python session and adds its reference to
+`maria.bibtex` in the working directory. Existing citation keys are kept.
+For QED-CASSCF gradients or derivative couplings, cite both the QED-CASSCF
+and derivatives papers. Setting `quiet=True` suppresses the banners and
+file updates.
+
+<!-- papers-start -->
+
+<details>
+<summary>QED-CIS</summary>
+
+[BibTeX file](src/maria/data/cis.bib)
+
+```bibtex
+@article{MF_JCP_2022_1,
+  author  = {McTague, J. and {Foley IV}, J. J.},
+  title   = {Non-Hermitian Cavity Quantum Electrodynamics -- Configuration
+             Interaction Singles Approach for Polaritonic Structure with
+             ab initio Molecular Hamiltonians},
+  journal = {J. Chem. Phys.},
+  volume  = {156},
+  pages   = {154103},
+  year    = {2022}
+}
+```
+
+</details>
+
+<details>
+<summary>QED-CASCI</summary>
+
+[BibTeX file](src/maria/data/casci.bib)
+
+```bibtex
+@article{VMB_JCTC_2024_1,
+  author  = {Vu, Nam and Mejia-Rodriguez, Daniel and Bauman, Nicholas P.
+             and Panyala, Ajay and Mutlu, Erdal and Govind, Niranjan
+             and Foley, Jonathan J. IV},
+  title   = {Cavity Quantum Electrodynamics Complete Active Space
+             Configuration Interaction Theory},
+  journal = {J. Chem. Theory Comput.},
+  volume  = {20},
+  number  = {3},
+  pages   = {1214--1227},
+  year    = {2024},
+  doi     = {10.1021/acs.jctc.3c01207}
+}
+```
+
+</details>
+
+<details>
+<summary>QED-CASSCF</summary>
+
+[BibTeX file](src/maria/data/casscf.bib)
+
+```bibtex
+@article{VAM_JCTC_2025_1,
+  author  = {Vu, Nam and Ampoh, Kenny and Matousek, M. and Veis, L.
+             and Govind, N. and {Foley IV}, Jonathan J.},
+  title   = {Modeling Strong Light-Matter Coupling in Correlated Systems:
+             State-Averaged Cavity Quantum Electrodynamics Complete Active
+             Space Self-Consistent Field Theory},
+  journal = {J. Chem. Theory Comput.},
+  volume  = {21},
+  number  = {18},
+  pages   = {8812--8822},
+  year    = {2025},
+  doi     = {10.1021/acs.jctc.5c00927}
+}
+```
+
+</details>
+
+<details>
+<summary>QED-CASSCF analytic gradients and derivative couplings</summary>
+
+[BibTeX file](src/maria/data/casscf_gradient.bib)
+
+```bibtex
+@article{VF_ChemRxiv_2026_1,
+  author  = {Nam Vu and Jonathan J. Foley},
+  title   = {Analytic Nuclear Gradients and Derivative Couplings for
+             {SA-QED-CASSCF}},
+  journal = {ChemRxiv},
+  volume  = {2026},
+  number  = {1005},
+  pages   = {},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15009951/v1},
+  URL     = {https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15009951/v1},
+  eprint  = {https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15009951/v1},
+  abstract = {Exploring the potential energy surfaces of molecules in optical
+    cavities requires analytical derivatives. We present analytical nuclear
+    gradients and nonadiabatic derivative couplings for state-averaged
+    quantum-electrodynamics complete-active-space
+    self-consistent field theory (SA-QED-CASSCF) for the coherent-state
+    Pauli–Fierz Hamiltonian, including the coupled perturbed response of the
+    QED-Hartree–Fock reference and the photon contribution to the coupling that
+    arises because the coherent-state displacement depends on the geometry.
+    The derivatives agree with finite differences to within 10−6 atomic units
+    (5×10−6 for the state of smallest weight in an unequal average) for equal,
+    unequal and zero-weight state averaging, and with independent codes without
+    the cavity. With them we locate a polariton-induced conical intersection
+    in LiH, where the cavity makes the molecular orientation a second coordinate
+    and a reflection combined with photon parity makes the crossing
+    symmetry-allowed. In ethylene, the S0/S1 conical intersection persists
+    under coupling and keeps its twisted–pyramidalized geometry, and it becomes
+    more accessible from the Franck–Condon point, because the dipole self-energy
+    raises the diffuse π → 3s state more than the crossing pair. Capturing the
+    partial return of this penalty through the bilinear coupling requires the
+    polarization-axis partner orbital in the active space, a rule for
+    polaritonic CASSCF in general.}
+}
+```
+
+</details>
+
+<details>
+<summary>QED-SAPT0</summary>
+
+[BibTeX file](src/maria/data/sapt0.bib)
+
+```bibtex
+@article{ACS_ChemRxiv_2026_1,
+  author  = {Kenny Ampoh and Ian Chaput and Ashlyn Shehan and Tran Nguyen
+             and Laila Eshel and Jonathan J. Foley},
+  title   = {Symmetry-adapted perturbation theory for cavity-modified
+             intermolecular interactions: {QED-SAPT0} theory and implementation},
+  journal = {ChemRxiv},
+  volume  = {2026},
+  number  = {1016},
+  pages   = {},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15010615/v1},
+  URL     = {https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15010615/v1},
+  eprint  = {https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15010615/v1},
+  abstract = {We develop a cavity quantum electrodynamics symmetry adapted
+    perturbation theory (QED-SAPT) formalism that directly models intermolecular
+    interactions in quantized cavity environments. By formulating the zeroth-order
+    problem in a coherent state basis, we define the inter-monomer perturbation
+    as the sum of the standard Coulombic contribution and an inter-monomer dipole
+    self energy contribution. This yields a particularly convenient structure
+    whereby the new inter-monomer cavity components can be incorporated through
+    a simple augmentation of the dressed integrals that arise in standard SAPT
+    theory. We also leverage this structure in a density fitted implementation
+    and demonstrate the performance advantage over an implementation that utilizes
+    the full electron integral tensor. Finally, we utilize this formalism to
+    explore several representative molecular clusters from the S66 data set and
+    provide comparison to QED-CCSD and QED-DFT formalisms.}
+}
+```
+
+</details>
+
+<!-- papers-end -->
 
 ## Namesake
 
