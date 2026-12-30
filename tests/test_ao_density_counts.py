@@ -40,7 +40,7 @@ config = CQEDConfig(
 calc = CQEDCalculator(config=config)
 water_analysis = calc.analyze(water)
 
-Na_water, Nb_water = water_analysis.count_spins()
+Na_water, Nb_water, M_water = water_analysis.count_spins()
 
 OH = """
 0 2
@@ -79,8 +79,7 @@ config = CQEDConfig(
 calc = CQEDCalculator(config=config)
 OH_analysis = calc.analyze(OH)
 
-Na_OH, Nb_OH = OH_analysis.count_spins()
-M_OH = Na_OH - Nb_OH
+Na_OH, Nb_OH, M_OH = OH_analysis.count_spins()
 
 def test_water_spin_counts():
     assert np.isclose(Na_water, Nb_water)
