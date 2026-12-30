@@ -39,8 +39,8 @@ Maria is in early development. Planned work, roughly in order:
 
 <!-- credits-start -->
 
-Nam Vu, Ruby Manderna, Kenny Ampoh, Saye Xavier, Laila Eshel, Ian Chaput,
-Ashlyn Shehan, Peyton Roden, Tran Nguyen, Jonathan McTague, Jay Foley
+Nam Vu, Kenny Ampoh, Ruby Manderna, Peyton Roden, Saye Xavier, Jonathan
+McTague, Laila Eshel, Tran Nguyen, Ashlyn Shehan, Ian Chaput, Jay Foley
 
 | Method | Key developers |
 | --- | --- |
@@ -60,14 +60,18 @@ or the linked BibTeX files and run `python docs/update_credits.py`.
 
 If you use Maria in your research, please cite it:
 
-> Foley, J. J., IV; Vu, N.; Ampoh, K.; Manderna, R. *Maria: open-source ab initio cavity
-> quantum electrodynamics*. Zenodo, 2026.
+> Vu, N., Ampoh, K., Manderna, R., Roden, P., Xavier, S., McTague, J.,
+> Eshel, L., Nguyen, T., Shehan, A., Chaput, I., & Foley, J. J., IV.
+> *Maria: ab initio cavity quantum electrodynamics*. Zenodo, 2026.
 > [doi:10.5281/zenodo.24889541](https://doi.org/10.5281/zenodo.24889541)
 
 ```bibtex
 @software{maria,
-  author    = {Foley, IV, Jonathan J. and Vu, Nam and Ampoh, Kenny and Manderna, Ruby},
-  title     = {Maria: open-source ab initio cavity quantum electrodynamics},
+  author    = {Vu, Nam and Ampoh, Kenny and Manderna, Ruby and Roden, Peyton
+               and Xavier, Saye and McTague, Jonathan and Eshel, Laila
+               and Nguyen, Tran and Shehan, Ashlyn and Chaput, Ian
+               and Foley, IV, Jonathan J.},
+  title     = {Maria: ab initio cavity quantum electrodynamics},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.24889541},

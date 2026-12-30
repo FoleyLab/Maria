@@ -32,7 +32,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+test = ["pytest>=7", "PyYAML>=6"]
 docs = ["sphinx>=7", "furo", "myst-parser", "sphinx-autodoc-typehints"]
 
 [project.urls]

@@ -4,16 +4,37 @@ All notable changes to Maria are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - unreleased
+## [0.2.0] - unreleased
+
+### Added
+
+- Optional `maria-qed-native` package for QED-FCI, QED-CASCI and ground-state
+  and state-averaged QED-CASSCF with Maria RHF references.
+- Analytic QED-CASSCF state gradients and derivative couplings, orbital
+  restarts, overlap-based state tracking and minimum-energy crossing searches.
+- Mulliken and Löwdin population analysis and a two-photon absorption example.
+- Method-specific developer credits and BibTeX references.
+
+### Changed
+
+- Expanded the software citation to eleven authors and aligned author order
+  across the README, startup banner, GitHub and Zenodo.
+
+### Validation
+
+- At high symmetry Davidson can miss a lower root even with a small residual.
+  Compare seeded guesses and inspect state character near degeneracies.
+  The [Linux validation report](docs/notes/qed_ci_linux_validation.md)
+  records remaining LiH and ethylene discrepancies and incomplete tight
+  finite-difference checks.
+
+## [0.1.0] - 2026-12-06
 
 First release. Ports the capabilities of
 [cqed-scf](https://github.com/FoleyLab/cqed-scf) (main at `b84072b`) into the
 `maria` package.
 
 ### Added
-
-- QED-CASSCF analytic state gradients, full and ETF derivative couplings,
-  energy-scaled numerators and response diagnostics.
 
 - QED-RHF/RKS (`maria.scf.restricted`) and QED-UHF/UKS
   (`maria.scf.unrestricted`) energies, with spin diagnostics for unrestricted
@@ -27,13 +48,7 @@ First release. Ports the capabilities of
   dynamics (`maria.dynamics`).
 - `CQEDConfig` and `CQEDCalculator` as the user-facing interface.
 - Test suite, examples, Sphinx documentation, citation metadata, and CI.
-- Optional `maria-qed-native` build and lazy loader for the QED-CI solver
-  and orbital kernels, with frozen upstream benchmarks.
-- Fixed-orbital `CQEDCalculator.fci()` and `casci()` with Maria RHF references,
-  Davidson and dense solvers, spin selection, dipoles, photon properties and
-  reduced density matrices.
-- Ground-state and state-averaged `CQEDCalculator.casscf()` with orbital
-  optimization, weighted densities, convergence records and orbital restarts.
+- Empty `maria.correlated` subpackage reserved for QED-FCI/CASCI/CASSCF.
 
 ### Changed relative to cqed-scf
 

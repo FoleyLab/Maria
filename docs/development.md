@@ -340,12 +340,27 @@ not implement those protocols. The canonical LiH example uses 3.086 eV
 while the paper uses 0.11342269942 Eh. See the two controls in
 `benchmarks/correlated/README.md`.
 
+## Software authorship
+
+For each release, review cumulative contributions to the design and
+implementation of methods, testing, benchmarking and scientific validation.
+Order authors by the scope and intellectual independence of their contributions,
+with the greatest contribution first and the principal investigator last.
+Code volume is one consideration. Method-specific developer credits and
+publication author lists retain their own ordering.
+
+Update the general list in `src/maria/data/contributors.json` and run
+`python docs/update_credits.py` to refresh the README credits. Use the same
+order in `CITATION.cff`, `.zenodo.json` and both software citations in the
+README. Use formal names for citations and preserve verified ORCIDs.
+
 ## Making a release
 
 1. Update `src/maria/version.py` and add a section to `CHANGELOG.md`.
-2. Update `version` and `date-released` in `CITATION.cff`.
+2. Check the author order, set `version` and `date-released` in `CITATION.cff`
+   and verify the README citation year. Run `pytest tests/test_credits.py`.
 3. Merge to `main`, then create a GitHub release with tag `vX.Y.Z`.
 4. With the Zenodo GitHub integration switched on for FoleyLab/Maria, Zenodo
    archives the release and mints a DOI automatically, using `.zenodo.json`
-   for the metadata. Add the DOI badge to the README and the DOI to
-   `CITATION.cff` after the first release.
+   for the metadata. Keep the concept DOI for the software and record the
+   version-specific DOI alongside the corresponding release in the README.

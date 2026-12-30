@@ -1,4 +1,5 @@
 """Contributor, citation and README consistency checks."""
+import json
 from pathlib import Path
 from runpy import run_path
 
@@ -6,6 +7,33 @@ import pytest
 
 from maria import CQEDCalculator, CQEDConfig
 from maria.utils import output
+from maria.version import __version__
+
+
+def test_release_authorship():
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    cff = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    zenodo = json.loads((root / ".zenodo.json").read_text(encoding="utf-8"))
+    assert cff["version"] == __version__
+    assert cff["title"] == zenodo["title"]
+    names, bibtex, creators = [], [], []
+    for person in cff["authors"]:
+        first, last = person["given-names"], person["family-names"]
+        suffix = person.get("name-suffix")
+        full = " ".join(filter(None, (first, last, suffix)))
+        names.append("Jay Foley" if full == "Jonathan J. Foley IV" else full)
+        bibtex.append(", ".join(filter(None, (last, suffix, first))))
+        creator = {"name": ", ".join(filter(None, (last, first, suffix)))}
+        if "orcid" in person:
+            creator["orcid"] = person["orcid"].removeprefix("https://orcid.org/")
+        creators.append(creator)
+    assert names == output._credits()["contributors"]
+    assert creators == zenodo["creators"]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    entry = readme.split("@software{maria,", 1)[1].split("```", 1)[0]
+    assert "{" + " and ".join(bibtex) + "}" in " ".join(entry.split())
 
 
 @pytest.fixture
