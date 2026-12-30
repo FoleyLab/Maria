@@ -8,4 +8,5 @@ dependencies:
   - scipy
   - opt_einsum
   - pytest
+  - pyyaml
   - pip

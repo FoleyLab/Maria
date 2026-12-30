@@ -4,7 +4,6 @@ import psi4
 import numpy as np
 from scipy.optimize import minimize
 import time
-psi4.core.set_output_file("MD_test.out", append=False)
 
 from maria.utils import (
     build_psi4_geometry,
@@ -363,6 +362,8 @@ def build_reference_translation_rotation_projectors(
     coords_bohr,
     masses,
     svd_tol=1e-10,
+    *,
+    rot_axes=None,
 ):
     """Build fixed-reference projectors for gradients and BFGS steps.
 
@@ -382,6 +383,9 @@ def build_reference_translation_rotation_projectors(
     the constrained inverse-Hessian action
 
         step = -step_projector @ B_inv @ gradient_projector @ gradient.
+
+    By default all rotations are removed. Supply a sequence of nonzero
+    Cartesian axes to remove only those rotations, or [] for translations alone.
 
     The modes are built from one reference geometry and remain fixed during
     the optimization.  Consequently accepted coordinates obey the affine
@@ -420,8 +424,12 @@ def build_reference_translation_rotation_projectors(
         mode[:, axis] = sqrtm
         modes.append(mode.reshape(-1))
 
-    for axis in range(3):
-        axis_vec = np.eye(3)[axis]
+    for axis_vec in np.eye(3) if rot_axes is None else rot_axes:
+        axis_vec = np.asarray(axis_vec, dtype=float)
+        length = np.linalg.norm(axis_vec)
+        if axis_vec.shape != (3,) or not np.isfinite(length) or length == 0:
+            raise ValueError("rot_axes requires finite nonzero three-vectors")
+        axis_vec = axis_vec / length
         mode = np.cross(axis_vec[None, :], centered)
         mode *= sqrtm[:, None]
         modes.append(mode.reshape(-1))

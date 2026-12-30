@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maria-qed-native"
+version = "0.1.0"
+description = "Optional CI and orbital kernels for Maria"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["maria_qed_native"]
+package-dir = {"" = "src"}

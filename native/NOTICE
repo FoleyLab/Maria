@@ -1,0 +1,5 @@
+The kernels in kernels/ are unchanged from src/ in mapol-chem/qed-ci
+https://github.com/mapol-chem/qed-ci/tree/864dc59bd1856c0e40be2f78ef8ccb3df2e6962a
+by the QED-CI contributors. build_backend.py and setup.py are adapted from
+tools/build_backend.py and setup.py in the same revision. Distributed under
+GPL-3.0-only. See LICENSE.

@@ -3,10 +3,6 @@ message: "If you use Maria in your research, please cite it as below."
 title: "Maria: ab initio cavity quantum electrodynamics"
 type: software
 authors:
-  - family-names: "Foley"
-    given-names: "Jonathan J."
-    name-suffix: "IV"
-    orcid: "https://orcid.org/0000-0001-8814-4444"
   - family-names: "Vu"
     given-names: "Nam"
     orcid: "https://orcid.org/0000-0002-3250-6941"
@@ -14,16 +10,30 @@ authors:
     given-names: "Kenny"
   - family-names: "Manderna"
     given-names: "Ruby"
-version: 0.1.0
+  - family-names: "Roden"
+    given-names: "Peyton"
+  - family-names: "Xavier"
+    given-names: "Saye"
+  - family-names: "McTague"
+    given-names: "Jonathan"
+  - family-names: "Eshel"
+    given-names: "Laila"
+  - family-names: "Nguyen"
+    given-names: "Tran"
+  - family-names: "Shehan"
+    given-names: "Ashlyn"
+  - family-names: "Chaput"
+    given-names: "Ian"
+  - family-names: "Foley"
+    given-names: "Jonathan J."
+    name-suffix: "IV"
+    orcid: "https://orcid.org/0000-0001-8814-4444"
+version: 0.2.0
 doi: "10.5281/zenodo.24889541"
-date-released: "2026-12-06"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24889541"
     description: "Concept DOI for all versions of Maria"
-  - type: doi
-    value: "10.5281/zenodo.24889542"
-    description: "DOI for Maria v0.1.0"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/FoleyLab/Maria"
 keywords:

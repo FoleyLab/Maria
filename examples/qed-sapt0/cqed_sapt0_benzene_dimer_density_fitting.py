@@ -106,7 +106,7 @@ config = CQEDConfig(
     multiplicity=1,
     dispersion_policy="none",
     debug=False,
-    quiet=True,
+    quiet=False,
 )
 
 # ---------------------------------------------------------

@@ -223,6 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Psi4 / test run artifacts
+maria.bibtex
 *.out
 psi.*.clean
 timer.dat

@@ -1,7 +1,6 @@
-"""Correlated cavity QED methods (planned).
+"""Correlated cavity QED support. The native backend is loaded on demand."""
 
-This subpackage is reserved for the QED-FCI, QED-CASCI, and (SA-)QED-CASSCF
-methods currently developed in https://github.com/FoleyLab/qed-ci. Compiled
-C/C++ kernels for these methods will live in ``maria.correlated._native`` and
-be built at install time; the pure-Python parts of Maria do not depend on them.
-"""
+from .ci import QEDCIResults
+from .casscf import QEDCASSCFResults
+
+__all__ = ["QEDCIResults", "QEDCASSCFResults"]

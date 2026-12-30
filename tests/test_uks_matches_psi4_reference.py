@@ -13,6 +13,16 @@ from maria.scf.unrestricted import CQEDUSCF
 REFERENCE_DIR = Path(__file__).parent / "data" / "unrestricted_reference"
 
 
+@pytest.fixture(autouse=True)
+def reset_psi4():
+    """Keep failed SCF calculations from leaking DIIS scratch and options."""
+    psi4.core.clean()
+    psi4.core.clean_options()
+    yield
+    psi4.core.clean()
+    psi4.core.clean_options()
+
+
 def _load_system_definitions():
     spec = importlib.util.spec_from_file_location(
         "unrestricted_uks_reference_systems", REFERENCE_DIR / "systems.py"
@@ -41,12 +51,20 @@ units angstrom
 """
 
 
-def _run_uks(system_name, functional):
+def _run_uks(system_name, functional, lambda_vector=(0.0, 0.0, 0.0)):
     system = SYSTEM_DEFINITIONS.SYSTEMS[system_name]
     psi4_options = SYSTEM_DEFINITIONS.base_psi4_options("uks")
     psi4_options.pop("reference")
+    if (
+        system_name == "oh_radical"
+        and functional == "PBE0"
+        and psi4.__version__.split(".")[:2] == ["1", "11"]
+    ):
+        # SAD can stall just above the 1e-10 density threshold on Psi4 1.11.
+        # Keep SAD on 1.10, where SADNO can instead fail to converge.
+        psi4_options["guess"] = "sadno"
     config = CQEDConfig(
-        lambda_vector=(0.0, 0.0, 0.0),
+        lambda_vector=lambda_vector,
         omega=SYSTEM_DEFINITIONS.OMEGA,
         psi4_options=psi4_options,
         reference="uks",
@@ -170,8 +188,6 @@ def test_uks_runs_when_dense_ao_eri_is_forbidden(
         quiet=True,
     )
 
-    psi4.core.clean()
-    psi4.core.clean_options()
     monkeypatch.setattr(psi4.core.MintsHelper, "ao_eri", forbidden_ao_eri)
     energy, results = CQEDUSCF(system["geometry"], config).run()
 
@@ -183,22 +199,11 @@ def test_uks_runs_when_dense_ao_eri_is_forbidden(
 @pytest.mark.parametrize("system_name", ["oh_radical", "o2_triplet", "nh_triplet"])
 @pytest.mark.parametrize("lambda_name", ["zero", "z_only", "x_only", "general"])
 def test_canonical_qed_uks_matches_hilbert(system_name, lambda_name):
-    system = SYSTEM_DEFINITIONS.SYSTEMS[system_name]
-    psi4_options = SYSTEM_DEFINITIONS.base_psi4_options("uks")
-    psi4_options.pop("reference")
-    config = CQEDConfig(
-        lambda_vector=SYSTEM_DEFINITIONS.LAMBDA_VECTORS[lambda_name],
-        omega=SYSTEM_DEFINITIONS.OMEGA,
-        psi4_options=psi4_options,
-        reference="uks",
-        functional=SYSTEM_DEFINITIONS.FUNCTIONAL,
-        density_fitting=False,
-        charge=system["charge"],
-        multiplicity=system["multiplicity"],
-        dispersion_policy="none",
-        quiet=True,
+    _, energy, results = _run_uks(
+        system_name,
+        SYSTEM_DEFINITIONS.FUNCTIONAL,
+        SYSTEM_DEFINITIONS.LAMBDA_VECTORS[lambda_name],
     )
-    energy, results = CQEDUSCF(system["geometry"], config).run()
     reference = HILBERT_REFERENCES["systems"][system_name]["methods"]["qed_uks"][
         lambda_name
     ]
