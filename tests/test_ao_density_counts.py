@@ -46,6 +46,7 @@ def test_water_spin_counts():
 
     assert np.isclose(Na_water, Nb_water)
     assert np.isclose(Na_water, 5)
+    assert np.isclose(M_water, 0)
 
 # test spin counts on uhf model
 def test_OH_spin_counts():
