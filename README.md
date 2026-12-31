@@ -9,9 +9,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889541.svg)](https://doi.org/10.5281/zenodo.24889541)
 [![Documentation source](https://img.shields.io/badge/docs-source-blue)](docs/)
 
-Maria is a Python package for *ab initio* cavity quantum electrodynamics.
-It uses [Psi4](https://psicode.org) to calculate how coupling a molecule to
-a cavity mode changes its energy, electronic states and nuclear forces.
+Maria is a Python package for *ab initio* cavity quantum electrodynamics used for studying how
+coupling molecules to optical cavities changes molecular structure, properties, and dynamics.
+Maria leverages a python interface to the [Psi4](https://psicode.org) quantum chemistry package for molecular integrals and other core functionality like basis set and exchange correlation functional support.
 
 ## Getting started
 
