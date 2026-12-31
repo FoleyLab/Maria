@@ -230,3 +230,7 @@ timer.dat
 *.xyz.tmp
 docs/_build/
 docs/generated/
+
+# Finder metadata and editor swap files
+.DS_Store
+*.swp

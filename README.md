@@ -9,31 +9,108 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889541.svg)](https://doi.org/10.5281/zenodo.24889541)
 [![Documentation source](https://img.shields.io/badge/docs-source-blue)](docs/)
 
-An open-source package for ab initio cavity quantum electrodynamics methods
+Maria is a Python package for *ab initio* cavity quantum electrodynamics.
+It uses [Psi4](https://psicode.org) to calculate how coupling a molecule to
+a cavity mode changes its energy, electronic states and nuclear forces.
 
-## Roadmap
+## Getting started
 
-Maria is in early development. Planned work, roughly in order:
+Start with the [conda environment](environment.yml) and install the Python
+package in **A**. For correlated calculations, continue with **B** on Apple
+Silicon or **C** on Linux. Conda installs Python 3.10–3.13, Psi4, the
+numerical libraries and the test dependencies.
 
-1. **Mean-field and response methods (completed).** Port the capabilities of
-   [cqed-scf](https://github.com/FoleyLab/cqed-scf) into Maria modules:
-   CQED-RHF/UHF and CQED-RKS/UKS energies and analytic gradients, geometry
-   optimization and molecular dynamics, QED-SAPT0, and QED-CIS, with Psi4
-   providing integrals and SCF guesses.  Basic wavefunction analysis capabilities are also available.
-   [Illustrative examples of each method ship with this package](examples/)
-2. **Correlated ab initio QED methods (in progress).** With the
-   [optional native package](docs/installation.md#optional-correlated-backend),
-   `calc.fci()` and `calc.casci()` provide fixed-orbital energies, dipoles,
-   photon occupations and reduced density matrices. See the
-   [LiH CI example](examples/qed-ci/lih_fci_casci.py). Use `calc.casscf()`
-   for [ground-state and state-averaged QED-CASSCF](examples/qed-ci/lih_casscf.py).
-   A converged CASSCF job provides [analytic state gradients and
-   derivative couplings](examples/qed-ci/lih_derivatives.py) following
-   [QED-CI](https://github.com/mapol-chem/qed-ci). The LiH examples show how
-   to [track state character across geometries](examples/qed-ci/lih_state_tracking.py)
-   and [locate a polaritonic crossing](examples/qed-ci/lih_mecp.py).
-3. **New developments.** Further correlated and polaritonic methods built on
-   this foundation.
+```bash
+git clone https://github.com/FoleyLab/Maria.git
+cd Maria
+conda env create -f environment.yml
+conda activate maria
+```
+
+### A. Python only
+
+Install Maria from the repository root. This step needs no compiler.
+
+```bash
+python -m pip install -e .
+python -c "import maria; print(maria.__version__)"
+python examples/qed-rhf/cqed_rhf_energy.py
+```
+
+The [water example](examples/qed-rhf/cqed_rhf_energy.py) builds a
+`CQEDConfig`, passes it to `CQEDCalculator` and prints a QED-RHF energy
+in Hartree. For the core methods, you're ready to explore the
+[examples](examples/README.md).
+
+For QED-FCI, QED-CASCI or QED-CASSCF, choose **one** of the following
+builds. Keep the `maria` environment active and use the same checkout
+for both packages.
+
+### B. Apple Silicon with Apple Clang
+
+Install the Xcode Command Line Tools with `xcode-select --install` if
+needed. Once installation finishes, add LP64 OpenBLAS, LAPACKE and LLVM
+OpenMP and compile the C kernels.
+
+```bash
+conda install -c conda-forge openblas liblapacke llvm-openmp
+MARIA_BUILD_PREFIX="$CONDA_PREFIX" python -m pip install --no-cache-dir ./native
+python examples/qed-ci/lih_fci_casci.py
+```
+
+### C. Linux x86-64 with Intel oneAPI
+
+Install Intel oneAPI with the `icx` C compiler, LP64 MKL and Intel OpenMP.
+Adjust the path to `setvars.sh` for your installation. Source it again
+in each new shell after activating the conda environment.
+
+```bash
+source /opt/intel/oneapi/setvars.sh
+command -v icx
+test -f "$MKLROOT/include/mkl.h"
+MARIA_BUILD_PREFIX="$CONDA_PREFIX" python -m pip install --no-cache-dir ./native
+OMP_NUM_THREADS=4 python examples/qed-ci/lih_fci_casci.py
+```
+
+Both native builds use the [LiH example](examples/qed-ci/lih_fci_casci.py)
+to check that full-active-space CASCI reproduces FCI within 1e-9 Hartree.
+See the [installation guide](docs/installation.md) for the tested toolchains,
+runtime libraries, rebuild instructions and regression tests.
+
+## Capabilities
+
+| Method | What you can calculate | Installation |
+| --- | --- | --- |
+| QED-RHF, QED-RKS, QED-UHF and QED-UKS | Ground-state energies, [Mulliken](examples/qed-rhf/mulliken_charges.py) and [Löwdin](examples/qed-rhf/lowdin_charges.py) populations | Python only |
+| Restricted QED-RHF and QED-RKS | Analytic nuclear gradients, [geometry optimization](examples/optimization/) and [molecular dynamics](examples/molecular-dynamics/) | Python only |
+| [QED-SAPT0](examples/qed-sapt0/) | Six interaction energy components for two fragments with restricted references, using full or density-fitted integrals | Python only |
+| [QED-CIS](examples/qed-cis/) | Polaritonic excited states, photon character and transition properties from restricted references | Python only |
+| [Two-photon absorption](#two-photon-absorption-by-a-sum-over-states) | Sum-over-states spectra from molecular or polaritonic states | Python only |
+| [QED-FCI and QED-CASCI](examples/qed-ci/lih_fci_casci.py) | Fixed-orbital ground and excited states, dipoles, photon occupations and reduced density matrices | Native |
+| [QED-CASSCF](examples/qed-ci/lih_casscf.py) | Ground-state and state-averaged orbital optimization, [analytic gradients and derivative couplings](examples/qed-ci/lih_derivatives.py), [state tracking](examples/qed-ci/lih_state_tracking.py) and [minimum-energy crossing points](examples/qed-ci/lih_mecp.py) | Native |
+
+The correlated methods use a closed-shell singlet RHF reference with
+`symmetry c1` and kernels from [QED-CI](https://github.com/mapol-chem/qed-ci).
+For analytic CASSCF derivatives, use conventional integrals and a fixed
+coordinate frame as shown in the [derivative example](examples/qed-ci/lih_derivatives.py).
+
+### Validation and near-term goals
+
+In the [Linux comparison with QED-CI](docs/notes/qed_ci_linux_validation.md),
+all 1,980 state-averaged energies in the numerical validation set agreed
+within 3.11e-11 Hartree. All nine gradient and coupling residuals in Table 1
+were below the published bounds. The [correlated benchmarks](benchmarks/correlated/README.md)
+describe the reference calculations and independent checks.
+
+At high symmetry, Davidson can converge while missing a lower state.
+Compare several `ci_guess_seed` values and check against dense CI where
+feasible. Near a degeneracy, individual states can rotate within a nearly
+degenerate pair. Check overlaps and state character before assigning roots.
+
+Our next steps are to test larger root sets, compare nearly degenerate
+states as a group, investigate the LiH resonance and gap differences,
+and complete the tight ethylene finite-difference checks. Reproducing
+the full ethylene workflow from primary inputs remains open.
 
 ## Contributors
 
@@ -255,7 +332,7 @@ file updates.
 </p>
 
 Maria is named for Maria Goeppert Mayer (1906–1972), who predicted the
-phenomenon of [two-photon absorption](#two-photon-absorption) in her 1931 doctoral dissertation
+phenomenon of [two-photon absorption](#two-photon-absorption-by-a-sum-over-states) in her 1931 doctoral dissertation
 under Max Born in Göttingen[^tpa] and shared the 1963 Nobel Prize in Physics with
 J. Hans D. Jensen, who developed the nuclear shell model independently, and
 Eugene Wigner. To

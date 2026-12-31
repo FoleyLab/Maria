@@ -117,7 +117,7 @@ energy = CQEDCalculator(config=config).energy(geometry)
 
 Reference example: `examples/qed-rhf/cqed_rhf_energy.py`.
 
-### Mulliken populations
+### Mulliken and Löwdin populations
 
 Run one SCF calculation and reuse its converged density for several quantities.
 This works for RHF, RKS, UHF and UKS with all-electron, non-ghost centers.
@@ -129,9 +129,10 @@ electrons = analysis.populations("mulliken")
 spins = analysis.spin_populations("mulliken")
 ```
 
-Arrays follow `analysis.symbols` in molecular order. See
-`examples/qed-rhf/mulliken_charges.py` for the Psi4 comparison. Löwdin
-populations and Mayer bond orders are reserved for human learning exercises.
+Arrays follow `analysis.symbols` in molecular order. Use `"lowdin"` for
+Löwdin populations. See `examples/qed-rhf/mulliken_charges.py` and
+`examples/qed-rhf/lowdin_charges.py` for comparisons with Psi4.
+Mayer bond orders remain a human learning exercise.
 
 ### QED-UHF
 

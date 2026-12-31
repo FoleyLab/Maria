@@ -11,11 +11,11 @@ git clone https://github.com/FoleyLab/Maria.git
 cd Maria
 conda env create -f environment.yml
 conda activate maria
-pip install -e .
+python -m pip install -e .
 ```
 
-`environment.yml` installs Psi4, NumPy, SciPy, opt-einsum, and pytest from
-conda-forge.
+`environment.yml` selects Python 3.10–3.13 and installs Psi4, NumPy, SciPy,
+opt-einsum, pytest and PyYAML from conda-forge.
 
 ## Existing Psi4 environment
 
@@ -46,6 +46,9 @@ The standard Maria installation works without a compiler. QED-FCI, QED-CASCI
 and QED-CASSCF require the companion package from the same checkout. It supplies
 the CI and orbital kernels.
 
+Maria 0.2.0 ships with `maria-qed-native` 0.1.0. The two packages have
+separate version numbers. Build both from the same Git revision.
+
 ### macOS (Apple Silicon)
 
 Use Xcode Command Line Tools and the active Psi4 environment
@@ -60,19 +63,14 @@ python examples/qed-ci/lih_fci_casci.py
 
 ### Linux
 
-The Linux build requires Intel oneAPI with `icx`, LP64 MKL and Intel OpenMP.
-GCC is not supported. Until the correlated backend is merged into `main`, clone
-the `correlated` branch, because `main` has no `native/` directory.
+The x86-64 Linux build requires Intel oneAPI with `icx`, LP64 MKL and Intel
+OpenMP. GCC is not supported. After installing the Python package above,
+run these commands from the repository root in the same environment.
 
 ```bash
-git clone -b correlated https://github.com/FoleyLab/Maria.git
-cd Maria
-conda env create -f environment.yml
-conda activate maria
-pip install -e .
-
 source /opt/intel/oneapi/setvars.sh    # adjust to your oneAPI location
-echo "$MKLROOT"                        # must contain include/mkl.h
+command -v icx
+test -f "$MKLROOT/include/mkl.h"
 MARIA_BUILD_PREFIX="$CONDA_PREFIX" python -m pip install --no-cache-dir ./native
 
 export OMP_NUM_THREADS=4
@@ -113,11 +111,9 @@ build frontend uses a temporary Python environment.
 - Using every core can be slower for small systems. On a 32-core machine the
   correlated tests took about two minutes with the default thread count and
   under one minute with `OMP_NUM_THREADS=4`.
-- Outside the correlated backend, the `x_only` and `general` OH radical cases
-  of `test_canonical_qed_uks_matches_hilbert` in
-  `tests/test_uks_matches_psi4_reference.py` failed on this Linux machine, on
-  `main` as well. OH has near-degenerate π states, and the SCF can converge to a
-  different solution from the stored reference. These tests are marked slow,
-  so `pytest -m "not slow"` does not run them.
+- The OH radical has near-degenerate π states. Earlier Linux runs showed
+  sensitivity to the SCF guess. The OH/PBE0 tests now select SADNO on
+  Psi4 1.11. To include the slow Hilbert comparisons, run
+  `python -m pytest -q tests/test_uks_matches_psi4_reference.py`.
 - The optional Psi4-specific DPD C++ shim is separate and is omitted from this
   build on all platforms.

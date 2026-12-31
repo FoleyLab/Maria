@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "maria-qed"
 dynamic = ["version"]
-description = "Maria: ab initio cavity quantum electrodynamics (QED-HF/KS, QED-SAPT0, QED-CIS) built on Psi4"
+description = "Ab initio cavity quantum electrodynamics with Psi4, including QED-HF/KS, QED-SAPT0, QED-CIS and optional QED-FCI, QED-CASCI and QED-CASSCF"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
