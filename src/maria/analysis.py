@@ -89,3 +89,42 @@ class WavefunctionAnalysis:
         if method.lower() != "mayer":
             raise ValueError(f"Unknown bond order method {method!r}")
         raise NotImplementedError("Mayer bond orders are a student exercise")
+
+    def count_spins(self):
+        """
+        Function to count the number of alpha and beta electrons in the system
+
+        Arguments:
+            self.overlap: Overlap matrix of the system
+            self.density.alpha: Alpha spin density matrix of the system
+            self.density.beta: Beta spin density matrix of the system
+
+        Returns:
+            N_a: Number of alpha electrons
+            N_b: Number of beta electrons
+            M: Spin multiplicity
+        
+            Examples:
+                >>> analysis = WavefunctionAnalysis(H2O)
+                >>> N_a, N_b, M = analysis.count_spins()
+                >>> assert np.isclose(N_a, N_b)
+                >>> assert np.isclose(N_a, 5)
+                >>> assert np.isclose(M, 0)
+
+                >>> analysis = WavefunctionAnalysis(OH)
+                >>> N_a, N_b, M = analysis.count_spins()
+                >>> assert np.isclose(N_a, 5)
+                >>> assert np.isclose(N_b, 4)
+                >>> assert np.isclose(M, 1)
+        """
+        S = self.overlap
+        alpha = self.density.alpha
+        beta = self.density.beta
+
+        # take the trace of P_s @ S to get number of electrons with spin s
+        N_a = np.trace(alpha @ S)
+        N_b = np.trace(beta @ S)
+        M = N_a - N_b 
+
+        return N_a, N_b, M
+
