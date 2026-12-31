@@ -359,7 +359,9 @@ README. Use formal names for citations and preserve verified ORCIDs.
 1. Update `src/maria/version.py` and add a section to `CHANGELOG.md`.
 2. Check the author order, set `version` and `date-released` in `CITATION.cff`
    and verify the README citation year. Run `pytest tests/test_credits.py`.
-3. Merge to `main`, then create a GitHub release with tag `vX.Y.Z`.
+3. Merge to `main` and choose **Draft a new release** on GitHub. Create
+   a new tag `vX.Y.Z` on the tested commit and verify that the tag matches
+   the package version before publishing. Leave previous releases intact.
 4. With the Zenodo GitHub integration switched on for FoleyLab/Maria, Zenodo
    archives the release and mints a DOI automatically, using `.zenodo.json`
    for the metadata. Keep the concept DOI for the software and record the

@@ -46,7 +46,7 @@ The standard Maria installation works without a compiler. QED-FCI, QED-CASCI
 and QED-CASSCF require the companion package from the same checkout. It supplies
 the CI and orbital kernels.
 
-Maria 0.2.0 ships with `maria-qed-native` 0.1.0. The two packages have
+Maria 0.2.1 ships with `maria-qed-native` 0.1.0. The two packages have
 separate version numbers. Build both from the same Git revision.
 
 ### macOS (Apple Silicon)

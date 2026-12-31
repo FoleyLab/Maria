@@ -28,13 +28,16 @@ authors:
     given-names: "Jonathan J."
     name-suffix: "IV"
     orcid: "https://orcid.org/0000-0001-8814-4444"
-version: 0.2.0
-date-released: "2026-12-30"
+version: 0.2.1
+date-released: "2026-12-31"
 doi: "10.5281/zenodo.24889541"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24889541"
     description: "Concept DOI for all versions of Maria"
+  - type: doi
+    value: "10.5281/zenodo.25818761"
+    description: "DOI for Maria v0.2.1"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/FoleyLab/Maria"
 keywords:

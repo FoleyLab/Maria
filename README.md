@@ -156,11 +156,17 @@ If you use Maria in your research, please cite it:
 }
 ```
 
-This DOI always resolves to the latest release. To cite a specific version,
-use that version's DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.24889541)
-(v0.1.0 is [10.5281/zenodo.24889542](https://doi.org/10.5281/zenodo.24889542)).
-GitHub's "Cite this repository" button reads the same information from
-[`CITATION.cff`](CITATION.cff).
+The concept DOI above resolves to the latest release. GitHub's "Cite this
+repository" button reads [`CITATION.cff`](CITATION.cff). For reproducibility,
+cite the Zenodo record for the version you used.
+
+| Release | Archived source | Version DOI |
+| --- | --- | --- |
+| v0.2.1 | `5efcc79` | [10.5281/zenodo.25818761](https://doi.org/10.5281/zenodo.25818761) |
+| v0.1.0 | `1ff22e7` | [10.5281/zenodo.24889542](https://doi.org/10.5281/zenodo.24889542) |
+
+The Git tags `v0.2.0` and `v0.2.1` point to the same commit. The archived
+code reports `maria.__version__ == "0.2.0"`. Cite **v0.2.1** for that snapshot.
 
 ### Method papers
 
