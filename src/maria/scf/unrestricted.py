@@ -228,6 +228,10 @@ class CQEDUSCF:
         H = H_canonical + Q_PF
         E_nuc = self.mol.nuclear_repulsion_energy()
 
+        dipole = self.mol.nuclear_dipole()
+        mu_nuc = np.array([dipole[i] for i in range(3)])
+        d_nuc = np.dot(self.config.lambda_vector, mu_nuc)
+
         if self.is_dft:
             self._build_vbase()
         self._build_jk()
@@ -365,6 +369,7 @@ class CQEDUSCF:
             else str(self.psi4_options.get("scf_type", "pk")).lower()
         )
 
+        d_exp = np.trace((Da + Db) @ d_ao) + d_nuc
         results = {
             "energy_scf": SCF_E,
             "energy_psi4": E_psi4,
@@ -400,6 +405,10 @@ class CQEDUSCF:
             "lambda_vector": np.asarray(self.config.lambda_vector).copy(),
             "mints": mints,
             "wfn": self.wfn,
+            "d_exp": d_exp,
+            "d_nuc": d_nuc,
+            "mu_nuc": mu_nuc,
+            "d_ao": d_ao,  
         }
 
         self._print_final_results(SCF_E, s_squared, spin_contamination)
